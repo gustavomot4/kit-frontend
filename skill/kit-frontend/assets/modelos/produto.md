@@ -12,6 +12,7 @@ Tudo aqui afeta decisões de tela. O que não souber, marque como "não sei" e s
 
 ## O que precisam fazer
 - **Tarefa mais frequente:** <verbo e objeto; quantas vezes por dia>
+- **Jornada principal:** <público, aparelho e modo de uso, ponto de partida e resultado observável. Indique a fonte ou marque como hipótese>
 - **Meta de cliques para ela:** <número>
 - **Outras tarefas, em ordem:** <…>
 - **A decisão que a tela principal precisa ajudar a tomar:** <…>

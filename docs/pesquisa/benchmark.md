@@ -114,6 +114,15 @@ As sete referências novas do dono foram estudadas em [identidade-e-sistemas.md]
 | [Figma: Andes, com a equipe do Mercado Libre](https://www.figma.com/customers/mercado-libre-scales-design-across-latin-america/) | Lido na fonte do relato: entrevista publicada pelo fornecedor; sem inspeção do código | Núcleo compartilhado e padrões de domínio | `marca/criatividade` |
 | McDonald’s, BK, Canva, Globoplay, Netflix, Mercado Livre e Inter | Observação das superfícies descritas no estudo; inferências identificadas. Nenhuma preferência por detalhe foi atribuída ao dono | Relacionar mensagem, sinal visual, regra de componente e tarefa; medidas sem receita universal | `gosto/perfil`, `marca/criatividade`, `marca/identidade`, `SKILL.md`, modelos `ideias` e `design` |
 
+## Verificação de jornadas e rotas — 14/11/2026
+
+| Fonte lida | O que entrou no kit |
+| --- | --- |
+| [ux-validate 0.5.1](ux-validate.md) | Jornada com tarefa observável, ponto de bloqueio e evidência. Checagem de destinos internos e texto de implementação exposto. |
+| [HTML Living Standard](https://html.spec.whatwg.org/multipage/browsing-the-web.html#scroll-to-the-fragment) e [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-head) | Resolução de âncoras locais e confirmação de 404/410 com GET. |
+| [WAI-ARIA APG para diálogo modal](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) e [acordeão](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/) | Prova de interação com teclado, foco e estado antes e depois. |
+| [API do axe-core](https://github.com/dequelabs/axe-core/blob/v4.14.0/doc/API.md) e [regras](https://github.com/dequelabs/axe-core/blob/v4.14.0/doc/rule-descriptions.md) | Piloto opcional de regras ARIA, com registro de violações, inconclusivos e erros. |
+
 ## O que falta estudar
 
 Interior dos apps de Nubank, iFood e Mercado Livre; a home do iFood, que parou numa verificação de segurança; ERP brasileiros; Padrão Digital de Governo (gov.br/ds não carregou conteúdo); teste com leitor de tela e com pessoas do público.

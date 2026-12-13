@@ -11,12 +11,12 @@ Parta de `MARCA.md` (`references/marca/criar-marca.md`): cada direção é uma f
 
 | Dimensão | Decida | Teste |
 | --- | --- | --- |
-| Conceito | Uma frase vinda do mundo do produto, com uma tensão: "X, mas Y" | Faria sentido em outro setor? Então é genérica |
-| Tipografia | 1 ou 2 famílias e o porquê. Confira `ã õ ç á é` e os números | A primeira fonte que você pensou é a de sempre? Troque |
-| Cor | Um matiz de marca, a temperatura dos neutros e o papel de cada cor | Neutros tingidos pelo matiz, não cinza puro. Contraste calculado |
+| Conceito | Uma frase que liga o mundo do produto à experiência de uso | A composição torna essa ideia reconhecível? |
+| Tipografia | 1 ou 2 famílias e o porquê. Confira `ã õ ç á é` e os números | A família sustenta leitura e personalidade? Em produto existente, avalie a continuidade |
+| Cor | Um matiz de marca, a temperatura dos neutros e o papel de cada cor | Decida proporção, superfícies e acentos, com contraste calculado |
 | Forma | Raios, linhas e sombras, com uma regra só | Um raio igual em tudo é falta de decisão |
 | Composição | Grade, densidade, alinhamento e o que é herói | Dá para distinguir da grade de cartões padrão? |
-| Elemento-assinatura | Uma coisa funcional que só este produto teria | Se tirar, a tela vira qualquer outra? Então é ela |
+| Elemento-assinatura | Um tratamento reconhecível que ajuda a tarefa | Que prioridade, relação ou diferença ele ajuda a perceber? |
 | Voz | Como o produto fala: 3 frases reais de botão, vazio e erro | Soa como pessoa do setor, não como anúncio |
 | Imagem | Foto, ilustração ou nenhuma, e com qual tratamento | Sem imagem de banco nem blob decorativo |
 
@@ -27,6 +27,8 @@ Saídos dos produtos do dono: agenda como lista de conversas com a linha "Agora"
 Direção aprovada por ele em 30/10/2026, numa barbearia fictícia: o salão visto por cadeira, com a listra do poste marcando a ocupada. Veja `assets/exemplos/design.md`.
 
 Uma pergunta que costuma render: **qual é a unidade real do trabalho?** Cadeira, sala, mesa, caminhão, turma. Organizar a tela principal por ela, em vez de uma lista genérica de registros, tende a dar composição própria e leitura de bater o olho.
+
+Explore as possibilidades de [composicao.md](composicao.md). No [Hydra](aprendizado-hydra.md), a mesma tarefa aparece como conversa, mapa e revisão, conforme a decisão de quem usa. A assinatura também pode vir de uma combinação consistente de hierarquia, conteúdo e interação.
 
 ## Método
 
@@ -60,7 +62,7 @@ Use `node scripts/paleta.mjs "#cor"`: a partir de uma cor, ele gera neutros, aç
 Por baixo, o script trabalha em OKLCH, em que a claridade é perceptualmente uniforme: dois tons com a mesma claridade em matizes diferentes têm contraste parecido. A Stripe fez o mesmo em CIELAB para parar de escolher pares aprovados um a um.
 
 - Fixe o matiz e varie a claridade para criar a escala. Reduza o croma nos extremos.
-- Neutros: mesmo matiz da marca, com croma entre 0,005 e 0,02.
+- Neutros tingidos podem seguir o matiz da marca, com croma entre 0,005 e 0,02. Neutros cinza podem servir a uma direção existente ou à leitura de cores de conteúdo. Registre a decisão e confira as superfícies em conjunto.
 - Cor de ação: precisa dar 4,5:1 com o texto em cima e 3:1 com o fundo em volta.
 - Situações (erro, aviso, sucesso): nunca iguais à cor de marca. Sempre com ícone e texto.
 

@@ -1,14 +1,14 @@
 # Acessibilidade: o piso
 
-Piso: **WCAG 2.2 nível AA**, que a **ABNT NBR 17225:2025** (Acessibilidade em conteúdo e aplicações web) acompanha no Brasil. O art. 63 da Lei Brasileira de Inclusão (13.146/2015) obriga a acessibilidade em sites de empresas com sede ou representação no país e de órgãos de governo, e pede símbolo de acessibilidade em destaque; o que isso exige de cada caso é questão jurídica, não técnica.
+Piso do kit: **WCAG 2.2 AA** e **ABNT NBR 17225:2025**. O art. 63 da Lei 13.146/2015 trata da acessibilidade e do símbolo em sites de empresas com sede ou representação no Brasil e de órgãos de governo.
 
-Este piso prevalece sobre tudo no kit, inclusive `references/gosto/perfil.md`, `DESIGN.md` e estilos. Se um pedido bater nele, avise e proponha o caminho que atende aos dois.
+Em caso de conflito com o pedido, gosto ou estilo, proponha uma solução que respeite o piso.
 
-**Não declare "acessível" nem "em conformidade".** Diga o que foi verificado e como. Ferramenta automática encontra só parte dos problemas: o resto pede teclado, leitor de tela e pessoas.
+Relate o que foi verificado e como. A avaliação inclui ferramentas automáticas, teclado, leitor de tela e testes com pessoas.
 
 ## Para quem, e o que muda para cada um
 
-Resumo abaixo. Quando se sabe quem usa, liste em `publicos:` no `PRODUTO.md` e siga `references/qualidade/publicos.md`.
+Preencha `publicos:` no `PRODUTO.md` e siga `references/qualidade/publicos.md`.
 
 | Quem | O que precisa | Regra |
 | --- | --- | --- |
@@ -87,6 +87,17 @@ Rode `scripts/verificar.mjs` em cada tela. Depois faça à mão e relate cada it
 7. **Movimento reduzido:** ative no sistema. Nada se move sozinho.
 8. **Linguagem:** leia em voz alta. Alguém sem familiaridade entende na primeira leitura?
 9. **Página inteira:** abra `desktop-inteira.jpg` e `celular-inteira.jpg` e olhe até o fim. Catálogo e rodapé não aparecem na primeira dobra.
+
+### Prova de interação
+
+Nos controles usados na jornada, registre a tecla, o foco ou estado antes e depois e a evidência da mudança.
+
+- **Diálogo modal:** abra pelo teclado, confira o foco inicial, use Tab e Shift+Tab até as bordas e feche com Esc. Confira o foco de volta no acionador ou no próximo controle previsto no fluxo.
+- **Acordeão:** use Enter e Espaço. Compare `aria-expanded` com a visibilidade do painel associado e confira se seu conteúdo entra e sai da ordem de Tab conforme o estado.
+- **SPA:** faça a navegação real, inclusive por botão. Confira o título, o foco no novo conteúdo e a indicação de mudança.
+- **Formulário:** provoque um erro com dados fictícios. Confira o foco, o vínculo do campo à mensagem e, com leitor de tela, o que foi anunciado.
+
+Para o piloto semântico, passe `--axe <caminho-local-do-axe.min.js>` ao verificador. O `axe.json` registra violações, itens inconclusivos e falhas do motor. Confira os inconclusivos à mão. O piloto roda regras ARIA no documento principal em desktop.
 
 ## Linguagem simples
 

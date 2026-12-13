@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// CLI do kit: instalar num projeto, atualizar, verificar telas, calcular contraste, coletar correções e empacotar.
+// CLI do kit: instalar num projeto, atualizar, diagnosticar, verificar telas, calcular contraste, coletar correções e empacotar.
 // Sem dependências. Uso: node bin/kit.mjs ajuda
 import { readFileSync, writeFileSync, existsSync, mkdirSync, cpSync, rmSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, resolve, relative, sep } from 'node:path';
@@ -91,6 +91,45 @@ function instalar() {
   console.log(`\nInstalado (versão ${versao}). Peça ao agente qualquer tarefa de frontend; ele começa por ${relativa}/SKILL.md.`);
 }
 
+function acharNavegador() {
+  const candidatos = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+    `${process.env.LOCALAPPDATA}/Google/Chrome/Application/chrome.exe`, 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/Applications/Chromium.app/Contents/MacOS/Chromium',
+    `${homedir()}/.cache/ms-playwright/chromium/chrome-linux/chrome`];
+  const achado = candidatos.find(c => c && existsSync(c));
+  if (achado || process.platform === 'win32') return achado || null;
+  for (const n of ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'microsoft-edge']) {
+    const r = spawnSync('which', [n], { encoding: 'utf8' });
+    if (r.status === 0 && r.stdout.trim()) return r.stdout.trim();
+  }
+  return null;
+}
+
+// O que falta nesta máquina para os scripts, e onde o kit está instalado
+function diagnostico() {
+  const projeto = resolve(resto[0] || '.');
+  let faltas = 0;
+  const linha = (bom, texto, dica) => { console.log(`  ${bom ? 'ok   ' : 'falta'} ${texto}`); if (!bom) { faltas++; if (dica) console.log(`        ${dica}`); } };
+  const nota = texto => console.log(`  nota  ${texto}`);
+  const wsl = process.platform === 'linux' && existsSync('/proc/version') && /microsoft/i.test(readFileSync('/proc/version', 'utf8'));
+  console.log(`kit-frontend ${versao}, ${process.platform}${wsl ? ' (WSL)' : ''}\n`);
+  linha(+process.versions.node.split('.')[0] >= 22, `Node ${process.versions.node} (pede 22 ou mais novo)`, 'Instale o Node 22 ou mais novo.');
+  const nav = acharNavegador();
+  linha(!!nav, nav ? `navegador: ${nav}` : 'navegador: Chrome, Edge ou Chromium',
+    wsl ? 'No WSL, rode o kit com o Node do Windows, que acha o Chrome do Windows: "/mnt/c/Program Files/nodejs/node.exe" <kit>/bin/kit.mjs <comando>.' : 'Instale o Chrome ou defina CHROME_PATH. Sem navegador, cole scripts/tela.js no console.');
+  const pythons = ['python3', 'python', 'py'].map(p => [p, spawnSync(p, ['-c', 'import fontTools, brotli'], { encoding: 'utf8' })]).filter(([, r]) => !r.error && !/Microsoft Store/i.test(r.stderr || ''));
+  const comFontes = pythons.find(([, r]) => r.status === 0);
+  linha(!!comFontes, comFontes ? `Python com fonttools e brotli (${comFontes[0]}), para scripts/logotipo.py` : pythons.length ? `Python sem fonttools ou brotli (${pythons.map(([p]) => p).join(', ')})` : 'Python 3, para scripts/logotipo.py', 'pip install fonttools brotli');
+  const instalado = pasta => { const k = join(pasta, '.agents', 'skills', NOME, '.kit.json'); return existsSync(k) ? JSON.parse(readFileSync(k, 'utf8')).versao : existsSync(join(pasta, '.agents', 'skills', NOME, 'SKILL.md')) ? '?' : null; };
+  const vp = instalado(projeto), vg = instalado(homedir());
+  if (vp) nota(`instalado em ${projeto}, versão ${vp}${vp !== versao ? `: rode atualizar para a ${versao}` : ''}`);
+  else nota(`não instalado em ${projeto}: o agente do projeto não acha o kit. Rode node ${join(raiz, 'bin', 'kit.mjs').split(sep).join('/')} instalar ${projeto.split(sep).join('/')}`);
+  nota(vg ? `instalado para esta conta (${homedir()}), versão ${vg}` : `sem instalação global em ${homedir()}`);
+  if (wsl) nota('WSL e Windows têm pastas de usuário diferentes: --global de um lado não vale no outro. Instale nos dois, ou use --home para apontar a outra pasta.');
+  console.log(faltas ? `\n${faltas} item(ns) faltando: os scripts que dependem deles não rodam aqui.` : '\nTudo pronto para os scripts do kit.');
+  process.exit(faltas ? 1 : 0);
+}
+
 function delegar(script) {
   const r = spawnSync(process.execPath, [join(origem, 'scripts', script), ...resto], { stdio: 'inherit' });
   process.exit(r.status ?? 2);
@@ -146,10 +185,15 @@ function empacotar() {
   gerarEstilos();
   const dist = join(raiz, 'dist'); mkdirSync(dist, { recursive: true });
   const ler = n => readFileSync(join(origem, n), 'utf8').replace(/\r\n/g, '\n');
+  const lerParaPrompt = n => {
+    const texto = ler(n);
+    const compacto = texto.match(/<!-- prompt-unico:inicio -->([\s\S]*?)<!-- prompt-unico:fim -->/);
+    return compacto ? compacto[1].trim() : texto;
+  };
   const skill = ler('SKILL.md').replace(/^---\n[\s\S]*?\n---\n/, '');
   const todasRefs = readdirSync(join(origem, 'references'), { recursive: true }).map(n => String(n).split(sep).join('/')).filter(n => n.endsWith('.md')).sort();
   const refs = todasRefs.filter(n => n !== 'recursos/estilos.md' && n !== 'gosto/correcoes-coletadas.md').sort((a, b) => (a === 'gosto/perfil.md' ? -1 : b === 'gosto/perfil.md' ? 1 : a.localeCompare(b)));
-  const blocos = [`# Kit de frontend (versão ${versao}): prompt único`, '', 'Cole este arquivo numa conversa com qualquer LLM. Tudo o que o texto cita em `references/` está incluído abaixo. Sem acesso a arquivos ou terminal, a resposta entrega o HTML e os comandos e diz o que não pôde executar. Os estilos de partida e os scripts ficam no repositório.', '', skill, ...refs.map(n => `\n---\n\n<!-- references/${n} -->\n\n${ler('references/' + n)}`), `\n---\n\n<!-- assets/modelos/design.md -->\n\n\`\`\`markdown\n${ler('assets/modelos/design.md')}\`\`\`\n`, `\n<!-- assets/modelos/produto.md -->\n\n\`\`\`markdown\n${ler('assets/modelos/produto.md')}\`\`\`\n`, `\n<!-- assets/modelos/marca.md -->\n\n\`\`\`markdown\n${ler('assets/modelos/marca.md')}\`\`\`\n`];
+  const blocos = [`# Kit de frontend (versão ${versao}): prompt único`, '', 'Cole este arquivo numa conversa com qualquer LLM. As referências de uso estão incluídas abaixo, com sínteses dos estudos e do repertório de composição. Os textos completos, os estilos de partida e os scripts ficam no repositório. Sem acesso a arquivos ou terminal, entregue o HTML e os comandos e relate os limites da verificação.', '', skill, ...refs.map(n => `\n---\n\n<!-- references/${n} -->\n\n${lerParaPrompt('references/' + n)}`), `\n---\n\n<!-- assets/modelos/design.md -->\n\n\`\`\`markdown\n${ler('assets/modelos/design.md')}\`\`\`\n`, `\n<!-- assets/modelos/produto.md -->\n\n\`\`\`markdown\n${ler('assets/modelos/produto.md')}\`\`\`\n`, `\n<!-- assets/modelos/marca.md -->\n\n\`\`\`markdown\n${ler('assets/modelos/marca.md')}\`\`\`\n`];
   const unico = blocos.join('\n');
   writeFileSync(join(dist, 'prompt-unico.md'), unico);
   const ll = [`# Kit de frontend`, '', '> Identidade própria, padrões de mercado e acessibilidade verificada para agentes que criam frontend.', '', '## Comece aqui', '- [SKILL.md](../skill/kit-frontend/SKILL.md): processo e portões', '- [Prompt único](prompt-unico.md): tudo em um arquivo, para LLM sem acesso a arquivos', '', '## Referências', ...todasRefs.map(n => `- [${n}](../skill/kit-frontend/references/${n})`), ''];
@@ -159,24 +203,27 @@ function empacotar() {
 
 const AJUDA = `kit-frontend ${versao}
 
+  diagnostico [pasta]         mostra o que falta na máquina (Node, navegador, Python) e onde o kit está instalado
   instalar [pasta]            instala no projeto (padrão: pasta atual)
       --agentes claude,cursor,copilot,gemini,windsurf,cline | todos
       --global                instala para todos os projetos desta máquina
   atualizar [pasta]           igual a instalar; nunca toca em DESIGN.md, PRODUTO.md nem design/correcoes.md
-  verificar <url|arquivo>     audita telas em 4 tamanhos e para outros públicos; --publicos a,b; sai com 1 se houver falha
+  verificar <url|arquivo>     audita telas em 4 tamanhos; --publicos a,b; --axe arquivo.js; sai com 1 se houver falha
   contraste <a> <b>           razão entre duas cores; ou contraste DESIGN.md
   marca [pasta]               confere se MARCA.md e design/marca/ estão completos
-  paleta <cor>                gera paleta completa com contraste calculado; --tema escuro, --evitar, --css
+  paleta <cor>                gera paleta completa com contraste calculado; --tema escuro|alto-contraste, --evitar, --css
   referencia <url|arquivo>    mede fontes, escala, cores e raios de páginas de que a pessoa gosta
   direcoes <pasta|arquivos>   compara as direções visuais; sai com 1 se duas forem quase iguais
   escolha [pasta]             prepara a escolha da direção por um agente novo, às cegas; sai com 1 se faltar ideias.md
   prancha [pasta]             junta as direções num HTML e num PDF para o dono decidir; rode depois de verificar
+  prancha-marca <pasta|svg>   mostra logos e ícones de 16 a 96 px, claro, escuro, uma cor e como ícone; --nome, --claro, --escuro
   tokens <pasta|arquivos>     confere se as cores e as fontes do código estão no DESIGN.md; sai com 1 se houver desvio
   coletar <pasta>             traz as correções de um projeto para o kit
   empacotar                   gera estilos/ por seção e dist/prompt-unico.md
 `;
 switch (comando) {
   case 'instalar': case 'atualizar': instalar(); break;
+  case 'diagnostico': diagnostico(); break;
   case 'verificar': delegar('verificar.mjs'); break;
   case 'contraste': delegar('contraste.mjs'); break;
   case 'marca': delegar('conferir-marca.mjs'); break;
@@ -185,6 +232,7 @@ switch (comando) {
   case 'direcoes': delegar('comparar-direcoes.mjs'); break;
   case 'escolha': delegar('escolha-cega.mjs'); break;
   case 'prancha': delegar('prancha.mjs'); break;
+  case 'prancha-marca': delegar('prancha-marca.mjs'); break;
   case 'tokens': delegar('conferir-tokens.mjs'); break;
   case 'coletar': coletar(); break;
   case 'empacotar': empacotar(); break;

@@ -10,6 +10,7 @@ Artefatos que qualquer agente de código usa para criar frontend com a sua cara,
 | Gosto que precisa ser repetido a cada projeto | [Perfil de gosto](skill/kit-frontend/references/gosto/perfil.md) tirado das suas reprovações reais |
 | "Está pronto" sem prova | [Verificador](skill/kit-frontend/scripts/verificar.mjs) que abre a tela no navegador e mede |
 | Correção numa tela, esquecida nas outras | Toda reprovação vira regra em `design/correcoes.md` e volta para o kit |
+| Logo que só funciona grande, ou preso num quadrado | [Prancha de marca](skill/kit-frontend/scripts/prancha-marca.mjs) de 16 a 96 px, em uma cor e como ícone, com as regras de [símbolo e ícone](skill/kit-frontend/references/marca/simbolo-e-icone.md) e um [prompt para gerador de imagem](skill/kit-frontend/assets/modelos/prompt-logo.md) |
 | Cara de IA | [Lista do que denuncia](skill/kit-frontend/references/marca/anti-generico.md) e [método de identidade](skill/kit-frontend/references/marca/identidade.md) |
 | "Para todos" só no texto | [Fichas por público](skill/kit-frontend/references/qualidade/publicos.md) e [Libras e mídia](skill/kit-frontend/references/padroes/midia-e-libras.md), ativadas pelo `PRODUTO.md` e cobradas pelo verificador |
 | Reinventar o que já existe | [Padrões](skill/kit-frontend/references/) tirados do [benchmark](docs/pesquisa/benchmark.md) |
@@ -21,7 +22,7 @@ Princípio: **convenção na interação, identidade na expressão.** Como naveg
 
 ## Instalar
 
-Precisa de Node 22 ou mais novo e de git com acesso ao repositório, que é privado. Clone o kit uma vez, ao lado dos seus projetos:
+Precisa de Node 22 ou mais novo e de git com acesso ao repositório, que é privado. O logotipo pede também Python com `fonttools` e `brotli`. Clone o kit uma vez, ao lado dos seus projetos:
 
 ```bash
 git clone https://github.com/gustavomot4/kit-frontend.git
@@ -40,6 +41,14 @@ Para valer em todos os projetos da máquina:
 ```bash
 node ../kit-frontend/bin/kit.mjs instalar --global
 ```
+
+Para saber o que falta na máquina e se o kit está instalado no projeto:
+
+```bash
+node ../kit-frontend/bin/kit.mjs diagnostico
+```
+
+No WSL, o Windows e o Linux têm pastas de usuário diferentes: `--global` de um lado não vale no outro. Instale nos dois, ou aponte a outra pasta com `--home`. Sem Node no WSL, rode o kit com o Node do Windows (`"/mnt/c/Program Files/nodejs/node.exe" ../kit-frontend/bin/kit.mjs ...`), que também acha o Chrome do Windows.
 
 Para atualizar, rode `git pull` no clone e `node ../kit-frontend/bin/kit.mjs atualizar` no projeto. A instalação com `npx github:` não funciona no npm 12, que bloqueia pacotes vindos de git por padrão.
 
@@ -99,6 +108,14 @@ node ../kit-frontend/bin/kit.mjs paleta "#0e5f4b"
 ```
 
 ```bash
+node ../kit-frontend/bin/kit.mjs paleta "#0e5f4b" --tema alto-contraste
+```
+
+```bash
+node ../kit-frontend/bin/kit.mjs prancha-marca design/marca --nome "Nome"
+```
+
+```bash
 node ../kit-frontend/bin/kit.mjs referencia https://site-de-que-voce-gosta.com.br
 ```
 
@@ -112,9 +129,21 @@ Depois de mudar a skill ou um PRD, rode dentro do clone do kit:
 node bin/kit.mjs empacotar
 ```
 
-`verificar` testa 1440 × 900, 768 × 1024, 375 × 812 com toque e 320 × 256 (zoom de 400%), com passada de Tab e movimento reduzido. Também mede letra em 200%, espaçamento, alto contraste, fotos cortadas e peso, e guarda a página inteira (`desktop-inteira.jpg`, `celular-inteira.jpg`), `prancha.html` (a tela sem cada cor e embaçada) e `leitor-de-tela.txt`. Com `publicos:` no `PRODUTO.md`, ou `--publicos`, o rigor muda conforme quem usa. `direcoes` compara as propostas visuais e reprova as quase iguais. `coletar` traz as correções de um projeto para o kit, e é assim que ele aprende o seu gosto. `empacotar` gera os estilos por seção e o prompt único.
+`verificar` testa 1440 × 900, 768 × 1024, 375 × 812 com toque e 320 × 256 (zoom de 400%). Mede foco, movimento reduzido, letra em 200%, espaçamento, alto contraste, fotos cortadas e peso. Guarda a página inteira, `prancha.html` e `leitor-de-tela.txt`. Com `publicos:` no `PRODUTO.md`, ou `--publicos`, o rigor muda conforme quem usa.
+
+Em cada tela informada, o verificador procura âncoras locais sem destino, conteúdo como `R$ NaN` ou templates expostos e até 30 destinos internos distintos. Para links HTTP, informa 404 e 410 confirmados. Redirecionamentos e outras respostas ficam inconclusivos. Links externos e âncoras de outras páginas pedem a [verificação da jornada](skill/kit-frontend/references/qualidade/jornadas.md). Use `<code>` para mostrar exemplos de implementação intencionais.
+
+Para testar o piloto de semântica ARIA, use uma cópia local do `axe.min.js` da [distribuição do axe-core](https://github.com/dequelabs/axe-core/releases/tag/v4.14.0):
+
+```bash
+node ../kit-frontend/bin/kit.mjs verificar http://localhost:5173/agenda --axe ./node_modules/axe-core/axe.min.js
+```
+
+`direcoes` compara propostas visuais e reprova as quase iguais. `coletar` traz as correções de um projeto para o kit. `empacotar` gera os estilos por seção e o prompt único.
 
 ## Estilos de partida
+
+A exploração de [composições](skill/kit-frontend/references/marca/composicao.md) parte da tarefa e dos objetos do domínio para variar a organização da tela. O [estudo do Hydra](skill/kit-frontend/references/marca/aprendizado-hydra.md) registra partes boas e problemas observados, com orientações específicas para [conversa, área de trabalho e revisão](skill/kit-frontend/references/padroes/conversa-e-area-de-trabalho.md). Os modelos de ideias e de design ajudam a levar a direção escolhida para detalhe, estados e celular. A instalação leva as referências completas. O prompt único usa as sínteses marcadas nesses estudos para respeitar seu limite de contexto.
 
 Receitas completas, extraídas de produtos reais. Dão estrutura e medidas; a identidade vem do `DESIGN.md`. [Quando usar cada um e o que trocar antes](skill/kit-frontend/references/recursos/estilos.md).
 
@@ -147,7 +176,7 @@ Marcas, nomes e dados das telas de exemplo são fictícios. O que ainda falha es
 │   ├── assets/
 │   │   ├── modelos/          MARCA.md, DESIGN.md, PRODUTO.md, correções, mídia
 │   │   └── exemplos/         marca e design preenchidos
-│   ├── scripts/              verificador, comparador de direções, contraste, paleta, referências, marca, logotipo, prancha, tokens
+│   ├── scripts/              verificador, comparador de direções, contraste, paleta, referências, marca, logotipo, prancha, prancha de marca, tokens
 │   └── estilos/              PRDs por seção (gerado)
 ├── prds/                     fonte dos estilos, com exemplos e o modelo de PRD novo
 ├── dist/                     prompt único e llms.txt (gerado)

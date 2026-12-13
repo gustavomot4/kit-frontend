@@ -46,6 +46,7 @@ Geradores repetem as mesmas escolhas porque são as médias do que viram. Cada i
 
 - Iniciais ou ícone genérico dentro de um quadrado colorido no lugar do logo. `[script: g-logo-em-quadrado]`
 - Ícone de faíscas para "inteligente", raio para "rápido", escudo para "seguro". `[script: ia-faisca]`
+- Símbolo que soma dois objetos do setor: balão e moeda, casa e ferramenta.
 - Emoji no lugar de ícone. `[script: ia-emoji]`
 - Um ícone do mesmo pacote padrão em cada item, mesmo quando o texto já diz tudo.
 - Seta no fim do botão: "Começar agora →". `[script: ia-seta]`

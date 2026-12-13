@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda de teste</title>
+  <style>
+    body { font: 1.0625rem/1.5 system-ui; margin: 1rem; }
+    a:focus-visible { outline: 3px solid #111; }
+    .so-celular { display: none; }
+    @media (max-width: 600px) { .so-celular { display: inline; } }
+  </style>
+</head>
+<body>
+  <a href="#conteudo">Pular para o conteúdo</a>
+  <main id="conteudo">
+    <h1>Agenda</h1>
+    <ul>
+      <li><a href="tela-boa.html">Agenda completa</a></li>
+      <li><a href="destino-ausente.html">Consultar reservas</a></li>
+      <li><a href="somente-get.html">Consultar horários</a></li>
+      <li><a href="restrito.html">Entrar na área restrita</a></li>
+      <li><a href="mudou.html">Abrir catálogo</a></li>
+      <li><a href="#a%C3%A7%C3%A3o">Ação válida</a></li>
+      <li><a href="#legado">Destino legado</a></li>
+      <li><a href="#top">Voltar ao topo</a></li>
+      <li><a href="#/agenda">Rota do aplicativo</a></li>
+      <li><a href="#:~:text=Agenda">Localizar texto</a></li>
+      <li><a class="so-celular" href="#id-ausente">Horários disponíveis</a></li>
+      <li><a href="https://example.invalid/">Página externa</a></li>
+    </ul>
+    <p id="ação">Valor atual: R$ NaN/mês</p>
+    <a name="legado"></a>
+    <p>Reserva: [object Object]</p>
+    <p>Recibo: {{ reserva.codigo }}</p>
+    <p>Conta: ${conta['nome']}</p>
+    <p>A sigla NaN aparece numa descrição técnica.</p>
+    <p>Exemplo de código: <code>valor: NaN [object Object] {{ exemplo.codigo }}</code>.</p>
+    <div style="opacity: 0"><p>Oculto: [object Object]</p></div>
+    <p role="banana">Avisos atuais</p>
+  </main>
+</body>
+</html>

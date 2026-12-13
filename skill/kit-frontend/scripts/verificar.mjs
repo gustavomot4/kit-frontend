@@ -1,23 +1,32 @@
 #!/usr/bin/env node
 // Abre cada tela no Chrome ou Edge instalado, em quatro tamanhos, e roda tela.js mais uma passada de Tab.
 // Também mede letra em 200%, espaçamento 1.4.12, alto contraste e peso, e guarda a página inteira, a prancha com visão simulada e o que o leitor de tela recebe.
-// Uso: node verificar.mjs <url ou arquivo.html> [outros] [--saida pasta] [--design DESIGN.md] [--produto PRODUTO.md] [--publicos a,b] [--json]
+// Uso: node verificar.mjs <url ou arquivo.html> [outros] [--saida pasta] [--design DESIGN.md] [--produto PRODUTO.md] [--publicos a,b] [--axe arquivo.js] [--json]
 // Saída: 0 sem falha; 1 com falha; 2 não conseguiu rodar ou nenhuma tela abriu. Sem dependências: Node 22+.
 import { spawn, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
+import { stat } from 'node:fs/promises';
 import { join, dirname, resolve, basename } from 'node:path';
 import { tmpdir, homedir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const aqui = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
-const USO = 'Uso: verificar.mjs <url ou arquivo.html> [outros] [--saida pasta] [--design DESIGN.md] [--produto PRODUTO.md] [--publicos a,b] [--json]';
+const USO = 'Uso: verificar.mjs <url ou arquivo.html> [outros] [--saida pasta] [--design DESIGN.md] [--produto PRODUTO.md] [--publicos a,b] [--axe arquivo.js] [--json]';
 if (args.includes('--help') || args.includes('-h')) { console.log(USO); process.exit(0); }
-const valor = nome => { const i = args.indexOf(nome); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };
+const valor = nome => {
+  const i = args.indexOf(nome);
+  if (i < 0) return null;
+  const v = args[i + 1];
+  if (!v || v.startsWith('--')) { console.error(`Informe um valor para ${nome}.\n${USO}`); process.exit(2); }
+  args.splice(i, 2);
+  return v;
+};
 const saida = resolve(valor('--saida') || 'design/verificacao');
 const arquivoDesign = valor('--design') || 'DESIGN.md';
 const arquivoProduto = valor('--produto') || 'PRODUTO.md';
 const publicosPedidos = valor('--publicos');
+const arquivoAxe = valor('--axe');
 const comoJson = args.includes('--json'); if (comoJson) args.splice(args.indexOf('--json'), 1);
 const estranha = args.find(a => a.startsWith('-'));
 if (estranha) { console.error(`Opção desconhecida: ${estranha}\n${USO}`); process.exit(2); }
@@ -25,6 +34,12 @@ if (!args.length) { console.error(USO); process.exit(2); }
 // arquivo que não existe não é tela: sem isto, o script audita a página de erro do navegador e relata falhas falsas
 const faltando = args.filter(a => !/^https?:/.test(a) && !existsSync(/^file:/.test(a) ? fileURLToPath(a.split('?')[0]) : resolve(a.split('?')[0])));
 if (faltando.length) { console.error(`Não achei: ${faltando.join(', ')}. Nada foi verificado.`); process.exit(2); }
+
+let codigoAxe;
+if (arquivoAxe) {
+  try { codigoAxe = readFileSync(arquivoAxe, 'utf8'); }
+  catch (e) { console.error(`Não consegui ler o axe-core em ${arquivoAxe} (${e.code}).`); process.exit(2); }
+}
 
 function acharNavegador() {
   const candidatos = [process.env.CHROME_PATH,
@@ -57,11 +72,20 @@ const perfil = mkdtempSync(join(tmpdir(), 'kit-frontend-'));
 const porta = 9400 + Math.floor(Math.random() * 500);
 const nav = spawn(exe, ['--headless=new', `--remote-debugging-port=${porta}`, `--user-data-dir=${perfil}`, '--no-first-run', '--no-default-browser-check', '--disable-extensions', 'about:blank'], { stdio: 'ignore' });
 const dorme = ms => new Promise(r => setTimeout(r, ms));
-const encerrar = async codigo => { try { nav.kill(); } catch { /* já saiu */ } await dorme(400); try { rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* o sistema limpa depois */ } process.exit(codigo); };
+const encerrar = async codigo => {
+  try { nav.kill(); } catch { /* já saiu */ }
+  await dorme(400);
+  try { rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* o sistema limpa depois */ }
+  process.exitCode = codigo;
+};
 
 let alvo;
 for (let i = 0; i < 60 && !alvo; i++) { await dorme(200); try { alvo = (await (await fetch(`http://127.0.0.1:${porta}/json`)).json()).find(t => t.type === 'page'); } catch { /* subindo */ } }
-if (!alvo) { console.error('O navegador não abriu a porta de depuração.'); await encerrar(2); }
+if (!alvo) {
+  console.error('O navegador não abriu a porta de depuração.');
+  await encerrar(2);
+  process.exit(2);
+}
 const ws = new WebSocket(alvo.webSocketDebuggerUrl);
 await new Promise(r => ws.addEventListener('open', r));
 let id = 0; const esperando = new Map();
@@ -234,24 +258,135 @@ async function lerArvore(pasta, somar, onde) {
   if (semNome.length) somar({ id: 'a11y-nome', nivel: 'falha', msg: `${semNome.length} controle(s) sem nome na árvore de acessibilidade.`, exemplos: semNome.slice(0, 5) }, onde);
 }
 
+const LIMITE_LINKS = 30;
+const estadosDosLinks = new Map();
+async function consultarLink(destino) {
+  const url = new URL(destino);
+  try {
+    if (url.protocol === 'file:') {
+      await stat(fileURLToPath(url));
+      return { estado: 'verificado' };
+    }
+    // HEAD evita baixar a página. Confirme 404/410 com GET, pois alguns servidores tratam os métodos de modo diferente.
+    const options = { redirect: 'manual', signal: AbortSignal.timeout(3500) };
+    let resposta = await fetch(url, { ...options, method: 'HEAD' });
+    if ([404, 405, 410, 501].includes(resposta.status)) {
+      resposta = await fetch(url, options);
+      await resposta.body?.cancel();
+    }
+    const status = resposta.status;
+    if (status === 404 || status === 410) return { estado: 'quebrado', motivo: `HTTP ${status}` };
+    if (resposta.ok) return { estado: 'verificado' };
+    return { estado: 'inconclusivo', motivo: `HTTP ${status}` };
+  } catch (e) {
+    if (url.protocol === 'file:' && ['ENOENT', 'ENOTDIR'].includes(e.code)) {
+      return { estado: 'quebrado', motivo: 'arquivo ausente' };
+    }
+    return { estado: 'inconclusivo', motivo: url.protocol === 'file:' ? 'arquivo não verificado' : 'sem resposta' };
+  }
+}
+
+async function verificarLinks(origem, links, somar) {
+  const unicos = new Map(links.map(link => [link.destino, link]));
+  const destinos = [...unicos.values()].slice(0, LIMITE_LINKS), resultados = [];
+  for (let i = 0; i < destinos.length; i += 6) {
+    const lote = destinos.slice(i, i + 6);
+    resultados.push(...await Promise.all(lote.map(async link => {
+      if (!estadosDosLinks.has(link.destino)) estadosDosLinks.set(link.destino, consultarLink(link.destino));
+      return { ...link, ...await estadosDosLinks.get(link.destino) };
+    })));
+  }
+  const quebrados = resultados.filter(r => r.estado === 'quebrado');
+  const inconclusivos = resultados.filter(r => r.estado === 'inconclusivo');
+  const exemplo = ({ rotulo, destino, motivo }) => `${rotulo ? rotulo + ' → ' : ''}${destino} (${motivo})`;
+  if (quebrados.length) somar({
+    id: 'q-link-interno-quebrado', nivel: 'falha',
+    msg: `${quebrados.length} destino(s) interno(s) ausentes a partir de ${origem}.`,
+    exemplos: quebrados.slice(0, 5).map(exemplo),
+  }, 'links');
+  return {
+    encontrados: unicos.size, consultados: resultados.length, quebrados: quebrados.length,
+    inconclusivos: inconclusivos.length, exemplosInconclusivos: inconclusivos.slice(0, 5).map(exemplo),
+  };
+}
+
+// As regras focam estrutura e estados ARIA, além dos nomes e do contraste já medidos pelo kit.
+const REGRAS_AXE = [
+  'aria-roles', 'aria-allowed-attr', 'aria-conditional-attr', 'aria-hidden-body', 'aria-hidden-focus',
+  'aria-prohibited-attr', 'aria-required-attr', 'aria-required-children', 'aria-required-parent',
+  'aria-valid-attr', 'aria-valid-attr-value',
+];
+
+async function verificarAxe(pasta, somar, onde) {
+  try {
+    const { result: { frameTree } } = await cdp('Page.getFrameTree');
+    const { result: { executionContextId } } = await cdp('Page.createIsolatedWorld', { frameId: frameTree.frame.id });
+    const injetado = await cdp('Runtime.evaluate', { expression: codigoAxe + '\n;void 0', contextId: executionContextId, timeout: 5000 });
+    if (injetado.error || injetado.result?.exceptionDetails) throw new Error('O arquivo do axe-core falhou ao carregar.');
+    const expr = `Promise.race([
+      (async () => {
+        const axe = globalThis.axe;
+        if (typeof axe?.run !== 'function') throw new Error('O arquivo não expôs a função axe.run.');
+        const { violations, incomplete } = await axe.run(document, {
+          runOnly: { type: 'rule', values: ${JSON.stringify(REGRAS_AXE)} }, iframes: false
+        });
+        return { versao: axe.version, violations, incomplete };
+      })(),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('O axe-core excedeu o tempo de execução.')), 10000))
+    ])`;
+    const executado = await cdp('Runtime.evaluate', {
+      expression: expr, contextId: executionContextId, returnByValue: true, awaitPromise: true,
+    });
+    const dados = executado.result?.result?.value;
+    if (!Array.isArray(dados?.violations) || !Array.isArray(dados.incomplete)) {
+      throw new Error(executado.result?.exceptionDetails?.exception?.description || 'O axe-core não devolveu resultados.');
+    }
+    const relatorio = { estado: 'executado', ...dados };
+    writeFileSync(join(pasta, 'axe.json'), JSON.stringify(relatorio, null, 2));
+    for (const v of dados.violations) {
+      somar({
+        id: `a11y-axe-${v.id}`, nivel: 'falha', msg: v.help,
+        exemplos: v.nodes.slice(0, 5).map(n => `${n.target.join(' > ')} · ${n.html.slice(0, 160)}`),
+        referencia: v.helpUrl,
+      }, onde);
+    }
+    return { estado: 'executado', versao: dados.versao, inconclusivos: dados.incomplete.length };
+  } catch (e) {
+    const erro = e.message.split('\n')[0];
+    writeFileSync(join(pasta, 'axe.json'), JSON.stringify({ estado: 'erro', erro }, null, 2));
+    somar({ id: 'a11y-axe-nao-executado', nivel: 'aviso', msg: 'A checagem complementar do axe-core ficou sem resultado.', exemplos: [erro] }, onde);
+    return { estado: 'erro' };
+  }
+}
+
 const relatorios = [];
 for (const entrada of args) {
   const url = /^(https?|file):/.test(entrada) ? entrada : pathToFileURL(resolve(entrada)).href;
   const nomeBase = (/^https?:/.test(entrada) ? new URL(entrada).pathname.replace(/\.html?$/i, '').replace(/\W+/g, '-').replace(/^-|-$/g, '') || 'index' : basename(entrada.split('?')[0], '.html')).toLowerCase();
   const pasta = join(saida, nomeBase); mkdirSync(pasta, { recursive: true });
   const achados = new Map(); const medidas = {}; erros.length = 0;
-  const somar = (a, onde) => { const k = a.id; if (!achados.has(k)) achados.set(k, { ...a, tamanhos: [onde] }); else { const v = achados.get(k); v.tamanhos.push(onde); if (a.nivel === 'falha') { v.nivel = 'falha'; v.msg = a.msg; v.exemplos = a.exemplos; } } };
+  const links = [];
+  const cobertura = arquivoAxe ? { axe: { estado: 'nao-executado' } } : {};
+  const somar = (a, onde) => {
+    if (!achados.has(a.id)) { achados.set(a.id, { ...a, tamanhos: [onde] }); return; }
+    const v = achados.get(a.id);
+    v.tamanhos.push(onde);
+    if (a.nivel === 'falha') { v.nivel = 'falha'; v.msg = a.msg; }
+    v.exemplos = [...new Set([...a.exemplos, ...v.exemplos])].slice(0, 5);
+  };
   try {
     for (const t of TAMANHOS) {
       await abrir(url, t);
       await avaliar(`window.__kitOpcoes = ${JSON.stringify({ papel: t.papel, fontesComMotivo, publicos, superficie })}`);
       const r = await avaliar(tela);
       r.achados.forEach(a => somar(a, r.tamanho));
+      links.push(...r.links);
       medidas[t.papel] = r.medidas;
       if (t.captura) { const c = await fotografar({ format: 'png' }); writeFileSync(join(pasta, `${t.papel}.png`), Buffer.from(c.result.data, 'base64')); }
       if (t.papel === 'desktop' || t.papel === 'celular') await capturarInteira(pasta, t);
       if (t.papel === 'celular') r.medidas.bytes = medirPeso(somar, r.tamanho);
       if (t.papel === 'desktop') {
+        if (arquivoAxe) cobertura.axe = await verificarAxe(pasta, somar, r.tamanho);
         const { lista, movimento } = await passarTab();
         const semSinal = lista.filter(f => !f.muda).map(f => f.nome);
         if (semSinal.length) somar({ id: 'a11y-foco-invisivel', nivel: 'falha', msg: `${semSinal.length} de ${lista.length} paradas de Tab sem mudança visível.`, exemplos: semSinal.slice(0, 5) }, r.tamanho);
@@ -267,10 +402,11 @@ for (const entrada of args) {
         await lerArvore(pasta, somar, r.tamanho);
       }
     }
+    cobertura.links = await verificarLinks(entrada, links, somar);
     if (erros.length) somar({ id: 'erro-javascript', nivel: 'falha', msg: `${erros.length} erro(s) de JavaScript ao abrir a tela.`, exemplos: [...new Set(erros)].slice(0, 3) }, 'todos');
   } catch (e) { somar({ id: 'nao-abriu', nivel: 'falha', msg: `Não consegui auditar: ${e.message.split('\n')[0]}`, exemplos: [] }, '-'); }
   const lista = [...achados.values()].sort((a, b) => (a.nivel === b.nivel ? 0 : a.nivel === 'falha' ? -1 : 1) || a.id.localeCompare(b.id));
-  const rel = { tela: entrada, capturas: pasta, publicos, abriu: !achados.has('nao-abriu'), falhas: lista.filter(a => a.nivel === 'falha').length, avisos: lista.filter(a => a.nivel === 'aviso').length, achados: lista, medidas };
+  const rel = { tela: entrada, capturas: pasta, publicos, abriu: !achados.has('nao-abriu'), falhas: lista.filter(a => a.nivel === 'falha').length, avisos: lista.filter(a => a.nivel === 'aviso').length, achados: lista, medidas, cobertura };
   writeFileSync(join(pasta, 'resultado.json'), JSON.stringify(rel, null, 1));
   relatorios.push(rel);
 }
@@ -280,6 +416,13 @@ if (comoJson) console.log(JSON.stringify(relatorios, null, 1));
 else for (const r of relatorios) {
   console.log(`\n${r.tela}\n  ${r.falhas} falha(s), ${r.avisos} aviso(s). Capturas em ${r.capturas}`);
   for (const a of r.achados) { console.log(`  ${a.nivel === 'falha' ? 'FALHA' : 'aviso'}  ${a.id}: ${a.msg} [${a.tamanhos.join(', ')}]`); a.exemplos.forEach(x => console.log(`         - ${x}`)); }
+  const links = r.cobertura.links;
+  if (links?.encontrados) {
+    console.log(`  links internos: ${links.consultados}/${links.encontrados} consultados, ${links.inconclusivos} inconclusivo(s).`);
+    links.exemplosInconclusivos.forEach(x => console.log(`         - ${x}`));
+  }
+  const axe = r.cobertura.axe;
+  if (axe?.estado === 'executado') console.log(`  axe-core ${axe.versao}: ${axe.inconclusivos} regra(s) inconclusiva(s). Consulte axe.json.`);
   const d = r.medidas.desktop, peso = r.medidas.celular?.bytes; if (d) console.log(`  medidas: fontes ${d.fontes.join(', ')}; tamanhos ${d.tamanhosDeFonte.join(' ')}; ${d.palavrasNaDobra} palavras na dobra${peso ? `; ${(peso / MB).toFixed(1).replace('.', ',')} MB no celular` : ''}`);
 }
 console.log(`\nNão coberto por este script: leitor de tela real, teste com pessoas, estados que dependem de interação, texto sobre imagem e o que só a cor separa. Olhe a página até o fim em desktop-inteira.jpg e celular-inteira.jpg, depois prancha.html e leitor-de-tela.txt, e faça o roteiro de references/qualidade/acessibilidade.md.`);

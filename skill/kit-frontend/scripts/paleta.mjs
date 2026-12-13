@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Gera uma paleta completa a partir de uma cor, com todos os pares calculados pela fórmula da WCAG.
-// Uso: node paleta.mjs "#0e5f4b" [--tema claro|escuro] [--evitar "#d71920,#8d0de3"] [--css]
+// Uso: node paleta.mjs "#0e5f4b" [--tema claro|escuro|alto-contraste] [--evitar "#d71920,#8d0de3"] [--css]
 // Saída: 0 todos os pares passam; 1 algum par reprova; 2 entrada inválida.
 import { lerCor, razao } from './contraste.mjs';
 
@@ -10,9 +10,9 @@ const tema = opcao('--tema') || 'claro';
 const evitar = (opcao('--evitar') || '').split(',').map(s => s.trim()).filter(Boolean);
 const comoCss = args.includes('--css'); if (comoCss) args.splice(args.indexOf('--css'), 1);
 const estranha = args.find(a => a.startsWith('-'));
-if (estranha) { console.error(`Opção desconhecida: ${estranha}\nUso: paleta.mjs "#0e5f4b" [--tema claro|escuro] [--evitar "#d71920,#8d0de3"] [--css]`); process.exit(2); }
+if (estranha) { console.error(`Opção desconhecida: ${estranha}\nUso: paleta.mjs "#0e5f4b" [--tema claro|escuro|alto-contraste] [--evitar "#d71920,#8d0de3"] [--css]`); process.exit(2); }
 const semente = args[0];
-if (!semente || !lerCor(semente) || !['claro', 'escuro'].includes(tema)) { console.error('Uso: paleta.mjs "#0e5f4b" [--tema claro|escuro] [--evitar "#d71920,#8d0de3"] [--css]'); process.exit(2); }
+if (!semente || !lerCor(semente) || !['claro', 'escuro', 'alto-contraste'].includes(tema)) { console.error('Uso: paleta.mjs "#0e5f4b" [--tema claro|escuro|alto-contraste] [--evitar "#d71920,#8d0de3"] [--css]'); process.exit(2); }
 
 const paraLinear = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; };
 function paraOklch(rgb) {
@@ -43,9 +43,9 @@ function ajustar(L, C, h, fundo, minimo, sentido) {
 }
 
 const s = paraOklch(lerCor(semente));
-const c = {}; const notas = []; const claro = tema === 'claro';
+const c = {}; const notas = []; const claro = tema === 'claro', alto = tema === 'alto-contraste';
 const h = s.h, tinta = Math.min(s.C, .02);
-const BRANCO = '#ffffff';
+const BRANCO = '#ffffff', PRETO = '#000000';
 const RETORNO = { danger: 27, success: 150, warning: 70, info: 250 };
 
 if (claro) {
@@ -71,6 +71,16 @@ if (claro) {
     c[n] = ajustar(.5, .14, m, c[`${n}-soft`], 4.6, -1);
   }
   c['on-danger'] = BRANCO;
+} else if (alto) {
+  // Outro tema, não o escuro: preto e branco, e a cor da marca só onde há ação, clareada até 7:1
+  c.background = PRETO; c.surface = PRETO;
+  for (const n of ['on-background', 'on-surface', 'muted', 'line', 'border-control', 'primary-hover']) c[n] = BRANCO;
+  c.primary = ajustar(Math.max(s.L, .8), s.C, h, PRETO, 7.1, 1);
+  c['on-primary'] = PRETO;
+  c['primary-text'] = c.primary; c['primary-soft'] = PRETO; c['on-primary-soft'] = c.primary; c.focus = c.primary;
+  for (const [n, m] of Object.entries(RETORNO)) { c[`${n}-soft`] = PRETO; c[n] = ajustar(.8, .12, m, PRETO, 7.1, 1); }
+  c['on-danger'] = PRETO;
+  notas.push('Alto contraste: texto em 7:1, borda branca em todo campo e situação sempre com ícone e texto. Respeite forced-colors e entregue o logo em versão de uma cor.');
 } else {
   c.background = hex(.19, Math.min(s.C, .012), h); c.surface = hex(.235, Math.min(s.C, .014), h);
   const clara = hex(.93, Math.min(s.C, .01), h);
@@ -116,7 +126,8 @@ if (comoCss) console.log(`:root {\n${Object.entries(c).map(([k, v]) => `  --${k}
 else console.log(`colors:\n${Object.entries(c).map(([k, v]) => `  ${k}: "${v}"`).join('\n')}`);
 console.log(`\nContraste, tema ${tema}, a partir de ${semente}:`);
 let reprovados = 0;
-for (const [a, b, min] of PARES) {
+for (const [a, b, base] of PARES) {
+  const min = alto && base === 4.5 ? 7 : base;
   const r = contra(c[a], c[b]), ok = r >= min; if (!ok) reprovados++;
   console.log(`  ${ok ? 'passa' : 'FALHA'} ${r.toFixed(2).replace('.', ',')}:1  ${a} sobre ${b}  (mínimo ${String(min).replace('.', ',')})`);
 }

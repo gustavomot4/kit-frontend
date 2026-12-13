@@ -38,6 +38,7 @@ As regras marcadas com `[script]` são checadas por `scripts/verificar.mjs`. As 
 
 - **Por imagem, não por texto.** Mostre três propostas em imagem, com texto mínimo. "o core são as imagens, não exagere nos textos" (28/10).
 - **Pega o melhor de cada proposta.** Escolher "a A com a agenda da B" é normal. Registre a mistura no `DESIGN.md`.
+- **Misturar é decisão dele.** Gostar de duas ideias não é pedir as duas juntas: "juntando os dois ficou ridiculo" (13/12). Mais sinais em `references/marca/simbolo-e-icone.md`.
 - **Decide com a equipe e o cliente.** Entregue as imagens num formato fácil de repassar (PDF ou página). Um pedido do cliente pode vetar parte da proposta: a agenda em grade, com horas num eixo e dias no outro, foi exigência.
 - **Testa de verdade e volta com lista.** Quando ele reclama de uma tela, verifique todas: "tem várias páginas com esse mesmo problema".
 - **Pede prova.** Diga o que rodou, com o resultado real, e o que não foi verificado.

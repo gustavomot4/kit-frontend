@@ -77,4 +77,4 @@ for (const entrada of args) {
 }
 console.log('\nCopie o raciocínio, nunca a marca, a fonte, a imagem ou o texto. Capturas em ' + saida + '.');
 ws.close(); nav.kill(); await dorme(400); try { rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* o sistema limpa depois */ }
-process.exit(medidas ? 0 : 2);
+process.exitCode = medidas ? 0 : 2;

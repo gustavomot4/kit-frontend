@@ -7,6 +7,8 @@ import { mkdtempSync, writeFileSync, readFileSync, existsSync, mkdirSync, rmSync
 import { join, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createServer } from 'node:http';
+import { once } from 'node:events';
 import { razao, lerCor, paresDoDesign } from '../skill/kit-frontend/scripts/contraste.mjs';
 
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,6 +21,7 @@ const SONDA_IA = join(raiz, 'ferramentas', 'fixtures', 'sonda-cara-de-ia.html');
 const SONDA_FOTOS = join(raiz, 'ferramentas', 'fixtures', 'sonda-fotos.html');
 const SONDA_CAMADA = join(raiz, 'ferramentas', 'fixtures', 'sonda-camada-fixa.html');
 const SONDA_SITE = join(raiz, 'ferramentas', 'fixtures', 'sonda-marca-e-site.html');
+const SONDA_ROTAS = join(raiz, 'ferramentas', 'fixtures', 'sonda-rotas-e-conteudo.html');
 
 test('instala num projeto vazio com skill, pontes e correções', () => {
   const p = temp();
@@ -97,6 +100,76 @@ test('o verificador reprova a tela ruim e aprova a boa', () => {
 });
 
 const lerRelatorio = r => JSON.parse(r.stdout.slice(0, r.stdout.lastIndexOf('\n\nNão coberto')));
+
+test('o verificador encontra âncora móvel, destino HTTP ausente e rastros visíveis', async () => {
+  const p = temp();
+  const requisicoes = [];
+  const fixtures = new Map([
+    ['/sonda.html', SONDA_ROTAS], ['/tela-boa.html', BOA],
+    ['/fontes/public-sans-latin-wght-normal.woff2', join(dirname(BOA), 'fontes/public-sans-latin-wght-normal.woff2')],
+  ]);
+  const server = createServer((req, res) => {
+    requisicoes.push(`${req.method} ${req.url}`);
+    if (req.url === '/restrito.html') return res.writeHead(403).end();
+    if (req.url === '/mudou.html') return res.writeHead(302, { location: 'https://example.invalid/' }).end();
+    if (req.url === '/somente-get.html' && req.method === 'GET') return res.writeHead(200).end('Horários');
+    if (!fixtures.has(req.url)) return res.writeHead(404).end();
+    res.setHeader('Content-Type', req.url.endsWith('.woff2') ? 'font/woff2' : 'text/html; charset=utf-8');
+    res.end(readFileSync(fixtures.get(req.url)));
+  });
+  server.listen(0, '127.0.0.1');
+  try {
+    await once(server, 'listening');
+    const origem = `http://127.0.0.1:${server.address().port}`;
+    const cmd = spawn(process.execPath, [join(raiz, 'bin', 'kit.mjs'), 'verificar', origem + '/sonda.html', origem + '/tela-boa.html', '--saida', p, '--json']);
+    let stdout = '', stderr = '';
+    cmd.stdout.setEncoding('utf8').on('data', texto => stdout += texto);
+    cmd.stderr.setEncoding('utf8').on('data', texto => stderr += texto);
+    const [status] = await once(cmd, 'close');
+    assert.equal(status, 1, stderr);
+    const [sonda, boa] = lerRelatorio({ stdout });
+    const achar = id => sonda.achados.find(a => a.id === id);
+    assert.deepEqual(achar('q-ancora-sem-destino').exemplos, ['Horários disponíveis → #id-ausente']);
+    assert.match(achar('q-link-interno-quebrado').exemplos.join('\n'), /Consultar reservas.*destino-ausente\.html \(HTTP 404\)/);
+    assert.equal(achar('q-link-interno-quebrado').exemplos.length, 1);
+    const rastros = achar('q-texto-de-implementacao').exemplos.join('\n');
+    for (const trecho of ['R$ NaN', '[object Object]', '{{ reserva.codigo }}', "${conta['nome']}"]) assert.ok(rastros.includes(trecho), trecho);
+    assert.doesNotMatch(rastros, /Exemplo|Oculto|sigla/);
+    assert.equal(sonda.cobertura.links.consultados, 5);
+    assert.equal(sonda.cobertura.links.inconclusivos, 2);
+    assert.ok(requisicoes.includes('HEAD /somente-get.html') && requisicoes.includes('GET /somente-get.html'));
+    assert.deepEqual(boa.achados, []);
+  } finally {
+    server.closeAllConnections();
+    await new Promise(done => server.close(done));
+    rmSync(p, { recursive: true, force: true });
+  }
+});
+
+test('o verificador aponta arquivo local ausente e registra o resultado do axe', () => {
+  const p = temp();
+  try {
+    const arquivo = process.env.KIT_TEST_AXE || join(raiz, 'ferramentas', 'fixtures', 'sonda-axe-invalido.js');
+    const r = kit('verificar', SONDA_ROTAS, BOA, '--axe', arquivo, '--saida', p, '--json');
+    assert.equal(r.status, 1, r.stderr);
+    const [sonda, boa] = lerRelatorio(r);
+    const links = sonda.achados.find(a => a.id === 'q-link-interno-quebrado').exemplos;
+    assert.equal(links.length, 4);
+    assert.ok(links.some(link => link.includes('destino-ausente.html (arquivo ausente)')));
+    assert.ok(!links.some(link => link.includes('tela-boa.html')));
+    const axe = JSON.parse(readFileSync(join(sonda.capturas, 'axe.json'), 'utf8'));
+    if (process.env.KIT_TEST_AXE) {
+      assert.equal(axe.estado, 'executado');
+      assert.ok(sonda.achados.some(a => a.id === 'a11y-axe-aria-roles' && a.nivel === 'falha'));
+      assert.deepEqual(boa.achados, []);
+    } else {
+      assert.equal(axe.estado, 'erro');
+      assert.deepEqual(boa.achados.map(a => a.id), ['a11y-axe-nao-executado']);
+    }
+  } finally {
+    rmSync(p, { recursive: true, force: true });
+  }
+});
 
 test('a sonda de acessibilidade aponta os defeitos plantados', () => {
   const s = temp();
@@ -438,9 +511,9 @@ test('logotipo.py gera curvas sem texto', t => {
   rmSync(p, { recursive: true, force: true });
 });
 
-test('paleta passa em qualquer cor, nos dois temas, e o contraste confirma', () => {
+test('paleta passa em qualquer cor, nos três temas, e o contraste confirma', () => {
   const p = temp();
-  for (const tema of ['claro', 'escuro']) for (const cor of ['#0e5f4b', '#b3261e', '#ffd400', '#00bcd4', '#f57c00', '#2eab5b', '#1565c0', '#6a1b9a', '#8d0de3', '#ff4655', '#111111', '#ffffff', '#a87400', '#999999', '#e91e63', '#00ff00']) {
+  for (const tema of ['claro', 'escuro', 'alto-contraste']) for (const cor of ['#0e5f4b', '#b3261e', '#ffd400', '#00bcd4', '#f57c00', '#2eab5b', '#1565c0', '#6a1b9a', '#8d0de3', '#ff4655', '#111111', '#ffffff', '#a87400', '#999999', '#e91e63', '#00ff00']) {
     const r = kit('paleta', cor, '--tema', tema);
     assert.equal(r.status, 0, `${cor} ${tema}: ${r.stdout}`);
     writeFileSync(join(p, 'DESIGN.md'), `---\n${r.stdout.split(/\r?\n\r?\n/)[0]}\n---\n`);
@@ -453,6 +526,10 @@ test('paleta passa em qualquer cor, nos dois temas, e o contraste confirma', () 
   assert.match(kit('paleta', '#0e5f4b', '--evitar', '#187a43').stdout, /pediu para evitar/);
   assert.match(kit('paleta', '#0e5f4b', '--css').stdout, /--primary: #0e5f4b;/);
   assert.equal(kit('paleta', 'azul').status, 2);
+  assert.equal(kit('paleta', '#0e5f4b', '--tema', 'sepia').status, 2);
+  const alto = kit('paleta', '#0e5f4b', '--tema', 'alto-contraste').stdout;
+  assert.match(alto, /background: "#000000"/); assert.match(alto, /on-primary: "#000000"/); assert.match(alto, /mínimo 7\)/); assert.doesNotMatch(alto, /FALHA/);
+  assert.match(kit('paleta', '#ffd400', '--tema', 'alto-contraste').stdout, /primary: "#ffd400"/, 'cor que passa não muda');
   rmSync(p, { recursive: true, force: true });
 });
 
@@ -625,8 +702,46 @@ test('logotipo.py aplica kerning e eixos, põe o símbolo e grava as variantes',
   rmSync(p, { recursive: true, force: true });
 });
 
+test('diagnostico diz o que falta e onde o kit está instalado', () => {
+  const p = temp();
+  const antes = kit('diagnostico', p);
+  assert.ok([0, 1].includes(antes.status), antes.stderr);
+  for (const x of [/Node \d+/, /navegador/, /Python/, /não instalado em/]) assert.match(antes.stdout, x);
+  assert.equal(kit('instalar', p).status, 0);
+  assert.match(kit('diagnostico', p).stdout, /\n {2}nota {2}instalado em [^\n]*versão \d+\.\d+\.\d+/);
+  rmSync(p, { recursive: true, force: true });
+});
+
+test('prancha-marca mostra cada SVG e acusa texto, fundo quadrado e nome que confunde', () => {
+  const p = temp();
+  writeFileSync(join(p, 'icone.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#0e5f4b"/><path d="M40 30h20v40H40z" fill="#fff"/></svg>');
+  writeFileSync(join(p, 'simbolo.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="40" y="0" width="20" height="100" stroke-width="100" fill="#0e5f4b"/></svg>');
+  const ok = kit('prancha-marca', p, '--nome', 'Oficina 1');
+  assert.ok([0, 2].includes(ok.status), ok.stdout + ok.stderr);
+  const html = readFileSync(join(p, 'prancha-marca.html'), 'utf8');
+  for (const v of ['icone.svg', 'simbolo.svg', 'Área segura', 'Na barra do aplicativo', 'Uma cor', 'data:image/svg+xml;base64,']) assert.ok(html.includes(v), v);
+  assert.match(ok.stdout, /icone\.svg: Fundo quadrado/);
+  assert.doesNotMatch(ok.stdout, /simbolo\.svg: Fundo quadrado/, 'stroke-width não conta como largura');
+  assert.match(ok.stdout, /tem 1, l ou I/);
+  if (ok.status === 0) assert.ok(existsSync(join(p, 'prancha-marca.png')), 'a captura fica ao lado do HTML');
+  writeFileSync(join(p, 'logo.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80"><text x="0" y="60">Nome</text></svg>');
+  const falha = kit('prancha-marca', join(p, 'logo.svg'));
+  assert.ok([1, 2].includes(falha.status)); assert.match(falha.stdout, /FALHA logo\.svg: Texto em <text>/);
+  writeFileSync(join(p, 'sem.svg'), '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h10v10H0z"/></svg>');
+  assert.match(kit('prancha-marca', join(p, 'sem.svg')).stdout, /FALHA sem\.svg: Sem viewBox/);
+  assert.equal(kit('prancha-marca', join(p, 'nada')).status, 2);
+  assert.equal(kit('prancha-marca', p, '--cor', '#000').status, 2);
+  rmSync(p, { recursive: true, force: true });
+});
+
 test('prompt único cabe e traz o essencial', () => {
   const t = readFileSync(join(raiz, 'dist/prompt-unico.md'), 'utf8');
   assert.ok(t.length / 3.4 < 32000, `${Math.round(t.length / 3.4)} tokens`);
   for (const x of ['G01', 'Convenção na interação', 'WCAG 2.2', 'padroes/lista-tabela', 'Tela-modelo', 'Primeiro, a superfície', 'Gerar imagem, vídeo, som e 3D']) assert.ok(t.includes(x), x);
+  for (const nome of ['marca/composicao.md', 'marca/aprendizado-hydra.md', 'marca/criatividade.md', 'padroes/conversa-e-area-de-trabalho.md']) {
+    const completo = readFileSync(join(raiz, 'skill/kit-frontend/references', nome), 'utf8').replace(/\r\n/g, '\n');
+    const compacto = completo.match(/<!-- prompt-unico:inicio -->([\s\S]*?)<!-- prompt-unico:fim -->/)[1].trim();
+    assert.ok(t.includes(compacto), `síntese ausente: ${nome}`);
+    assert.ok(!t.includes(completo), `estudo completo duplicado no prompt: ${nome}`);
+  }
 });

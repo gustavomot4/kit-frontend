@@ -19,6 +19,31 @@ Uma linha por direção. No máximo uma pode partir da primeira ideia.
 
 | Direção | Conceito | De onde veio | Parte da primeira ideia? |
 | --- | --- | --- | --- |
-| A | <uma frase, com a tensão "X, mas Y"> | <referência, mundo do produto ou marca> | <sim ou não> |
+| A | <uma frase que liga o mundo do produto à experiência> | <referência, mundo do produto ou marca> | <sim ou não> |
 | B | <uma frase> | <origem> | <sim ou não> |
 | C | <uma frase> | <origem> | <sim ou não> |
+
+## Decisões de composição
+
+Use `references/marca/composicao.md`. Mantenha a mesma tarefa e os mesmos dados nas propostas. Preencha somente as decisões pertinentes ao produto.
+
+**Tarefa e condição de sucesso** — <o que a pessoa precisa conseguir e como perceberá a conclusão>.
+
+**Objeto reconhecível do domínio** — <o que orienta a organização, como documento, entrega, cadeira ou pedido>.
+
+**Direção existente a preservar** — <sinais já aprovados e motivo para mantê-los, quando houver>.
+
+| Decisão | A | B | C |
+| --- | --- | --- | --- |
+| Por onde a pessoa começa | <entrada> | <entrada> | <entrada> |
+| O que ocupa a maior área | <conteúdo> | <conteúdo> | <conteúdo> |
+| Como os itens se agrupam | <composição> | <composição> | <composição> |
+| Como abre o detalhe e volta | <interação> | <interação> | <interação> |
+| Recurso de expressão e sua função | <escolha e efeito> | <escolha e efeito> | <escolha e efeito> |
+| Adaptação ao celular | <mudança de composição> | <mudança de composição> | <mudança de composição> |
+
+**Diferença perceptível com a cor removida** — <o que faz as direções serem reconhecidas pela hierarquia, imagem e composição>.
+
+**Estado que pode desafiar a ideia** — <conteúdo longo, vazio, seleção, falha ou outro estado relevante>.
+
+**Hipótese a validar** — <qual decisão depende de informação ou recurso ainda ausente>.

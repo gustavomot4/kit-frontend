@@ -22,6 +22,16 @@ Avisos continuam nos outros exemplos, como fonte comum, texto na primeira dobra 
 6. Da [mudança 3](testes/2026-10-31-ritual-completo/relatorio.md): repetir o ritual com as correções, em mais briefs e com controle sem kit. Conferir o gesto de "linha com marcos", que apareceu em 3 de 3 telas, e o possível falso alarme de `a11y-letra-200` com media queries em `rem`.
 7. Do [teste da oficina](testes/2026-11-01-oficina/relatorio.md): repetir com a 3.2.0 num sistema de trabalho, com pessoas do público e com controle sem kit.
 
+## Do logo feito sem o kit (13/12/2026)
+
+Origem: [relatório](testes/2026-12-13-logo-sem-kit/relatorio.md) e [plano](testes/2026-12-13-logo-sem-kit/plano.md).
+
+1. **Prompt único no limite.** Com as mudanças de 13/12, `dist/prompt-unico.md` tem cerca de 31.937 tokens, a 63 do teto de 32 mil de `ferramentas/testar.mjs`; antes eram 31.726. Por isso os sinais de 13/12 e o detalhe de símbolo ficaram fora das sínteses. A próxima referência nova exige decidir com o dono o que vira síntese.
+2. **WSL com o Node do Linux.** `verificar.mjs`, `prancha.mjs` e `prancha-marca.mjs` não acham o Chrome do Windows. O caminho que funciona é rodar o kit com o Node do Windows, como o `diagnostico` explica. O ramo do WSL no `diagnostico` não foi executado: a máquina do teste não tinha Node no WSL.
+3. **Área segura medida.** `prancha-marca.mjs` desenha o círculo da área segura; medir o que fica fora dele exige ler os pixels da captura.
+4. **Sinais de um projeto só.** As entradas de 13/12 em `references/gosto/perfil.md` vêm de um produto. Viram regra quando aparecerem em outro.
+5. **Futurista sem escolha.** A orientação de `references/marca/criatividade.md` ainda não passou por uma escolha do dono.
+
 ## Decisões em aberto
 
 - **Licença:** o repositório ainda não tem. Sem ela, ninguém além do dono tem direito de uso.

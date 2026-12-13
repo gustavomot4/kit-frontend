@@ -1,4 +1,20 @@
-# Criatividade: o que os sites admirados fazem
+<!-- prompt-unico:inicio -->
+# Criatividade
+
+## Primeiro, a superfície
+
+| Superfície | Expressão |
+| --- | --- |
+| Marca | Imagem, escala, ritmo e mensagem conforme a identidade |
+| Trabalho | Composição funcional, hierarquia e detalhes reconhecíveis |
+| Tarefa curta | Clareza no fluxo, marca na abertura e na conclusão |
+
+Nas referências, registre sinal observado, mensagem percebida, regra aproveitável e aplicação. Marque interpretações. Defina o que se repete e o que varia por superfície. Escolha cores, fontes, formas e mídia conforme a marca.
+
+Use o repertório de composição e o estudo do Hydra. Compare direções com a mesma tarefa e conteúdo. Confira detalhe, estados e celular. Contraste, foco, teclado e redução de movimento acompanham a expressão.
+<!-- prompt-unico:fim -->
+
+## O que os sites admirados fazem
 
 Referências do dono de 30/10 e 01/11/2026; interpretações do agente. Evidências em `docs/pesquisa/referencias-sites.md` e `docs/pesquisa/identidade-e-sistemas.md`, no repositório do kit. A síntese abaixo acompanha a instalação. Crie a expressão a partir de `MARCA.md`.
 
@@ -7,7 +23,7 @@ Referências do dono de 30/10 e 01/11/2026; interpretações do agente. Evidênc
 | Superfície | Exemplos | Expressão |
 | --- | --- | --- |
 | **Marca** | Landing, site, página de produto, abertura de app, jogo | Alta. Aplique tudo abaixo |
-| **Trabalho** | Sistema, painel, cadastro, tela usada o dia inteiro | Contida. `references/gosto/perfil.md` manda (G01 a G03). Use uma ou duas ideias daqui, como escala no dado principal e o elemento-assinatura |
+| **Trabalho** | Sistema, painel, cadastro, tela usada o dia inteiro | Expressão na organização do trabalho, na hierarquia e nos detalhes de marca. `references/gosto/perfil.md` orienta clareza e densidade (G01 a G03). Explore composição com função |
 | **Tarefa curta** | Cadastro, pagamento, passo a passo | Baixa no meio do fluxo. Marca na abertura e na conclusão |
 
 ## O que a primeira rodada ensinou
@@ -59,3 +75,25 @@ Respeite o piso do kit. Evite:
 Em superfície de marca, cada direção tem hierarquia e recursos visuais com propósito que continuam nos componentes. Escala, área de cor e tema dependem de `MARCA.md` e da tarefa. Confira identidade e clichês em `references/marca/identidade.md` e `references/marca/anti-generico.md`.
 
 Identidade exigente não dispensa o piso: contraste, foco, teclado, zoom e movimento reduzido continuam valendo.
+
+## Criatividade a partir do uso
+
+Em [composicao.md](composicao.md), explore estruturas a partir da pergunta que a pessoa quer responder. Conversa, mapa com inspetor, comparação por critérios, documento anotado e índice pesquisável são possibilidades. Escolha a que ajuda a tarefa e desenvolva tipografia, imagem, cor e voz em torno dela.
+
+O [estudo do Hydra](aprendizado-hydra.md) reúne partes boas, problemas e evidências. A composição entre conversa, mapa e revisão deu expressão ao trabalho. Faixas redundantes, excesso de acento, detalhes técnicos na entrada e falhas de rolagem exigiram correção. A lição transferível é relacionar a expressão à tarefa e à área útil. Preto, laranja e canvas são escolhas daquele produto.
+
+Ao criar as direções, use o mesmo conteúdo e explique o efeito de cada composição. Depois de escolher, leve o motivo visual para seleção, detalhe, vazio, erro e celular. Uma captura de abertura ajuda a escolher a atmosfera. A jornada mostra como essa atmosfera se sustenta durante o uso.
+
+## Quando pedem futurista, digital ou jovem
+
+Origem: pedido do dono em 13/12/2026, para a marca de um app de bicos: "as cores poderia ser uma cores mais jovens algo mais digital futuristga". Orientação do agente, sem escolha do dono registrada até agora.
+
+Os atalhos de futurista estão todos em `references/marca/anti-generico.md`: quase preto com neon, degradê de roxo para azul, vidro, faísca. Mostrar só eles é entregar o clichê que o pedido parece pedir. O que dá a sensação sem o atalho:
+
+- **Cor viva fora da faixa do índigo,** em área grande, no tema claro. Cor de marca em área grande é o que o dono cita em Nubank e iFood (`references/gosto/perfil.md`).
+- **Contraste forte** entre essa cor e um neutro tingido por ela.
+- **Degradê só como luz,** entre matizes vizinhos, em superfície grande, nunca em texto.
+- **Forma precisa:** raio e traço medidos e repetidos, uma geometria que só a marca usa.
+- **Movimento que mostra causa,** o que mudou depois do toque, e não brilho.
+
+Para mostrar, separe as paletas por personalidade (jovem e digital, séria, viva), cada uma no mesmo símbolo e no mesmo pedaço de tela, com o contraste do botão calculado por `scripts/paleta.mjs`. Na rodada em que as paletas vieram assim, o dono respondeu com mais precisão.

@@ -1,17 +1,13 @@
-# Kit de frontend (versão 3.2.0): prompt único
+# Kit de frontend (versão 3.3.0): prompt único
 
-Cole este arquivo numa conversa com qualquer LLM. Tudo o que o texto cita em `references/` está incluído abaixo. Sem acesso a arquivos ou terminal, a resposta entrega o HTML e os comandos e diz o que não pôde executar. Os estilos de partida e os scripts ficam no repositório.
+Cole este arquivo numa conversa com qualquer LLM. As referências de uso estão incluídas abaixo, com sínteses dos estudos e do repertório de composição. Os textos completos, os estilos de partida e os scripts ficam no repositório. Sem acesso a arquivos ou terminal, entregue o HTML e os comandos e relate os limites da verificação.
 
 
 # Kit de frontend
 
-Objetivo: entregar uma interface que o dono aprova sem rodadas de refatoração, que tem cara própria e que todos conseguem usar.
-
-O retrabalho nasce de cinco causas, e cada etapa abaixo ataca uma: visual decidido sem saber o que a marca quer dizer; código antes da direção visual aprovada; gosto que precisa ser repetido a cada projeto; qualidade autodeclarada sem medição; correção feita numa tela e esquecida nas outras.
-
 ## Antes de qualquer coisa
 
-1. Leia `references/gosto/perfil.md` e `references/gosto/correcoes-coletadas.md`. O resto, só quando a etapa pedir: cada arquivo aberto custa contexto e limite de uso. Num teste real, ler tudo no início levou o contexto a 275 mil tokens. Scripts são para rodar, não para ler.
+1. Leia `references/gosto/perfil.md` e `references/gosto/correcoes-coletadas.md`. Abra as outras referências conforme a etapa pedir.
 2. No projeto, leia o que existir: `design/correcoes.md`, `DESIGN.md`, `MARCA.md`, `PRODUTO.md`.
 3. Em caso de conflito, vale esta ordem:
    1. O piso de `references/qualidade/acessibilidade.md`. Se um pedido bater nele, avise e proponha uma saída.
@@ -30,6 +26,7 @@ O retrabalho nasce de cinco causas, e cada etapa abaixo ataca uma: visual decidi
 | Site institucional ou landing, novo | Etapas 1 a 8. A home é a tela principal, e os estados da etapa 5 vêm de `references/padroes/landing.md` |
 | Produto existente sem `DESIGN.md`, ou "está com cara de IA" | Rode a verificação nas telas atuais, mostre o diagnóstico com capturas e siga as etapas 1 a 8. Se já há marca, a etapa 2 a documenta |
 | Pedido de marca, identidade ou brief | Etapas 1 a 4: o kit de identidade vem depois da direção |
+| Só logo ou ícone | Brief curto; depois `references/marca/simbolo-e-icone.md` e `scripts/prancha-marca.mjs` |
 | Tela nova com `DESIGN.md` aprovado | Etapas 6 a 8 |
 | Ajuste pontual | Etapas 6 a 8, só na tela e nas iguais a ela |
 | Pedido só de revisão | Etapa 7, sem alterar nada |
@@ -48,11 +45,11 @@ Estas regras moram em `references/`, mas valem já nas três direções. Deixá-
 
 ### 1. Entender
 
-Crie `PRODUTO.md` a partir de `assets/modelos/produto.md`. Deduza o que puder do código e dos documentos. Pergunte no máximo 5 coisas, cada uma com a sua recomendação, e só o que muda decisão de tela. Preencha `publicos:` e siga `references/qualidade/publicos.md`: quem vai usar muda as decisões e o rigor da verificação.
+Crie `PRODUTO.md` a partir de `assets/modelos/produto.md`. Aproveite o código e os documentos. Faça até 5 perguntas que mudem decisões de tela, com uma recomendação por pergunta. Preencha `publicos:` seguindo `references/qualidade/publicos.md`.
 
 ### 2. Marca: portão
 
-Defina o que o produto quer dizer antes de desenhar. Siga `references/marca/criar-marca.md`: crie `MARCA.md` a partir de `assets/modelos/marca.md` (exemplo em `assets/exemplos/marca.md`), no tamanho certo para o projeto. Personas sem pesquisa ficam marcadas como hipótese, e todo item precisa dizer o que muda na tela. Confira com `scripts/conferir-marca.mjs`. Se a marca já existe, peça o arquivo do logo e as cores originais antes de confirmar. Se a pessoa não tem fonte, cor, voz nem mensagem, siga "Quando a pessoa não tem nada": perguntas que qualquer um responde e opções para escolher, nunca "qual é a sua mensagem?".
+Defina a mensagem antes do visual. Use `assets/modelos/marca.md` e `references/marca/criar-marca.md`. Registre hipóteses sobre personas e o que cada decisão de marca muda na tela. Confira com `scripts/conferir-marca.mjs`. Com marca existente, peça o logo e as cores originais. Para começar do zero, siga "Quando a pessoa não tem nada" na referência.
 
 Mostre um resumo de até 10 linhas. **Pare e espere a confirmação.**
 
@@ -62,27 +59,28 @@ Sem código de produção antes da escolha. Cada direção expressa o `MARCA.md`
 
 - **Antes de qualquer referência,** escreva a primeira ideia em `design/direcoes/primeira-ideia.md`. Depois, `design/direcoes/ideias.md` (modelo em `assets/modelos/ideias.md`): duas referências de fora do setor medidas com `scripts/medir-referencia.mjs` e os três conceitos, no máximo um vindo da primeira ideia. Não recomende nada ainda.
 - Nas referências, ligue sinal visual, mensagem percebida, regra de sistema e aplicação no produto (`references/marca/criatividade.md`). Separe observação de interpretação.
+- Explore a composição a partir da tarefa e dos objetos do domínio com `references/marca/composicao.md`. Compare entrada, prioridade, agrupamento e detalhe usando os mesmos dados. A identidade deve continuar nos estados e no celular. As lições contextualizadas do Hydra estão em `references/marca/aprendizado-hydra.md`.
 - Em `design/direcoes/`: a tela mais usada do produto (num site, a home), com os mesmos dados, em três arquivos HTML estáticos que diferem em ideia, tipografia, composição e cor. Título, imagem e ordem das seções são de cada direção. Cada um com o próprio CSS, sem gerador nem folha comum, e sem sacola, diálogo ou filtro funcionando. Gere cada paleta com `scripts/paleta.mjs`. Sem fonte definida, escolha com `references/recursos/fontes.md`.
 - Com marca existente, use o logo real e faça ao menos uma direção partir de como ela aparece hoje. Sem o arquivo, escreva o nome em texto: não desenhe um substituto.
 - Rode `scripts/comparar-direcoes.mjs design/direcoes` e refaça as quase iguais. Rode a verificação nas três e corrija as falhas. Olhe a página inteira de cada uma, até o fim.
 - Rode `scripts/escolha-cega.mjs design/direcoes` e entregue o pedido a dois agentes novos, um de cada vez, que só veem as imagens. Se discordarem, é empate: leve as duas ao dono. Se ambos disserem "nenhuma", refaça as direções uma vez. Sem agente novo, escreva "escolha sem juízo externo" no `DESIGN.md`.
 - Monte o material com `scripts/prancha.mjs design/direcoes`: as imagens em 1440 × 900 e 375 × 812 e a página inteira, com nome, conceito em uma frase, elemento-assinatura e o que a escolha cega apontou. Leve as frases de crítica dos avaliadores, não só o voto. Texto mínimo: quem decide olha a imagem.
 
-**Pare e espere a escolha.** Misturas são bem-vindas. Se o dono rejeitar as três, pergunte o que incomodou, registre em `design/correcoes.md` e refaça. Escolhida a direção, registre a escolha no mesmo arquivo e use nela as críticas que os avaliadores fizeram: num teste real, a direção que perdeu o voto melhorou com elas.
+**Pare e espere a escolha.** Misturas são bem-vindas. Se as três forem rejeitadas, registre o motivo em `design/correcoes.md` e refaça. Registre a direção escolhida no mesmo arquivo e aplique as críticas pertinentes.
 
-**Dono ausente.** Se ele disse que não pode responder ("decide você e segue"), não pare nos portões: siga com a direção da escolha cega (no empate, escolha uma das duas e registre) e marque-a como provisória no `DESIGN.md`. A ordem não muda: `DESIGN.md` vem antes do código. Na entrega, mostre as direções não escolhidas, para ele poder trocar.
+**Decisão delegada.** Se o dono pediu para você seguir, escolha pela avaliação cega e resolva eventual empate. Registre a escolha provisória no `DESIGN.md` antes do código. Mostre as demais direções na entrega.
 
 ### 4. Travar
 
 Escreva `DESIGN.md` a partir de `assets/modelos/design.md` (exemplo preenchido em `assets/exemplos/design.md`): o que se repete entre telas e o que varia por superfície. Gere os tokens da stack do projeto. Rode `scripts/contraste.mjs DESIGN.md`. Toda cor e todo tamanho usados daqui em diante vêm dele: confira com `scripts/conferir-tokens.mjs <pasta do código>`.
 
-Faça o kit de identidade em `design/marca/`, no tamanho do brief, como em `references/marca/criar-marca.md`. Se o pedido inclui logo, gere 3 opções com `scripts/logotipo.py`: a fonte já veio da direção, então varie o símbolo ou o arranjo. As aplicações do manual saem depois da tela-modelo, porque pedem uma tela real. Diga com franqueza o que ficou fraco: um símbolo pode precisar de um designer.
+Prepare `design/marca/` conforme `references/marca/criar-marca.md`. Se o pedido inclui logo, gere 3 opções com `scripts/logotipo.py`, variando símbolo ou arranjo sobre a fonte escolhida. Use a tela-modelo nas aplicações do manual. Relate as limitações da proposta.
 
 ### 5. Tela-modelo: portão
 
 Em código real: a casca (navegação nas larguras de `references/padroes/navegacao.md`) e a tela da etapa 3, com carregando, vazio, erro e sucesso. Site estático troca esses estados pelos de `references/padroes/landing.md`. Rode a verificação e mostre as capturas, junto com as opções de logo: é uma decisão a mais, não uma parada a mais.
 
-**Pare e espere a aprovação.** É aqui que o retrabalho fica barato: uma correção agora vale para todas as telas seguintes.
+**Pare e espere a aprovação.** Aplique as correções às telas seguintes.
 
 ### 6. Construir
 
@@ -94,6 +92,7 @@ No máximo 3 telas por entrega. Antes de cada tela, leia o padrão correspondent
 | Formulário, cadastro, passo a passo | `references/padroes/formulario.md` |
 | Escolha entre opções, dropdown | `references/padroes/selecao.md` |
 | Menu, casca, responsividade | `references/padroes/navegacao.md` |
+| Chat, editor, canvas, vários painéis, revisão de mudanças | `references/padroes/conversa-e-area-de-trabalho.md` |
 | Painel, indicadores, gráfico | `references/padroes/painel.md` |
 | Agenda, calendário | `references/padroes/agenda.md` |
 | Carregando, vazio, erro | `references/padroes/estados.md` |
@@ -114,16 +113,14 @@ Em cada tela alterada, com ela no ar ou como arquivo:
 node <pasta da skill>/scripts/verificar.mjs http://localhost:5173/agenda
 ```
 
-Ele testa quatro tamanhos, faz uma passada de Tab, mede letra em 200%, espaçamento, alto contraste, fotos cortadas e peso, cobre acessibilidade, gosto e cara de IA, e sai com código 1 se houver falha. Em `design/verificacao/<tela>/` ficam as capturas, a página inteira sem as camadas fixas (`desktop-inteira.jpg`, `celular-inteira.jpg`), `prancha.html` (a tela sem cada cor, embaçada e em alto contraste) e `leitor-de-tela.txt`.
+O verificador mede quatro tamanhos, foco, letra em 200%, alto contraste, peso, links internos e texto de implementação exposto. Em `design/verificacao/<tela>/` ficam `resultado.json`, as capturas (`desktop-inteira.jpg` e `celular-inteira.jpg` mostram a página inteira), `prancha.html` e `leitor-de-tela.txt`.
 
-- **Falha** se corrige antes de entregar.
-- **Aviso** se corrige, ou você explica o motivo no relatório. Decisão aprovada entra no `DESIGN.md`.
-- Olhe a página inteira e a prancha, não só a primeira dobra. O script mede; o olho vê o que está feio e o que só a cor separa. Num teste real, um catálogo quebrado passou com 0 falhas porque só a primeira dobra foi olhada.
-- Imagem fica no contexto até o fim da sessão. Corrija primeiro pelo texto do relatório e olhe as imagens na última rodada de cada tela, uma vez cada. Num teste real, a sessão foi de 72 mil a 459 mil tokens, com 38 imagens lidas. Com muitas telas, passe a leitura a um subagente.
-- Faça o teste dos 5 segundos: o que a tela informa e qual é a ação.
-- Faça o roteiro manual de `references/qualidade/acessibilidade.md` e relate cada item como feito ou não feito.
+- Corrija falhas e resolva ou justifique avisos. Decisão aprovada entra no `DESIGN.md`.
+- Corrija pelo relatório primeiro. Na última rodada, abra uma vez a página inteira e a prancha. A primeira dobra pode esconder defeitos. Em cinco segundos, identifique o que a tela informa e qual ação oferece.
+- Percorra a tarefa principal a partir do `PRODUTO.md` e registre o resultado conforme `references/qualidade/jornadas.md`.
+- Faça o roteiro de `references/qualidade/acessibilidade.md`, que inclui a prova de interação e o uso opcional do axe-core.
 
-**Sem Node ou sem navegador:** cole `scripts/tela.js` no console e confira o `resultado.achados`. **Sem como executar nada:** diga isso na primeira linha, entregue os comandos e nunca relate como executado o que não foi.
+**Sem Node ou sem navegador:** `kit diagnostico` diz o que falta. Ou cole `scripts/tela.js` no console e confira o `resultado.achados`. **Sem como executar nada:** diga isso na primeira linha, entregue os comandos e nunca relate como executado o que não foi.
 
 ### 8. Aprender
 
@@ -133,13 +130,15 @@ Quando o dono reprovar algo, nesta ordem:
 2. Procure o mesmo problema em **todas** as telas e corrija a classe do problema, não o caso.
 3. Se ele contradiz o `DESIGN.md`, atualize o `DESIGN.md`.
 
+Ao trazer aprendizados para o kit, registre origem, contexto, decisão e evidência. Diferencie fala do dono, problema observado e hipótese de solução. Preserve o alcance da preferência e ensine também a decisão que funcionou. Use `references/marca/aprendizado-hydra.md` como exemplo.
+
 ## Como relatar
 
 Curto, com imagem. Nesta ordem:
 
 1. O que mudou, com as capturas.
 2. Resultado real do verificador, por tela: falhas e avisos restantes, com o motivo.
-3. Cliques da tarefa principal.
+3. Resultado da jornada, cliques, evidência e ponto de bloqueio, quando houver.
 4. O que não foi verificado, com cada item do roteiro manual que ficou de fora. Se não houve teste com leitor de tela ou com pessoas, escreva isso. Nunca diga "acessível" ou "em conformidade" sem dizer como verificou.
 5. O que depende da pessoa.
 
@@ -196,6 +195,7 @@ As regras marcadas com `[script]` são checadas por `scripts/verificar.mjs`. As 
 
 - **Por imagem, não por texto.** Mostre três propostas em imagem, com texto mínimo. "o core são as imagens, não exagere nos textos" (28/10).
 - **Pega o melhor de cada proposta.** Escolher "a A com a agenda da B" é normal. Registre a mistura no `DESIGN.md`.
+- **Misturar é decisão dele.** Gostar de duas ideias não é pedir as duas juntas: "juntando os dois ficou ridiculo" (13/12). Mais sinais em `references/marca/simbolo-e-icone.md`.
 - **Decide com a equipe e o cliente.** Entregue as imagens num formato fácil de repassar (PDF ou página). Um pedido do cliente pode vetar parte da proposta: a agenda em grade, com horas num eixo e dias no outro, foi exigência.
 - **Testa de verdade e volta com lista.** Quando ele reclama de uma tela, verifique todas: "tem várias páginas com esse mesmo problema".
 - **Pede prova.** Diga o que rodou, com o resultado real, e o que não foi verificado.
@@ -309,6 +309,7 @@ Geradores repetem as mesmas escolhas porque são as médias do que viram. Cada i
 
 - Iniciais ou ícone genérico dentro de um quadrado colorido no lugar do logo. `[script: g-logo-em-quadrado]`
 - Ícone de faíscas para "inteligente", raio para "rápido", escudo para "seguro". `[script: ia-faisca]`
+- Símbolo que soma dois objetos do setor: balão e moeda, casa e ferramenta.
 - Emoji no lugar de ícone. `[script: ia-emoji]`
 - Um ícone do mesmo pacote padrão em cada item, mesmo quando o texto já diz tudo.
 - Seta no fim do botão: "Começar agora →". `[script: ia-seta]`
@@ -336,6 +337,39 @@ Volte a `references/marca/identidade.md`: conceito do mundo do produto, elemento
 
 Dados de exemplo fazem parte da identidade. "João Silva", "Empresa ABC" e valores redondos denunciam tanto quanto a cor. Use nomes e situações que existiriam nesse negócio.
 
+
+---
+
+<!-- references/marca/aprendizado-hydra.md -->
+
+# Aprendizado com o Hydra
+
+Estudo local de 18/11/2026 baseado em correções do dono, código e capturas fictícias. Interpretações são do agente. Leitor de tela e teste com pessoas ficaram pendentes.
+
+Conversa, mapa e revisão deram expressão ao trabalho. Reaproveite detalhe contextual, seleção preservada, prévia de anexo e destino explícito da aplicação. Faixas redundantes, excesso de acento, rolagem indevida, legendas sobrepostas e erros imprecisos exigiram correção.
+
+Preto, laranja, fonte e retirada de atalhos foram decisões desse produto. Transfira o raciocínio conforme o público. Registre origem, contexto, decisão e resultado. Diferencie fala do dono, observação e hipótese.
+
+---
+
+<!-- references/marca/composicao.md -->
+
+# Criar pela composição
+
+Parta da tarefa, do objeto reconhecível do domínio, da decisão e da próxima ação. Explore uma composição conforme a pergunta de quem usa.
+
+| Pergunta | Possibilidade |
+| --- | --- |
+| O que faço agora? | Próxima ação e fila |
+| Como está este objeto? | Objeto e detalhe contextual |
+| Como as partes se relacionam? | Mapa, inspetor e lista equivalente |
+| Qual opção atende ao caso? | Comparação por critérios alinhados |
+| O que mudou? | Objeto em comparação e destino da aplicação |
+| O que acontece no tempo? | Linha temporal e marcos |
+| Como encontro uma regra? | Índice pesquisável e exemplos |
+| Como o produto fica no meu contexto? | Produto em uso com escolhas e resultado próximos |
+
+Compare entrada, prioridade, agrupamento e detalhe com os mesmos dados. Num portal, explore consulta, guia por tarefa ou exemplo anotado. Dê função a tipografia, imagem, forma, cor e movimento. Reduza repetição preservando letra e alvos. Confira celular, conteúdo longo e estados. Registre hipóteses.
 
 ---
 
@@ -455,7 +489,7 @@ python scripts/logotipo.py fonte.woff2 "Nome" design/marca/logo.svg --peso 800 -
 
 O script aplica o kerning da fonte e aceita outros eixos, como `--eixo opsz=96`. Olhe o resultado e corrija pares com `--ajuste "r,e:-14"`. Com `--simbolo`, ele põe o desenho ao lado do nome; com `--variantes`, grava `logo-positivo.svg`, `logo-negativo.svg` e `logo-sobre-marca.svg`. Sem logo definido, gere 3 versões e mostre cada uma com 24 e 64px de altura, sobre fundo claro e escuro. Antes da direção, varie a fonte; depois dela, o símbolo ou o arranjo. Um logotipo que só funciona grande está reprovado.
 
-Um **símbolo** só se tiver ideia simples, do mundo do produto: uma forma geométrica, poucos traços. Se sair genérico, diga. Não entregue um símbolo fraco só para ter um. Para símbolo memorável, indique gerador de imagem ou designer, e registre em `design/midia.md`.
+Um **símbolo** só se tiver ideia simples, do mundo do produto: uma forma geométrica, poucos traços. Se sair genérico, diga. Não entregue um símbolo fraco só para ter um. Para símbolo memorável, indique gerador de imagem ou designer (`assets/modelos/prompt-logo.md`), e registre em `design/midia.md`.
 
 ## Fonte: três níveis
 
@@ -478,68 +512,19 @@ Na SIL Open Font License (a da maioria das fontes do Google Fonts), pode modific
 
 <!-- references/marca/criatividade.md -->
 
-# Criatividade: o que os sites admirados fazem
-
-Referências do dono de 30/10 e 01/11/2026; interpretações do agente. Evidências em `docs/pesquisa/referencias-sites.md` e `docs/pesquisa/identidade-e-sistemas.md`, no repositório do kit. A síntese abaixo acompanha a instalação. Crie a expressão a partir de `MARCA.md`.
+# Criatividade
 
 ## Primeiro, a superfície
 
-| Superfície | Exemplos | Expressão |
-| --- | --- | --- |
-| **Marca** | Landing, site, página de produto, abertura de app, jogo | Alta. Aplique tudo abaixo |
-| **Trabalho** | Sistema, painel, cadastro, tela usada o dia inteiro | Contida. `references/gosto/perfil.md` manda (G01 a G03). Use uma ou duas ideias daqui, como escala no dado principal e o elemento-assinatura |
-| **Tarefa curta** | Cadastro, pagamento, passo a passo | Baixa no meio do fluxo. Marca na abertura e na conclusão |
-
-## O que a primeira rodada ensinou
-
-Observações de 30/10/2026, contextualizadas:
-
-| Decisão | Referência e aplicação |
+| Superfície | Expressão |
 | --- | --- |
-| Escala e peso | Nubank: 156px; C6: 100px, peso 300; Valorant: condensada pesada. Hierarquia com escala responsiva |
-| Tipografia | Nubank, C6, Itaú, 99, iFood, Valorant e Fortnite têm fonte própria ou distinta. Epic, Hyper3D e Cequence mostram que fonte comum pode conviver com identidade |
-| Cor e forma | 99: amarelo e imagens com cantos amplos; Valorant: cortes retos; Nubank: curvas. Defina papéis e motivos para cor e forma |
-| Imagem | Nove dos onze usam foto, arte ou render com peso; CozyGPU repete desenho de linha; Hyper3D mostra resultado; Cequence, diagrama. Use material próprio ou licenciado |
-| Mensagem e ritmo | Nubank e iFood Parceiros aproximam promessa e primeiro campo. Alterne composição conforme o conteúdo, com uma ação dominante e prova verificável |
-| Tema | Jogos e ferramentas de criação da amostra usam escuro; bancos variam. Tema depende da superfície e do produto; trabalho segue G05 |
+| Marca | Imagem, escala, ritmo e mensagem conforme a identidade |
+| Trabalho | Composição funcional, hierarquia e detalhes reconhecíveis |
+| Tarefa curta | Clareza no fluxo, marca na abertura e na conclusão |
 
-## Sete referências acrescentadas em 01/11/2026
+Nas referências, registre sinal observado, mensagem percebida, regra aproveitável e aplicação. Marque interpretações. Defina o que se repete e o que varia por superfície. Escolha cores, fontes, formas e mídia conforme a marca.
 
-Páginas públicas em 1280 × 720; base documental no Canva. Não é manual oficial das marcas.
-
-| Referência | Como a identidade aparece | O que levar para um sistema |
-| --- | --- | --- |
-| [McDonald’s](https://www.mcdonalds.com.br/) | Speedee, amarelo, alimento e voz cotidiana | A abertura orienta retirada ou entrega; o cardápio muda a composição e preserva os sinais |
-| [Burger King](https://www.burgerking.com.br/) | Flame, creme e marrom; letras volumosas e fotos do alimento | A personalidade continua nos nomes e cartões do cardápio, além da campanha |
-| [Canva](https://www.canva.com/) | Criações variadas dentro de uma casca estável | Deixar o conteúdo variar e manter controles, hierarquia e espaçamento consistentes |
-| [Globoplay](https://globoplay.globo.com/) | Fundo escuro, capas e curadoria por assunto | Fileiras repetem proporções e navegação; categorias mudam a seleção. A arte do destaque não carregou |
-| [Netflix](https://www.netflix.com/br/) | Arte, fundo escuro e vermelho nas ações | Landing e ficha pública mantêm atmosfera, mas oferecem informações diferentes para decidir |
-| [Mercado Livre](https://www.mercadolivre.com.br/) | Cabeçalho amarelo, área neutra e ação azul | Busca persiste; filtros e cartões dão ordem à comparação. Marca e ação podem ter cores diferentes |
-| [Inter](https://inter.co/) | Citrina nos títulos, laranja e controles arredondados | Home e Conta PJ conectam assuntos diferentes por tipografia, imagem e ações |
-
-O Canva documenta [tokens e variantes](https://www.canva.dev/docs/apps/app-ui-kit/design-tokens/) e a composição responsiva no [Easel](https://www.canva.dev/blog/engineering/adding-responsiveness-to-canvas-design-system/). O relato do [Hawkins, no Netflix Studio, de 2021](https://netflixtechblog.com/hawkins-diving-into-the-reasoning-behind-our-design-system-964a7357547) e a [entrevista sobre Andes publicada pela Figma](https://www.figma.com/customers/mercado-libre-scales-design-across-latin-america/) sustentam base compartilhada e composições específicas. Não comprovam a implementação atual de cada página observada.
-
-## Da referência para as telas
-
-1. Em `design/direcoes/ideias.md`, ligue **sinal observado → mensagem percebida → regra aproveitável → aplicação no produto**. Marque a interpretação. O repertório acima não substitui as duas novas referências de fora do setor.
-2. Em `DESIGN.md`, registre o que se repete: papéis de cor, tipografia, tratamento de imagem, voz e formas. Separe marca, ação, foco e estados; evite valores isolados por tela.
-3. Defina o que varia entre marca, trabalho e tarefa curta. Componentes compartilham tokens, variantes e estados; composições específicas ficam no domínio que as usa.
-4. Na tela-modelo, confira a continuidade na navegação, no conteúdo e nos estados. Reuse essas regras nas telas seguintes e documente exceções. Uma campanha não define sozinha um sistema.
-
-## O que não levar
-
-Respeite o piso do kit. Evite:
-
-- Logos, fontes proprietárias, textos e imagens de terceiros como ativos do produto.
-- Banners cobrindo a tarefa, texto pequeno e movimento sem controle. Carrossel exige motivo, pausa e navegação acessível. Texto sobre imagem pede contraste calculado.
-- Transferir densidade comercial ou efeitos de campanha para telas de trabalho.
-
-## Como usar nas três direções
-
-Em superfície de marca, cada direção tem hierarquia e recursos visuais com propósito que continuam nos componentes. Escala, área de cor e tema dependem de `MARCA.md` e da tarefa. Confira identidade e clichês em `references/marca/identidade.md` e `references/marca/anti-generico.md`.
-
-Identidade exigente não dispensa o piso: contraste, foco, teclado, zoom e movimento reduzido continuam valendo.
-
+Use o repertório de composição e o estudo do Hydra. Compare direções com a mesma tarefa e conteúdo. Confira detalhe, estados e celular. Contraste, foco, teclado e redução de movimento acompanham a expressão.
 
 ---
 
@@ -558,12 +543,12 @@ Parta de `MARCA.md` (`references/marca/criar-marca.md`): cada direção é uma f
 
 | Dimensão | Decida | Teste |
 | --- | --- | --- |
-| Conceito | Uma frase vinda do mundo do produto, com uma tensão: "X, mas Y" | Faria sentido em outro setor? Então é genérica |
-| Tipografia | 1 ou 2 famílias e o porquê. Confira `ã õ ç á é` e os números | A primeira fonte que você pensou é a de sempre? Troque |
-| Cor | Um matiz de marca, a temperatura dos neutros e o papel de cada cor | Neutros tingidos pelo matiz, não cinza puro. Contraste calculado |
+| Conceito | Uma frase que liga o mundo do produto à experiência de uso | A composição torna essa ideia reconhecível? |
+| Tipografia | 1 ou 2 famílias e o porquê. Confira `ã õ ç á é` e os números | A família sustenta leitura e personalidade? Em produto existente, avalie a continuidade |
+| Cor | Um matiz de marca, a temperatura dos neutros e o papel de cada cor | Decida proporção, superfícies e acentos, com contraste calculado |
 | Forma | Raios, linhas e sombras, com uma regra só | Um raio igual em tudo é falta de decisão |
 | Composição | Grade, densidade, alinhamento e o que é herói | Dá para distinguir da grade de cartões padrão? |
-| Elemento-assinatura | Uma coisa funcional que só este produto teria | Se tirar, a tela vira qualquer outra? Então é ela |
+| Elemento-assinatura | Um tratamento reconhecível que ajuda a tarefa | Que prioridade, relação ou diferença ele ajuda a perceber? |
 | Voz | Como o produto fala: 3 frases reais de botão, vazio e erro | Soa como pessoa do setor, não como anúncio |
 | Imagem | Foto, ilustração ou nenhuma, e com qual tratamento | Sem imagem de banco nem blob decorativo |
 
@@ -574,6 +559,8 @@ Saídos dos produtos do dono: agenda como lista de conversas com a linha "Agora"
 Direção aprovada por ele em 30/10/2026, numa barbearia fictícia: o salão visto por cadeira, com a listra do poste marcando a ocupada. Veja `assets/exemplos/design.md`.
 
 Uma pergunta que costuma render: **qual é a unidade real do trabalho?** Cadeira, sala, mesa, caminhão, turma. Organizar a tela principal por ela, em vez de uma lista genérica de registros, tende a dar composição própria e leitura de bater o olho.
+
+Explore as possibilidades de [composicao.md](composicao.md). No [Hydra](aprendizado-hydra.md), a mesma tarefa aparece como conversa, mapa e revisão, conforme a decisão de quem usa. A assinatura também pode vir de uma combinação consistente de hierarquia, conteúdo e interação.
 
 ## Método
 
@@ -607,7 +594,7 @@ Use `node scripts/paleta.mjs "#cor"`: a partir de uma cor, ele gera neutros, aç
 Por baixo, o script trabalha em OKLCH, em que a claridade é perceptualmente uniforme: dois tons com a mesma claridade em matizes diferentes têm contraste parecido. A Stripe fez o mesmo em CIELAB para parar de escolher pares aprovados um a um.
 
 - Fixe o matiz e varie a claridade para criar a escala. Reduza o croma nos extremos.
-- Neutros: mesmo matiz da marca, com croma entre 0,005 e 0,02.
+- Neutros tingidos podem seguir o matiz da marca, com croma entre 0,005 e 0,02. Neutros cinza podem servir a uma direção existente ou à leitura de cores de conteúdo. Registre a decisão e confira as superfícies em conjunto.
 - Cor de ação: precisa dar 4,5:1 com o texto em cima e 3:1 com o fundo em volta.
 - Situações (erro, aviso, sucesso): nunca iguais à cor de marca. Sempre com ícone e texto.
 
@@ -621,6 +608,14 @@ Sirva a fonte pelo próprio projeto em produção, em WOFF2, com `font-display: 
 
 Se usar componentes prontos (shadcn/ui, Radix, React Aria), use o comportamento e a acessibilidade deles e troque a aparência inteira. O visual padrão deles é parte do que hoje se lê como "feito por IA".
 
+
+---
+
+<!-- references/marca/simbolo-e-icone.md -->
+
+# Símbolo e ícone de aplicativo
+
+Síntese: quadrado só no ícone de app e de aba; na tela, logo sem fundo (G17). Antes de mostrar, rode `scripts/prancha-marca.mjs` e olhe o PNG. Duas ideias aprovadas são duas opções, não um símbolo.
 
 ---
 
@@ -657,6 +652,18 @@ Receitas completas em `estilos/sistema-clinica-conversa/` e `estilos/sistema-ges
 
 **Verifique:** `g-rolagem-presa` (marque a grade com `data-rolagem-propria` quando a página não rola), `a11y-alvo`. Testar com 3 consultas no mesmo horário e com o nome mais longo do cadastro.
 
+
+---
+
+<!-- references/padroes/conversa-e-area-de-trabalho.md -->
+
+# Conversa, área de trabalho e revisão
+
+Observações do Hydra, novembro de 2026. Use em chat, editor, canvas e revisão. Agrupe contexto e ação. Preserve seleção e rascunho entre vistas. No celular, detalhe pode virar etapa com retorno.
+
+Compositor, anexo e configuração ficam próximos. Mostre prévia, estado e remoção por teclado. Defina qual região rola. Siga mensagens no fim e preserve a posição ao ler acima. Mantenha controles alcançáveis em janela baixa.
+
+Mapa pede dimensões reais dos cards, legendas sem colisão, enquadramento e lista com teclado. Revisão mostra objeto, mudança, destino e resultado. Use metadados observados. Teste streaming, anexos, texto ampliado, densidade compacta, erro e aplicação na jornada.
 
 ---
 
@@ -1090,15 +1097,15 @@ Exemplo completo de três temas em `estilos/app-tarefas-acessivel/`, com a ressa
 
 # Acessibilidade: o piso
 
-Piso: **WCAG 2.2 nível AA**, que a **ABNT NBR 17225:2025** (Acessibilidade em conteúdo e aplicações web) acompanha no Brasil. O art. 63 da Lei Brasileira de Inclusão (13.146/2015) obriga a acessibilidade em sites de empresas com sede ou representação no país e de órgãos de governo, e pede símbolo de acessibilidade em destaque; o que isso exige de cada caso é questão jurídica, não técnica.
+Piso do kit: **WCAG 2.2 AA** e **ABNT NBR 17225:2025**. O art. 63 da Lei 13.146/2015 trata da acessibilidade e do símbolo em sites de empresas com sede ou representação no Brasil e de órgãos de governo.
 
-Este piso prevalece sobre tudo no kit, inclusive `references/gosto/perfil.md`, `DESIGN.md` e estilos. Se um pedido bater nele, avise e proponha o caminho que atende aos dois.
+Em caso de conflito com o pedido, gosto ou estilo, proponha uma solução que respeite o piso.
 
-**Não declare "acessível" nem "em conformidade".** Diga o que foi verificado e como. Ferramenta automática encontra só parte dos problemas: o resto pede teclado, leitor de tela e pessoas.
+Relate o que foi verificado e como. A avaliação inclui ferramentas automáticas, teclado, leitor de tela e testes com pessoas.
 
 ## Para quem, e o que muda para cada um
 
-Resumo abaixo. Quando se sabe quem usa, liste em `publicos:` no `PRODUTO.md` e siga `references/qualidade/publicos.md`.
+Preencha `publicos:` no `PRODUTO.md` e siga `references/qualidade/publicos.md`.
 
 | Quem | O que precisa | Regra |
 | --- | --- | --- |
@@ -1178,6 +1185,17 @@ Rode `scripts/verificar.mjs` em cada tela. Depois faça à mão e relate cada it
 8. **Linguagem:** leia em voz alta. Alguém sem familiaridade entende na primeira leitura?
 9. **Página inteira:** abra `desktop-inteira.jpg` e `celular-inteira.jpg` e olhe até o fim. Catálogo e rodapé não aparecem na primeira dobra.
 
+### Prova de interação
+
+Nos controles usados na jornada, registre a tecla, o foco ou estado antes e depois e a evidência da mudança.
+
+- **Diálogo modal:** abra pelo teclado, confira o foco inicial, use Tab e Shift+Tab até as bordas e feche com Esc. Confira o foco de volta no acionador ou no próximo controle previsto no fluxo.
+- **Acordeão:** use Enter e Espaço. Compare `aria-expanded` com a visibilidade do painel associado e confira se seu conteúdo entra e sai da ordem de Tab conforme o estado.
+- **SPA:** faça a navegação real, inclusive por botão. Confira o título, o foco no novo conteúdo e a indicação de mudança.
+- **Formulário:** provoque um erro com dados fictícios. Confira o foco, o vínculo do campo à mensagem e, com leitor de tela, o que foi anunciado.
+
+Para o piloto semântico, passe `--axe <caminho-local-do-axe.min.js>` ao verificador. O `axe.json` registra violações, itens inconclusivos e falhas do motor. Confira os inconclusivos à mão. O piloto roda regras ARIA no documento principal em desktop.
+
 ## Linguagem simples
 
 Frase curta, voz ativa e palavra do dia a dia. Botão com verbo e objeto ("Marcar horário"), e a ação mantém o nome em todo o fluxo: "Publicar" gera o aviso "Publicado". Evite sigla sem explicação. Nunca mostre código de erro. Diga o que aconteceu e o que fazer. Para público com letramento variado, use ícone e texto juntos, e teste com alguém do público.
@@ -1185,6 +1203,19 @@ Frase curta, voz ativa e palavra do dia a dia. Botão com verbo e objeto ("Marca
 Roteiro para reescrever, a partir do art. 5º da Lei 15.263/2025 (que vale para o poder público, mas serve a todos): ordem direta, uma ideia por parágrafo, palavra comum no lugar de jargão, sigla só depois do nome completo, listas e tabelas quando couber, o principal primeiro, voz ativa, sem oração intercalada, e teste da mensagem com o público.
 
 O verificador acusa parágrafo difícil por um índice adaptado ao português (`a11y-leitura-dificil`). Abaixo de 10 é texto jurídico; com `pouca-leitura`, o limite sobe para 50. Em 13 textos de teste, os fáceis deram de 66 a 89 e os jurídicos, de −86 a −4. É alerta, nunca aprovação: texto curto e confuso passa. O índice não vale para botão nem rótulo.
+
+
+---
+
+<!-- references/qualidade/jornadas.md -->
+
+# Verificação da jornada
+
+Use a tarefa e o público do `PRODUTO.md`. Em briefs antigos, derive o cenário da tarefa mais frequente e marque as suposições.
+
+Comece onde a pessoa começaria, com os controles disponíveis e dados fictícios. Use o teclado ou a tecnologia assistiva do cenário. Pare antes de enviar dados reais, cobrar ou contatar terceiros.
+
+Em `design/verificacao/jornadas.md`, registre data, versão, público (fonte ou hipótese), aparelho, modo de uso, tarefa e condição de sucesso. Anote cliques, caminho, primeiro bloqueio, evidência e resultado (**concluída**, **parcial**, **bloqueada** ou **não executada**). Registre limitações e quem executou o cenário.
 
 
 ---
@@ -1443,11 +1474,11 @@ components:
 
 ## Overview
 
-**Conceito:** <uma frase do mundo do produto, com uma tensão: "X, mas Y".>
+**Conceito:** <uma frase que liga o mundo do produto à experiência de uso.>
 
 **Direção aprovada:** <qual proposta, em que data, por quem. Misturas: "A, com a agenda da B".>
 
-**Elemento-assinatura:** <o elemento funcional que só este produto tem.>
+**Elemento-assinatura:** <tratamento reconhecível que ajuda a tarefa e como aparece no detalhe e nos estados.>
 
 **Voz:** <como o produto fala, com uma frase real de botão, uma de vazio e uma de erro.>
 
@@ -1470,6 +1501,8 @@ components:
 ## Layout
 
 <Faixas de largura, largura máxima, como a tela é usada no computador, ritmo vertical.>
+
+<Para as superfícies existentes, registre a composição e o motivo. Identifique área principal, contexto, ação e detalhe. Descreva o que muda no celular e em janela baixa. Em espaços com vários painéis, defina seleção compartilhada, limites de rolagem, retorno e adaptação à densidade e ao texto ampliado.>
 
 ## Elevation & Depth
 
@@ -1506,6 +1539,7 @@ Tudo aqui afeta decisões de tela. O que não souber, marque como "não sei" e s
 
 ## O que precisam fazer
 - **Tarefa mais frequente:** <verbo e objeto; quantas vezes por dia>
+- **Jornada principal:** <público, aparelho e modo de uso, ponto de partida e resultado observável. Indique a fonte ou marque como hipótese>
 - **Meta de cliques para ela:** <número>
 - **Outras tarefas, em ordem:** <…>
 - **A decisão que a tela principal precisa ajudar a tomar:** <…>

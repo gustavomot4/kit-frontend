@@ -78,6 +78,41 @@
     return (e.textContent || '').trim() || e.querySelector('img[alt]')?.alt || e.querySelector('svg[aria-label]')?.getAttribute('aria-label') || e.querySelector('svg title')?.textContent || e.title || '';
   };
 
+  const documento = new URL(location.href);
+  documento.hash = '';
+  const ancorasAusentes = [], links = [];
+  for (const a of interativos.filter(e => e.matches('a[href]'))) {
+    let destino;
+    try { destino = new URL(a.href); } catch { continue; }
+    const local = documento.protocol === 'file:' && destino.protocol === 'file:' && !destino.hostname;
+    const mesmaOrigem = ['http:', 'https:'].includes(destino.protocol) && destino.origin === documento.origin;
+    if (!local && !mesmaOrigem) continue;
+    const fragmento = destino.hash.slice(1).split(':~:')[0];
+    destino.hash = '';
+    const rotulo = curto(nomeDe(a), 64);
+    if (destino.href !== documento.href) {
+      links.push({ destino: destino.href, rotulo });
+      continue;
+    }
+    if (!fragmento || /^!?\//.test(fragmento)) continue; // topo, fragmento de texto ou rota por hash
+    let alvo = fragmento;
+    try { alvo = decodeURIComponent(fragmento); } catch { /* o navegador ainda aceita o ID literal */ }
+    if ([fragmento, alvo].some(id => /^top$/i.test(id) || document.getElementById(id) ||
+      [...document.getElementsByName(id)].some(e => e.localName === 'a'))) continue;
+    ancorasAusentes.push(rotulo ? `${rotulo} → #${fragmento}` : `#${fragmento}`);
+  }
+  if (ancorasAusentes.length) achar('q-ancora-sem-destino', 'falha', 'Link para uma âncora sem destino nesta tela.', ancorasAusentes);
+
+  const rastros = [];
+  for (const e of textos) {
+    if (e.closest('code,pre,kbd,samp,var,[data-conferido~="q-texto-de-implementacao"]')) continue;
+    if (e.checkVisibility && !e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+    const trecho = comTexto.get(e).trim();
+    const encontrado = /\[object Object\]|\{\{\s*[\w$][\w$.[\]'"]*\s*\}\}|\$\{\s*[\w$][\w$.[\]'"]*\s*\}|(?:R\$|US\$|€|\$|:)\s*NaN\b|\bNaN(?=\s*(?:%|\/))|^NaN$/.exec(trecho);
+    if (encontrado) rastros.push(curto(trecho.slice(Math.max(0, encontrado.index - 24)), 96));
+  }
+  if (rastros.length) achar('q-texto-de-implementacao', 'falha', 'Valor de código ou expressão de template foi exibido na tela.', rastros);
+
   if (papel === 'desktop') {
     if (!document.documentElement.lang) achar('a11y-idioma', 'falha', '<html> sem lang.');
     if (!document.title.trim()) achar('a11y-titulo-aba', 'falha', 'Página sem <title>.');
@@ -379,7 +414,7 @@
 
   const raios = {}; todos.forEach(e => { const v = cs(e).borderTopLeftRadius; if (v !== '0px') raios[v] = (raios[v] || 0) + 1; });
   return {
-    url: location.href, tamanho: `${innerWidth}x${innerHeight}`, papel, achados,
+    url: location.href, tamanho: `${innerWidth}x${innerHeight}`, papel, achados, links,
     medidas: { fontes: familias.slice(0, 4).map(f => f[0]), tamanhosDeFonte: tamanhos, palavrasNaDobra: palavrasDobra, raios, sombras: new Set(todos.map(e => cs(e).boxShadow).filter(v => v !== 'none')).size, camadasFixasPx: coberto, alvos: interativos.length },
   };
 })()

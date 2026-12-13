@@ -48,11 +48,11 @@ components:
 
 ## Overview
 
-**Conceito:** <uma frase do mundo do produto, com uma tensão: "X, mas Y".>
+**Conceito:** <uma frase que liga o mundo do produto à experiência de uso.>
 
 **Direção aprovada:** <qual proposta, em que data, por quem. Misturas: "A, com a agenda da B".>
 
-**Elemento-assinatura:** <o elemento funcional que só este produto tem.>
+**Elemento-assinatura:** <tratamento reconhecível que ajuda a tarefa e como aparece no detalhe e nos estados.>
 
 **Voz:** <como o produto fala, com uma frase real de botão, uma de vazio e uma de erro.>
 
@@ -75,6 +75,8 @@ components:
 ## Layout
 
 <Faixas de largura, largura máxima, como a tela é usada no computador, ritmo vertical.>
+
+<Para as superfícies existentes, registre a composição e o motivo. Identifique área principal, contexto, ação e detalhe. Descreva o que muda no celular e em janela baixa. Em espaços com vários painéis, defina seleção compartilhada, limites de rolagem, retorno e adaptação à densidade e ao texto ampliado.>
 
 ## Elevation & Depth
 
