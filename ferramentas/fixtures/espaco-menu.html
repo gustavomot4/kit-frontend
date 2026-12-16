@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservas da oficina</title>
+<style>
+  body { margin: 0; display: flex; }
+  aside { width: 288px; }
+  main { flex: 1; }
+  @media (max-width: 960px) { aside { display: none; } }
+</style>
+<aside><painel-oficina></painel-oficina></aside>
+<main id="conteudo"><h1>Reservas</h1></main>
+<script>
+  document.querySelector('painel-oficina').attachShadow({ mode: 'open' }).innerHTML = `
+    <style>
+      :host { display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
+      .marca { height: 96px; }
+      .principal { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+      nav > a { height: 64px; }
+      section { flex: 1; overflow-y: auto; }
+      section a { display: block; height: 52px; }
+      .perfil { height: 264px; }
+    </style>
+    <nav class="marca" aria-label="Unidade"><a href="#">Oficina</a></nav>
+    <nav class="principal" aria-label="Principal">
+      <a href="#conteudo">Pular para o conteúdo</a>
+      <section>
+        <a href="#">Horários</a>
+        <a href="#">Serviços</a>
+        <a href="#">Equipe</a>
+      </section>
+      <div class="perfil"><button>Minha conta</button></div>
+    </nav>`;
+</script>
+</html>

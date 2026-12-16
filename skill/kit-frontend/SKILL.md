@@ -1,9 +1,9 @@
 ---
 name: kit-frontend
 description: Cria e refatora frontend com identidade própria, padrões consolidados do mercado e acessibilidade verificada, para aprovar na primeira rodada e evitar retrabalho. Use em qualquer pedido de tela, página, landing, painel, formulário, tema, visual, UI ou UX, em qualquer stack, inclusive "deixa mais bonito", "está com cara de IA", "refatora o frontend" ou "não gostei desse visual".
-compatibility: Os scripts pedem Node 22 ou mais novo e Chrome, Edge ou Chromium instalado; scripts/logotipo.py pede Python com fonttools e brotli. kit diagnostico mostra o que falta. Sem eles, a skill funciona com a verificação manual.
 metadata:
-  version: "3.3.0"
+  compatibility: Os scripts pedem Node 22 ou mais novo e Chrome, Edge ou Chromium instalado; scripts/logotipo.py pede Python com fonttools e brotli. kit diagnostico mostra o que falta. Sem eles, a skill funciona com a verificação manual.
+  version: "3.5.0"
 ---
 
 # Kit de frontend
@@ -27,7 +27,8 @@ metadata:
 | --- | --- |
 | Projeto sem telas e sem `DESIGN.md` | Etapas 1 a 8 |
 | Site institucional ou landing, novo | Etapas 1 a 8. A home é a tela principal, e os estados da etapa 5 vêm de `references/padroes/landing.md` |
-| Produto existente sem `DESIGN.md`, ou "está com cara de IA" | Rode a verificação nas telas atuais, mostre o diagnóstico com capturas e siga as etapas 1 a 8. Se já há marca, a etapa 2 a documenta |
+| Melhoria de fluxo ou prioridade em produto existente, inclusive sem DESIGN.md | Etapas 6 a 8. Preserve a identidade, compare a mesma tarefa antes e depois no celular e no PC. Use `references/padroes/primeira-tarefa.md` |
+| Revisão da identidade de um produto sem `DESIGN.md`, ou "está com cara de IA" | Rode a verificação nas telas atuais, mostre o diagnóstico com capturas e siga as etapas 1 a 8. Se já há marca, a etapa 2 a documenta |
 | Pedido de marca, identidade ou brief | Etapas 1 a 4: o kit de identidade vem depois da direção |
 | Só logo ou ícone | Brief curto; depois `references/marca/simbolo-e-icone.md` e `scripts/prancha-marca.mjs` |
 | Tela nova com `DESIGN.md` aprovado | Etapas 6 a 8 |
@@ -39,6 +40,7 @@ metadata:
 Estas regras moram em `references/`, mas valem já nas três direções. Deixá-las para depois faz o dono escolher uma tela que vai mudar:
 
 - **Site público:** botão de Libras desde as direções. É uma linha, sem vídeo (`references/padroes/midia-e-libras.md`).
+- **Telas de trabalho.** Verifique o que a pessoa consegue ler ou fazer antes de rolar. No celular, dê prioridade ao conteúdo sobre filtros, instruções e índices extensos.
 - **Altura até 480px:** o que é fixo passa a rolar junto.
 - **Hover:** só dentro de `@media (hover: hover) and (pointer: fine)`.
 - **Barra de ação fixa no celular:** tire o mesmo botão da primeira dobra.
@@ -91,6 +93,7 @@ No máximo 3 telas por entrega. Antes de cada tela, leia o padrão correspondent
 
 | Tela ou peça | Leia |
 | --- | --- |
+| Tarefa no celular, aulas, detalhes e ajuda contextual | `references/padroes/primeira-tarefa.md` e `assets/exemplos/primeira-tarefa.html` |
 | Lista, tabela, busca, filtro | `references/padroes/lista-tabela.md` |
 | Formulário, cadastro, passo a passo | `references/padroes/formulario.md` |
 | Escolha entre opções, dropdown | `references/padroes/selecao.md` |
@@ -116,8 +119,9 @@ Em cada tela alterada, com ela no ar ou como arquivo:
 node <pasta da skill>/scripts/verificar.mjs http://localhost:5173/agenda
 ```
 
-O verificador mede quatro tamanhos, foco, letra em 200%, alto contraste, peso, links internos e texto de implementação exposto. Em `design/verificacao/<tela>/` ficam `resultado.json`, as capturas (`desktop-inteira.jpg` e `celular-inteira.jpg` mostram a página inteira), `prancha.html` e `leitor-de-tela.txt`.
+O verificador mede espaço útil, foco, letra a 200%, alto contraste, peso, links e texto de implementação em quatro tamanhos, inclusive no Shadow DOM aberto. Para menus, perfis e tabelas com dados fictícios, rode também com `--extremos` e confira quantas amostras foram testadas. Em `design/verificacao/<tela>/` ficam `resultado.json`, as capturas da página inteira, `prancha.html` e `leitor-de-tela.txt`.
 
+- Em telas de trabalho, inclua `--celular-curto` e compare `primeiraTarefa` com a captura de PC. Se o vetor estiver vazio, inspecione a tarefa manualmente ou marque o alvo conforme `references/padroes/primeira-tarefa.md`.
 - Corrija falhas e resolva ou justifique avisos. Decisão aprovada entra no `DESIGN.md`.
 - Corrija pelo relatório primeiro. Na última rodada, abra uma vez a página inteira e a prancha. A primeira dobra pode esconder defeitos. Em cinco segundos, identifique o que a tela informa e qual ação oferece.
 - Percorra a tarefa principal a partir do `PRODUTO.md` e registre o resultado conforme `references/qualidade/jornadas.md`.

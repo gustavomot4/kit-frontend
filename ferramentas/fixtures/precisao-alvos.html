@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Áreas de ativação de escolhas e interruptores</title>
+<style>
+  .opcao { display: flex; align-items: center; width: min(333px, 100%); min-height: 58px; }
+  input { width: 18px; height: 18px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .sem-clique { pointer-events: none; }
+  button { width: 46px; height: 26px; padding: 0; }
+  #rotulo-fino { display: block; width: 100px; height: 12px; font-size: 10px; }
+</style>
+<main>
+  <h1>Opções de acesso</h1>
+  <label class="opcao"><input type="radio" name="perfil">Gestão</label>
+  <input type="radio" name="perfil" id="equipe"><label class="opcao" for="equipe">Equipe</label>
+  <input type="radio" name="perfil" id="campo" class="sr-only"><label class="opcao" for="campo">Campo</label>
+  <input type="radio" name="perfil" aria-label="Sem rótulo clicável">
+  <input type="radio" name="perfil" id="oculto"><label for="oculto" class="sr-only">Rótulo oculto</label>
+  <input type="radio" name="perfil" id="restrito"><label class="opcao sem-clique" for="restrito">Sem clique</label>
+  <input type="checkbox" id="avisos" style="width:12px;height:80px"><label for="avisos" id="rotulo-fino">Avisos</label>
+  <button role="switch" disabled>VLibras</button>
+  <button role="switch" aria-disabled="true">Indisponível</button>
+  <button role="switch">Som</button>
+</main>
+</html>

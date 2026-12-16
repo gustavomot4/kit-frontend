@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oficinas de costura · Ponto</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123d36;--paper:#f1f6f3;--thread:#9b2456;--line:#a6b5a8;--white:#fff;--font:system-ui,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.5 var(--font);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #193fbd;outline-offset:3px}
+.skip{position:absolute;top:-30rem;padding:12px}
+.skip:focus{top:6px;left:10px;background:white;z-index:1}
+a{color:inherit}
+header{border-bottom:1px solid var(--line);background:white}
+.wrap,main{width:min(100% - 32px,68rem);margin-inline:auto}
+.wrap,.bar,.actions,.paging{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.wrap{min-height:72px;justify-content:space-between;padding-block:8px}
+.brand{display:flex;align-items:center;gap:8px;font:italic bold 2rem Georgia,serif}
+.brand svg{width:35px;color:var(--thread)}
+button,input,select,textarea{font:inherit;color:inherit;min-height:46px;min-width:0;max-width:100%;border-radius:10px;background:white;border:1px solid #687e74;padding:8px 12px}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:650;border-color:var(--line)}
+button[disabled]{opacity:.62;cursor:default}
+button[aria-expanded=true],.solid,button[aria-current]{background:var(--ink);color:white;border-color:var(--ink)}
+@media(hover:hover) and (pointer:fine){button:enabled:hover{box-shadow:0 0 0 2px var(--ink)}}
+button svg{width:22px;height:22px;flex:none}
+h1,h2,p,ul{margin:0}
+h1,h2{font:700 2.1rem/1.15 Georgia,serif}
+h2{font-size:1.55rem}
+h1{flex:1 1 auto}
+main{padding:clamp(16px,4vw,44px) 0 30px}
+.bar,.actions{margin-bottom:18px}
+#keywords{flex:1 1 40%}
+#keywords input{width:100%}
+#level{min-width:0;max-width:100%;padding:0;border:0;margin:0}
+#level legend{padding:0}
+#level div{display:flex;flex-wrap:wrap;gap:6px}
+#level label{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;min-height:46px;font-size:1rem;background:white;cursor:pointer}
+#level label:has(:checked){background:#d8eade;border-color:var(--ink)}
+#level input{min-height:0;width:18px;height:18px;margin:0;accent-color:var(--ink)}
+#level label:focus-within{outline:3px solid #193fbd;outline-offset:2px}
+#chat form label{flex-basis:100%;font-size:1rem;font-weight:650}
+#level,#keywords{font-weight:600}
+select,input{display:block;font-weight:400}
+#items{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{width:100%;height:100%;padding:12px;gap:18px;justify-content:flex-start;text-align:left}
+.card strong{display:block;font:700 1.5rem/1.25 Georgia,serif}
+.card small,.meta{display:block;font-size:1rem;color:#48625a;font-weight:500;margin-bottom:5px}
+.card svg,.art{width:32%;max-width:168px;height:auto;border-radius:6px}
+.card span{flex:1}
+.card b{margin-left:auto;font-size:1.5rem}
+#empty{font-weight:600}
+dialog{width:min(28rem,100%);padding:24px;color:var(--ink);border:0;border-radius:18px}
+dialog::backdrop{background:#0d231ea6}
+dialog .actions{margin:20px 0 0}
+#reading{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(15rem,30%);grid-template-areas:"title title" "text steps" "paging steps"}
+#title{grid-area:title}
+#copy{grid-area:text;border-top:2px dashed var(--line);padding-top:20px}
+#copy{display:grid;align-content:start;grid-template-columns:minmax(0,25%) minmax(0,1fr);column-gap:20px}
+#picture{grid-row:span 2}
+.art{width:100%;display:block}
+#copy p{margin-top:12px}
+#steps{grid-area:steps;display:grid;align-content:start;gap:8px}
+#steps button{justify-content:flex-start;text-align:left}
+.paging{grid-area:paging;justify-content:space-between}
+#chat{display:flex;flex-direction:column;max-width:42rem;margin:auto;gap:14px;min-height:0;height:calc(100dvh - 155px)}
+#history{flex:1;min-height:90px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:4px}
+#history p{background:#e0ede3;border-radius:14px 14px 0 14px;align-self:end;padding:12px 16px;max-width:85%;white-space:pre-wrap}
+#history p:first-child{margin-top:auto}
+#chat .wrap{width:100%;min-height:0;padding:0}
+#chat form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+textarea{flex:1 1 10rem;resize:vertical;max-height:25dvh}
+#hint{font-size:1rem}
+#tools:empty,#mobile,#index{display:none}
+@media(max-width:47.99rem){
+  .wrap{min-height:62px}
+  .brand{font-size:1.65rem}
+  h1{font-size:1.6rem}
+  button{font-size:1rem;padding:8px 10px}
+  #items{grid-template-columns:minmax(0,1fr);gap:10px}
+  .card{padding:8px;gap:12px}
+  .card strong{font-size:1.22rem}
+  .card svg{width:26%}
+  .card small{margin-bottom:2px}
+  #mobile{display:flex;gap:8px}
+  #index{display:inline-flex}
+  #reading{grid-template-columns:minmax(0,1fr);gap:12px;grid-template-areas:"title" "paging" "steps" "text"}
+  .paging{gap:6px}
+  #chat{height:calc(100dvh - 120px)}
+  #chat h1{font-size:1.35rem}
+  #copy{column-gap:12px}
+  #copy p{grid-column:1/-1}
+  #picture{grid-row:1}
+  #lesson{align-self:center}
+  #filters{margin:auto auto 0;border-radius:18px 18px 0 0;padding:22px 18px max(24px,env(safe-area-inset-bottom))}
+  #option #level{display:block;margin-block:12px}
+  #level div{display:grid}
+  #keywords{flex-basis:100%}
+  #tools:has(#keywords[hidden]){display:none}
+}
+@media(max-height:480px){#chat{height:auto}#history{max-height:48vh}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Pular para o conteúdo</a>
+<header><div class="wrap">
+<span class="brand"><svg aria-hidden="true" viewBox="0 0 40 44" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 33C37 0 30 10 19 28S4 37 12 25C21 10 40 9 34 19S19 29 28 41"/><path d="M10 17 21 4"/></svg>Ponto</span>
+<button id="switch">Conversa</button>
+</div></header>
+<main id="main" tabindex="-1">
+<section id="catalog">
+  <div class="bar"><h1 tabindex="-1">Oficinas</h1>
+    <div id="mobile">
+      <button id="find" aria-label="Buscar oficina" aria-expanded="false" aria-controls="keywords"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+      <button id="filter" aria-haspopup="dialog">Filtros</button>
+    </div>
+  </div>
+  <div id="tools" class="actions">
+    <label id="keywords">Buscar oficina<input id="query" type="search" autocomplete="off"></label>
+    <fieldset id="level">
+      <legend>Nível</legend>
+      <div>
+        <label><input type="radio" name="level" value="" checked>Todos</label>
+        <label><input type="radio" name="level" value="Iniciante">Iniciante</label>
+        <label><input type="radio" name="level" value="Intermediário">Intermediário</label>
+      </div>
+    </fieldset>
+  </div>
+  <button id="removeQuery" style="margin-bottom:10px" hidden></button>
+  <button id="remove" style="margin-bottom:10px" hidden></button>
+  <ul id="items"></ul>
+  <p role="status" id="empty"></p>
+  <dialog id="filters" aria-labelledby="filterTitle">
+    <h2 id="filterTitle">Filtros</h2>
+    <div id="option"></div>
+    <div class="actions"><button id="clear">Limpar</button><button id="apply" class="solid">Ver oficinas</button></div>
+  </dialog>
+</section>
+<section id="detail" hidden>
+  <div class="bar"><button id="back">← Oficinas</button></div>
+  <div id="reading">
+    <h1 id="title" tabindex="-1"></h1>
+    <div class="paging">
+      <button id="prev">Anterior</button>
+      <button id="index" aria-controls="steps" data-kit-prioridade="aulas"></button>
+      <button class="solid" id="next">Próxima</button>
+    </div>
+    <nav id="steps" aria-label="Aulas da oficina"></nav>
+    <article id="copy"><div id="picture"></div><h2 id="lesson" tabindex="-1"></h2><p id="body"></p></article>
+  </div>
+</section>
+<section id="chat" hidden>
+  <div class="wrap"><h1 tabindex="-1">Conversa com Lia</h1><button id="help" aria-controls="hint" aria-expanded="true">Dicas</button></div>
+  <div id="history" role="log" aria-label="Mensagens" tabindex="0"></div>
+  <p id="hint">Escreva sua dúvida sobre a oficina. A conversa fica só nesta página até você recarregar.</p>
+  <div id="error" role="alert" hidden></div>
+  <form><label for="message">Sua mensagem</label><textarea id="message" data-kit-prioridade="mensagem" rows="1" required></textarea><button class="solid">Enviar</button></form>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const mobile = matchMedia('(max-width:47.99rem)')
+const courses = [
+  ['Bordado em folhas','Iniciante','#f2b49a','#953a28','Desenhe uma folha com uma linha no centro. Deixe um espaço entre o desenho e a borda do bastidor.','Alterne os pontos de cada lado da linha central. Comece na ponta e desça até preencher a folha.'],
+  ['Botões e casas','Iniciante','#e3c966','#194e43','Marque o centro do botão com giz. Alinhe os quatro furos com a trama do tecido.','Passe a linha nos furos em pares. Deixe folga para a espessura da casa e arremate no avesso.'],
+  ['Remendo japonês','Intermediário','#b1c8de','#284879','Corte um retalho um pouco maior que o rasgo. Prenda pelo avesso e desenhe linhas paralelas.','Faça pontos curtos e regulares nas linhas. Alise o tecido a cada carreira para evitar pregas.'],
+  ['Flores de retalho','Intermediário','#ecc4d7','#82224c','Recorte cinco círculos de algodão do mesmo tamanho e dobre cada um duas vezes.','Alinhave as bordas curvas com a mesma linha. Franza, feche o círculo e prenda um botão no centro.']
+]
+function art(i) {
+  const [,,bg,ink] = courses[i]
+  const designs = [
+    '<path d="M25 86Q50 54 91 14" fill="none" stroke-width="4"/><path d="M52 55Q23 54 35 17Q56 20 52 55M60 46Q55 14 87 13Q88 40 60 46M40 69Q70 40 91 58Q78 83 40 69"/>',
+    '<circle cx="60" cy="50" r="37"/><circle cx="60" cy="50" r="30" fill="none" stroke="white" stroke-width="2"/><path d="M51 41 69 59M69 41 51 59" stroke="white" stroke-width="5"/>',
+    '<g transform="rotate(-10 60 50)"><rect x="25" y="16" width="70" height="70"/><path d="M31 28h58M31 40h58M31 52h58M31 64h58M31 76h58" stroke="#fff" stroke-width="3" stroke-dasharray="7 5"/></g>',
+    Array.from({length:6},(_,i)=>'<ellipse cx="60" cy="28" rx="11" ry="18" transform="rotate('+i*60+' 60 50)"/>').join('')+'<circle cx="60" cy="50" r="10" fill="#ffcf51"/>'
+  ]
+  return '<svg aria-hidden="true" viewBox="0 0 120 100" fill="'+ink+'" stroke="'+ink+'"><rect width="120" height="100" fill="'+bg+'" stroke="none"/>'+designs[i]+'</svg>'
+}
+let current=0, part=0, expanded=false, previous='catalog', draft, lastCard=null
+const selected=()=>$('level').querySelector('input:checked')
+const normalize = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+courses.forEach(([name,level],i)=>{
+  const row=document.createElement('li')
+  row.innerHTML='<button class="card">'+art(i)+'<span><small>'+level+' · 2 aulas</small><strong>'+name+'</strong></span><b aria-hidden="true">›</b></button>'
+  row.firstChild.onclick=()=>{lastCard=row.firstChild; current=i; part=0; expanded=false; show('detail'); renderLesson(false)}
+  $('items').append(row)
+})
+function show(id,focus=true){
+  for(const panel of ['catalog','detail','chat']) $(panel).hidden=panel!==id
+  $('switch').textContent=id==='chat'?'Voltar':'Conversa'
+  if(id!=='chat')previous=id
+  const h=$(id).querySelector('h1')
+  if(id==='detail')h.textContent=courses[current][0]
+  document.title=h.textContent+' · Ponto'
+  if(focus)h.focus()
+}
+$('switch').onclick=()=>show($('chat').hidden?'chat':previous)
+$('back').onclick=()=>{show('catalog');lastCard?.focus()}
+function filter(){
+  let visible=0
+  const level=selected().value
+  courses.forEach(([name,kind],i)=>{
+    const row=$('items').children[i]
+    row.hidden=Boolean((level && kind!==level)||!normalize(name).includes(normalize($('query').value.trim())))
+    if(!row.hidden)visible++
+    if(!row.hidden&&visible===1)row.setAttribute('data-kit-prioridade','resultado')
+    else row.removeAttribute('data-kit-prioridade')
+  })
+  $('filter').textContent=level?'Filtros (1)':'Filtros'
+  $('remove').hidden=!mobile.matches||!level
+  $('remove').textContent='Remover filtro '+level+' ×'
+  $('empty').textContent=visible?'':'Nenhuma oficina encontrada. Tente outro nome ou nível.'
+}
+function search(open){
+  $('keywords').hidden=mobile.matches&&!open
+  $('removeQuery').hidden=!mobile.matches||open||!$('query').value
+  $('removeQuery').textContent='Limpar busca “'+$('query').value+'” ×'
+  $('find').setAttribute('aria-expanded',String(open))
+  $('find').classList.toggle('solid', Boolean($('query').value))
+  $('find').setAttribute('aria-label',open?'Recolher busca':'Buscar oficina')
+}
+$('find').onclick=()=>{search($('keywords').hidden);if(!$('keywords').hidden)$('query').focus()}
+$('removeQuery').onclick=()=>{$('query').value='';search(false);filter();$('find').focus()}
+$('query').oninput=()=>{filter();$('find').classList.toggle('solid', Boolean($('query').value))}
+$('query').onkeydown=e=>{if(e.key==='Escape'&&mobile.matches){e.preventDefault();search(false);$('find').focus()}}
+$('filter').onclick=()=>{draft=selected();$('filters').showModal()}
+$('filters').oncancel=()=>{draft.checked=true}
+$('clear').onclick=()=>{$('level').querySelector('input').checked=true}
+$('apply').onclick=()=>{$('filters').close();filter()}
+$('level').onchange=()=>{if(!mobile.matches)filter()}
+$('remove').onclick=()=>{$('level').querySelector('input').checked=true;filter();$('filter').focus()}
+const chapters=['Preparar','Costurar']
+function renderLesson(focus=true){
+  $('picture').innerHTML=art(current).replace('<svg ','<svg class="art" ')
+  $('lesson').textContent=chapters[part]
+  $('body').textContent=courses[current][part+4]
+  $('prev').disabled=!part
+  $('next').disabled=part===chapters.length-1
+  $('index').textContent='Aula '+(part+1)+' de 2'
+  $('steps').hidden=mobile.matches&&!expanded
+  if(mobile.matches)$('steps').removeAttribute('data-kit-prioridade')
+  else $('steps').setAttribute('data-kit-prioridade','aulas')
+  $('index').setAttribute('aria-expanded',String(expanded))
+  if(!$('steps').childElementCount)$('steps').replaceChildren(...chapters.map((title,i)=>{
+    const btn=document.createElement('button')
+    btn.textContent=(i+1)+'. '+title
+    btn.onclick=()=>{part=i;renderLesson()}
+    return btn
+  }))
+  Array.from($('steps').children).forEach((btn,i)=>{
+    if(i===part)btn.setAttribute('aria-current','step')
+    else btn.removeAttribute('aria-current')
+  })
+  if(focus)$('lesson').focus()
+}
+$('prev').onclick=()=>{part--;renderLesson()}
+$('next').onclick=()=>{part++;renderLesson()}
+$('index').onclick=()=>{expanded=!expanded;renderLesson(false);if(expanded)$('steps').querySelector('[aria-current]').focus()}
+function resize(){
+  const active=document.activeElement
+  const changing=$('filters').open||$('level').contains(active)
+  if($('filters').open)$('filters').close()
+  if($('steps').contains(active))expanded=true
+  $(mobile.matches?'option':'tools').append($('level'))
+  search(Boolean($('query').value)||active===$('query'));filter();renderLesson(false)
+  if(changing)(mobile.matches?$('filter'):selected()).focus()
+  if(active===$('index')&&!mobile.matches)$('steps').querySelector('[aria-current]').focus()
+}
+mobile.addEventListener('change',resize);resize()
+function hint(open){$('hint').hidden=!open;$('help').setAttribute('aria-expanded',String(open))}
+$('help').onclick=()=>hint($('hint').hidden)
+let fail=new URLSearchParams(location.search).has('falha')
+$('chat').querySelector('form').onsubmit=e=>{
+  e.preventDefault()
+  const field=$('message'), text=field.value.trim()
+  field.focus()
+  if(!text)return
+  if(fail){fail=false;$('error').hidden=false;$('error').textContent='Falha no envio. Tente de novo.';return}
+  $('error').hidden=true
+  const item=document.createElement('p')
+  item.textContent=text
+  $('history').append(item)
+  field.value=''
+  if($('history').childElementCount===1)hint(false)
+  $('history').scrollTop=$('history').scrollHeight
+}
+if(location.search.includes('conversa'))show('chat',false)
+if(location.search.includes('aula'))show('detail',false)
+</script>
+</body>
+</html>

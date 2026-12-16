@@ -2,6 +2,8 @@
 
 Libras é uma língua, com gramática própria, e não substitui o português escrito (Lei 10.436/2002). Para muitos surdos, o texto é segunda língua, então a legenda nem sempre basta (W3C, critério 1.2.6). Uma coisa não dispensa a outra.
 
+Para cursos, veja [a sequência de aulas junto ao conteúdo](primeira-tarefa.md), observada no 1Extra em 16/12/2026. Confira se a janela do intérprete e o atalho preservam o acesso aos controles da aula.
+
 ## Três níveis
 
 | Nível | Onde vale | O que entregar |

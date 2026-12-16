@@ -1,3 +1,4 @@
+<!-- prompt-unico:inicio -->
 # Navegação e casca
 
 **Quando:** a estrutura fixa do produto, em todas as telas.
@@ -26,6 +27,8 @@ Em altura de até 480px (celular deitado, zoom alto), tudo o que é fixo passa a
 - **Pular para o conteúdo** é o primeiro item no Tab. No celular, o conteúdo vem antes da barra de abas na ordem de leitura.
 - **Coluna de detalhe** ao lado da lista acompanha a rolagem. Só o corpo dela rola, e a ação principal fica sempre à vista. (G09)
 - **Hover** só dentro de `@media (hover: hover) and (pointer: fine)`. Alvo se decide por `pointer`, não por largura.
+
+<!-- prompt-unico:fim -->
 
 ## Como os grandes fazem
 

@@ -208,7 +208,11 @@ const AJUDA = `kit-frontend ${versao}
       --agentes claude,cursor,copilot,gemini,windsurf,cline | todos
       --global                instala para todos os projetos desta máquina
   atualizar [pasta]           igual a instalar; nunca toca em DESIGN.md, PRODUTO.md nem design/correcoes.md
-  verificar <url|arquivo>     audita telas em 4 tamanhos; --publicos a,b; --axe arquivo.js; sai com 1 se houver falha
+  verificar <url|arquivo>     audita telas em 4 tamanhos e sai com 1 se houver falha
+      --publicos a,b          ajusta o rigor para os públicos informados
+      --axe arquivo.js        inclui a verificação com a cópia local do axe-core
+      --celular-curto         inclui 369 × 670 px e mede onde a tarefa começa
+      --extremos              simula textos longos e mede perdas de espaço, cortes e rolagem
   contraste <a> <b>           razão entre duas cores; ou contraste DESIGN.md
   marca [pasta]               confere se MARCA.md e design/marca/ estão completos
   paleta <cor>                gera paleta completa com contraste calculado; --tema escuro|alto-contraste, --evitar, --css

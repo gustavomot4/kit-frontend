@@ -20,6 +20,8 @@ Abrir e fechar painéis, trocar de modo e voltar de uma revisão devem preservar
 
 ## Conversa e anexos
 
+[Observação do 1Extra, 16/12/2026](primeira-tarefa.md). Teste conversa vazia, falha e primeiro envio confirmado. Deixe o campo visível e recolha a orientação inicial apenas após o sucesso, mantendo um controle com nome para consultá-la.
+
 - Dê uma largura de leitura às respostas e uma hierarquia reconhecível a títulos, listas, tabelas e código. Mensagens do usuário podem ocupar uma superfície compacta.
 - Mantenha campo, anexo e configuração próximos. Atividade extensa pode abrir sob demanda, com estado resumido visível.
 - Mostre miniatura, nome e estado do anexo. Remoção e nova tentativa funcionam por teclado, com retorno de foco previsível e liberação das prévias ao remover.

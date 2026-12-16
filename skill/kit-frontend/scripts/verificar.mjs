@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Abre cada tela no Chrome ou Edge instalado, em quatro tamanhos, e roda tela.js mais uma passada de Tab.
 // Também mede letra em 200%, espaçamento 1.4.12, alto contraste e peso, e guarda a página inteira, a prancha com visão simulada e o que o leitor de tela recebe.
-// Uso: node verificar.mjs <url ou arquivo.html> [outros] [--saida pasta] [--design DESIGN.md] [--produto PRODUTO.md] [--publicos a,b] [--axe arquivo.js] [--json]
+// Uso: node verificar.mjs <url ou arquivo.html> [outros] [--saida pasta] [--design DESIGN.md] [--produto PRODUTO.md] [--publicos a,b] [--axe arquivo.js] [--extremos] [--celular-curto] [--json]
 // Saída: 0 sem falha; 1 com falha; 2 não conseguiu rodar ou nenhuma tela abriu. Sem dependências: Node 22+.
 import { spawn, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync, mkdtempSync, mkdirSync, rmSync } from 'node:fs';
@@ -9,11 +9,28 @@ import { stat } from 'node:fs/promises';
 import { join, dirname, resolve, basename } from 'node:path';
 import { tmpdir, homedir } from 'node:os';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { ensaiarExtremos } from './extremos.mjs';
 
 const aqui = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
-const USO = 'Uso: verificar.mjs <url ou arquivo.html> [outros] [--saida pasta] [--design DESIGN.md] [--produto PRODUTO.md] [--publicos a,b] [--axe arquivo.js] [--json]';
-if (args.includes('--help') || args.includes('-h')) { console.log(USO); process.exit(0); }
+const USO = 'Uso: verificar.mjs <url ou arquivo.html> [outros] [--saida pasta] [--design DESIGN.md] [--produto PRODUTO.md] [--publicos a,b] [--axe arquivo.js] [--extremos] [--celular-curto] [--json]';
+if (args.includes('--help') || args.includes('-h')) {
+  console.log(USO + `
+
+--celular-curto   Inclui 369 × 670 px e celular-curto.png. Confira primeiraTarefa
+                  no JSON. Use data-kit-prioridade para indicar o alvo da tela.
+
+--extremos   Em uma página de teste, substitui textos visíveis por exemplos
+             fictícios, mede cortes, rolagem e perda de espaço na lateral
+             e restaura os originais. Não preenche campos nem aciona controles.
+             Para dirigir o ensaio, use data-kit-extremo com um dos valores
+             nome, cargo, menu, texto, codigo ou ignorar. Confira o número
+             de amostras em medidas.<tamanho>.extremos no resultado.json.
+
+O kit mede o espaço útil e examina o Shadow DOM aberto mesmo sem --extremos.
+Saída 0 sem falhas, 1 com falhas, 2 se nenhuma tela abriu ou o uso for inválido.`);
+  process.exit(0);
+}
 const valor = nome => {
   const i = args.indexOf(nome);
   if (i < 0) return null;
@@ -27,6 +44,8 @@ const arquivoDesign = valor('--design') || 'DESIGN.md';
 const arquivoProduto = valor('--produto') || 'PRODUTO.md';
 const publicosPedidos = valor('--publicos');
 const arquivoAxe = valor('--axe');
+const curto = args.includes('--celular-curto'); if (curto) args.splice(args.indexOf('--celular-curto'), 1);
+const extremos = args.includes('--extremos'); if (extremos) args.splice(args.indexOf('--extremos'), 1);
 const comoJson = args.includes('--json'); if (comoJson) args.splice(args.indexOf('--json'), 1);
 const estranha = args.find(a => a.startsWith('-'));
 if (estranha) { console.error(`Opção desconhecida: ${estranha}\n${USO}`); process.exit(2); }
@@ -62,6 +81,10 @@ if (!exe) { console.error('Não achei Chrome, Edge nem Chromium. Defina CHROME_P
 const decisoes = existsSync(arquivoDesign) ? /^## Do['’]s and Don['’]ts[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(readFileSync(arquivoDesign, 'utf8').replace(/\r\n/g, '\n'))?.[1] || '' : '';
 const fontesComMotivo = decisoes.split('\n').filter(l => /\b(porque|pois|motivo|por causa|por isso|j[aá] que)\b/i.test(l));
 const tela = readFileSync(join(aqui, 'tela.js'), 'utf8');
+// A sonda também funciona colada no navegador. Passe as opções no escopo da
+// expressão para não sobrescrever propriedades da aplicação em teste.
+const sonda = opcoes => `(() => { const __kitOpcoes = ${JSON.stringify(opcoes)}; return (\n${tela}\n); })()`;
+const naArvore = (fn, ...params) => avaliar(`(${fn})(${sonda({ apenasArvore: true })}, ...${JSON.stringify(params)})`);
 // para quem é a tela: muda o rigor de algumas checagens (references/qualidade/publicos.md)
 const produto = existsSync(arquivoProduto) ? readFileSync(arquivoProduto, 'utf8') : '';
 const campoProduto = nome => new RegExp(`^[\\s*-]*${nome}\\**:\\**\\s*\\[?([^\\]\\n]*)`, 'm').exec(produto)?.[1] || '';
@@ -108,6 +131,7 @@ const TAMANHOS = [
   { papel: 'desktop', w: 1440, h: 900, toque: false, captura: true },
   { papel: 'tablet', w: 768, h: 1024, toque: true, captura: false },
   { papel: 'celular', w: 375, h: 812, toque: true, captura: true },
+  ...(curto ? [{ papel: 'celular-curto', w: 369, h: 670, toque: true, captura: true }] : []),
   { papel: 'zoom', w: 320, h: 256, toque: false, captura: true },   // 1280×1024 com 400% de zoom (WCAG 1.4.10)
 ];
 
@@ -121,7 +145,16 @@ async function abrir(url, t) {
   for (let i = 0; i < 50; i++) { await dorme(100); if (await avaliar('document.readyState') === 'complete') break; }
   if (statusDocumento >= 400) throw new Error(`o endereço respondeu ${statusDocumento}`);
   // foto com loading="lazy" só carrega perto da tela: sem isto, a medida e a captura da página inteira saem sem ela
-  await avaliar(`Promise.race([Promise.all([...document.images].map(i => { i.loading = 'eager'; return i.complete ? 0 : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }); })), new Promise(r => setTimeout(r, 4000))]).then(() => 1)`);
+  await naArvore(({ selecionar }) => Promise.race([
+    Promise.all(selecionar('img').map(i => {
+      i.loading = 'eager';
+      return i.complete ? 0 : new Promise(r => {
+        i.addEventListener('load', r, { once: true });
+        i.addEventListener('error', r, { once: true });
+      });
+    })),
+    new Promise(r => setTimeout(r, 4000)),
+  ]).then(() => 1));
   await avaliar('document.fonts ? document.fonts.ready.then(()=>1) : 1');
   await dorme(250);
 }
@@ -161,7 +194,7 @@ const lerFoco = `(() => {
   let e = document.activeElement; if (!e || e === document.body) return null;
   // botão de terceiros, como o do VLibras, vive num shadow DOM: o foco de verdade está lá dentro
   while (e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement;
-  const pai = n => n.parentElement || n.getRootNode().host || null;
+  const pai = n => n.assignedSlot || n.parentElement || n.getRootNode().host || null;
   const P =['outlineStyle','outlineWidth','outlineColor','boxShadow','borderTopColor','borderTopWidth','backgroundColor','color','textDecorationLine'];
   const foto = n => n ? P.map(p => getComputedStyle(n)[p]).join('|') + getComputedStyle(n,'::after').boxShadow + getComputedStyle(n,'::after').outlineStyle + getComputedStyle(n,'::before').boxShadow : '';
   const cadeia = [e]; for (let n = pai(e), i = 0; n && i < 6; n = pai(n), i++) cadeia.push(n);
@@ -184,45 +217,101 @@ const lerFoco = `(() => {
   const descoberto = dentro.some(([x, y]) => { const n = e.getRootNode().elementFromPoint(x, y); return n && (n === e || e.contains(n) || n.contains(e)); });
   return { nome: (e.getAttribute('aria-label') || e.textContent || e.value || e.name || e.tagName).trim().replace(/\\s+/g,' ').slice(0, 30), muda: com.some((v, i) => v !== sem[i]), encoberto: !descoberto && dentro.length > 0, anel };
 })()`;
-async function passarTab(paradas = 14) {
-  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
-  const movimento = await avaliar(`document.getAnimations().filter(a => { const t = a.effect && a.effect.getTiming(); return t && t.iterations === Infinity && a.playState === 'running' && (t.duration > 1); }).length`);
-  // sem transição: o estilo lido logo depois do blur precisa ser o estado final
-  await avaliar(`document.head.appendChild(Object.assign(document.createElement('style'), { id: '__kit', textContent: '*,*::before,*::after{transition:none!important}' })) && 1`);
-  const lista = [];
-  for (let i = 0; i < paradas; i++) {
-    await cdp('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
-    await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
-    await dorme(30);
-    const f = await avaliar(lerFoco); if (f) lista.push(f);
-  }
-  await avaliar(`document.getElementById('__kit')?.remove(); 1`);
-  await cdp('Emulation.setEmulatedMedia', { features: [] });
-  return { lista, movimento };
+// A mesma folha temporária precisa valer nas raízes abertas e no documento.
+// Uma instância por ensaio permite remover só os estilos do verificador.
+async function comEstilo(css, executar) {
+  const chave = '__kitEstilo' + id;
+  await naArvore(({ raizes }, css, chave) => {
+    const folha = new CSSStyleSheet();
+    folha.replaceSync(css);
+    for (const r of raizes) r.adoptedStyleSheets.push(folha);
+    window[chave] = () => {
+      for (const r of raizes) r.adoptedStyleSheets = r.adoptedStyleSheets.filter(f => f !== folha);
+      delete window[chave];
+    };
+  }, css, chave);
+  try { return await executar(); }
+  finally { await avaliar(`window[${JSON.stringify(chave)}]?.()`); }
 }
 
-// O que a pessoa muda no navegador. Compara com a tela normal, para não acusar um corte que já era proposital.
-const CORTES = `[...document.querySelectorAll('body *')].filter(e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); if (!/(hidden|clip)/.test(s.overflowX + s.overflowY) || s.textOverflow === 'ellipsis' || s.visibility === 'hidden' || r.width <= 2 || r.height <= 2 || e.closest('[aria-hidden="true"]') || !(e.textContent || '').trim()) return false; return e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 2; }).map(e => (e.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 30))`;
-const LATERAL = `document.documentElement.scrollWidth > document.documentElement.clientWidth + 1`;
-const SEM_CONTORNO = `[...document.querySelectorAll('input:not([type=hidden],[type=checkbox],[type=radio],[type=range],[type=color],[type=file]),select,textarea')].filter(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); if (r.width <= 2 || r.height <= 2 || s.visibility === 'hidden') return false; const tem = n => n && ['Top', 'Bottom', 'Left', 'Right'].some(l => parseFloat(getComputedStyle(n)['border' + l + 'Width']) > 0 && getComputedStyle(n)['border' + l + 'Style'] !== 'none'); return !tem(e) && !tem(e.parentElement); }).map(e => e.getAttribute('aria-label') || e.labels?.[0]?.textContent?.trim() || e.name || e.id || e.tagName)`;
+async function passarTab(paradas = 14) {
+  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  try {
+    const movimento = await naArvore(({ raizes }) => {
+      const animacoes = new Set(raizes.flatMap(r => r.getAnimations()));
+      return [...animacoes].filter(a => {
+        const t = a.effect?.getTiming();
+        return t && t.iterations === Infinity && a.playState === 'running' && t.duration > 1;
+      }).length;
+    });
+    // O estilo lido logo depois do blur precisa ser o estado final.
+    return await comEstilo('*,*::before,*::after{transition:none!important}', async () => {
+      const lista = [];
+      for (let i = 0; i < paradas; i++) {
+        await cdp('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+        await cdp('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
+        await dorme(30);
+        const f = await avaliar(lerFoco); if (f) lista.push(f);
+      }
+      return { lista, movimento };
+    });
+  } finally { await cdp('Emulation.setEmulatedMedia', { features: [] }); }
+}
+
+// O que a pessoa muda no navegador. Compare os cortes antes e depois,
+// inclusive quando textos iguais estão em componentes diferentes.
+function cortes({ elementos, proximo, textoDe, vis }) {
+  const saida = [];
+  for (const e of elementos) {
+    const s = getComputedStyle(e);
+    if (!/(hidden|clip)/.test(s.overflowX + s.overflowY) || s.textOverflow === 'ellipsis' ||
+        !vis(e) || e.clientHeight <= 2 || e.clientWidth <= 2 || proximo(e, '[aria-hidden="true"]')) continue;
+    if (e.scrollHeight <= e.clientHeight + 2 && e.scrollWidth <= e.clientWidth + 2) continue;
+    const t = textoDe(e).trim().replace(/\s+/g, ' ').slice(0, 30);
+    if (t) saida.push(t);
+  }
+  return saida;
+}
+function semBorda({ selecionar, vis, pai }) {
+  const tem = n => n && ['Top', 'Bottom', 'Left', 'Right'].some(l => {
+    const s = getComputedStyle(n);
+    return parseFloat(s['border' + l + 'Width']) > 0 && s['border' + l + 'Style'] !== 'none';
+  });
+  return selecionar('input:not([type=hidden],[type=checkbox],[type=radio],[type=range],[type=color],[type=file]),select,textarea')
+    .filter(e => vis(e) && e.offsetWidth > 2 && e.offsetHeight > 2 && !tem(e) && !tem(pai(e)))
+    .map(e => e.getAttribute('aria-label') || e.labels?.[0]?.textContent?.trim() || e.name || e.id || e.tagName);
+}
+const LATERAL = 'document.documentElement.scrollWidth > document.documentElement.clientWidth + 1';
 async function passarPreferencias(pasta, somar, onde) {
-  await avaliar(`document.activeElement?.blur(); window.scrollTo(0, 0); 1`);
-  const antes = await avaliar(CORTES), lateralAntes = await avaliar(LATERAL);
-  const novos = l => [...new Set(l)].filter(t => !antes.includes(t));
-  await avaliar(`document.documentElement.style.fontSize = '200%'; 1`); await dorme(120);
-  const letra = novos(await avaliar(CORTES)), lateral = await avaliar(LATERAL);
-  await avaliar(`document.documentElement.style.fontSize = ''; 1`);
+  await avaliar('document.activeElement?.blur(); window.scrollTo(0, 0); 1');
+  const antes = await naArvore(cortes), lateralAntes = await avaliar(LATERAL);
+  const novos = l => {
+    const antigos = [...antes];
+    return l.filter(t => {
+      const i = antigos.indexOf(t);
+      if (i < 0) return true;
+      antigos.splice(i, 1);
+      return false;
+    });
+  };
+  const [letra, lateral] = await comEstilo('html:root{font-size:200%!important}', async () => {
+    await dorme(120);
+    return [novos(await naArvore(cortes)), await avaliar(LATERAL)];
+  });
   if (letra.length) somar({ id: 'a11y-letra-200', nivel: 'falha', msg: `${letra.length} texto(s) cortados com a letra do navegador em 200%: use min-height no lugar de height (WCAG 1.4.4).`, exemplos: letra.slice(0, 5) }, onde);
   else if (lateral && !lateralAntes) somar({ id: 'a11y-letra-200', nivel: 'aviso', msg: 'Com a letra do navegador em 200%, a tela passa a rolar para o lado.', exemplos: [] }, onde);
-  await avaliar(`document.head.appendChild(Object.assign(document.createElement('style'), { id: '__kitEsp', textContent: '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}' })) && 1`); await dorme(120);
-  const espaco = novos(await avaliar(CORTES));
-  await avaliar(`document.getElementById('__kitEsp')?.remove(); 1`);
+  const espaco = await comEstilo('*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}', async () => {
+    await dorme(120);
+    return novos(await naArvore(cortes));
+  });
   if (espaco.length) somar({ id: 'a11y-espacamento', nivel: 'falha', msg: `${espaco.length} texto(s) cortados quando a pessoa aumenta o espaçamento (WCAG 1.4.12).`, exemplos: espaco.slice(0, 5) }, onde);
-  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value: 'active' }] }); await dorme(120);
-  const semContorno = await avaliar(SEM_CONTORNO);
-  const contraste = await fotografar({ format: 'png' }); writeFileSync(join(pasta, 'alto-contraste.png'), Buffer.from(contraste.result.data, 'base64'));
-  await cdp('Emulation.setEmulatedMedia', { features: [] });
-  if (semContorno.length) somar({ id: 'a11y-alto-contraste', nivel: 'falha', msg: `${semContorno.length} campo(s) somem em alto contraste: o contorno vem só de box-shadow ou do fundo. Declare uma borda, mesmo transparente.`, exemplos: semContorno.slice(0, 5) }, onde);
+  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'forced-colors', value: 'active' }] });
+  try {
+    await dorme(120);
+    const semContorno = await naArvore(semBorda);
+    const contraste = await fotografar({ format: 'png' }); writeFileSync(join(pasta, 'alto-contraste.png'), Buffer.from(contraste.result.data, 'base64'));
+    if (semContorno.length) somar({ id: 'a11y-alto-contraste', nivel: 'falha', msg: `${semContorno.length} campo(s) somem em alto contraste: o contorno vem só de box-shadow ou do fundo. Declare uma borda, mesmo transparente.`, exemplos: semContorno.slice(0, 5) }, onde);
+  } finally { await cdp('Emulation.setEmulatedMedia', { features: [] }); }
 }
 
 // A mesma tela como outras pessoas veem. É simulação: mostra o problema, não prova que ele não existe.
@@ -360,10 +449,18 @@ async function verificarAxe(pasta, somar, onde) {
 }
 
 const relatorios = [];
+const pastasUsadas = new Set();
 for (const entrada of args) {
-  const url = /^(https?|file):/.test(entrada) ? entrada : pathToFileURL(resolve(entrada)).href;
+  // Em arquivo local, preserve a consulta da variante sem codificar o ? no nome.
+  const [caminho, ...consulta] = entrada.split('?');
+  const url = /^(https?|file):/.test(entrada) ? entrada
+    : pathToFileURL(resolve(caminho)).href + (consulta.length ? '?' + consulta.join('?') : '');
   const nomeBase = (/^https?:/.test(entrada) ? new URL(entrada).pathname.replace(/\.html?$/i, '').replace(/\W+/g, '-').replace(/^-|-$/g, '') || 'index' : basename(entrada.split('?')[0], '.html')).toLowerCase();
-  const pasta = join(saida, nomeBase); mkdirSync(pasta, { recursive: true });
+  // Duas variantes da mesma tela na mesma execução conservam evidências próprias.
+  let pasta = join(saida, nomeBase);
+  for (let n = 2; pastasUsadas.has(pasta); n++) pasta = join(saida, nomeBase + '-' + n);
+  pastasUsadas.add(pasta);
+  mkdirSync(pasta, { recursive: true });
   const achados = new Map(); const medidas = {}; erros.length = 0;
   const links = [];
   const cobertura = arquivoAxe ? { axe: { estado: 'nao-executado' } } : {};
@@ -377,8 +474,7 @@ for (const entrada of args) {
   try {
     for (const t of TAMANHOS) {
       await abrir(url, t);
-      await avaliar(`window.__kitOpcoes = ${JSON.stringify({ papel: t.papel, fontesComMotivo, publicos, superficie })}`);
-      const r = await avaliar(tela);
+      const r = await avaliar(sonda({ papel: t.papel === 'celular-curto' ? 'celular' : t.papel, fontesComMotivo, publicos, superficie }));
       r.achados.forEach(a => somar(a, r.tamanho));
       links.push(...r.links);
       medidas[t.papel] = r.medidas;
@@ -401,6 +497,14 @@ for (const entrada of args) {
         await montarPrancha(pasta, nomeBase);
         await lerArvore(pasta, somar, r.tamanho);
       }
+      if (extremos) {
+        const { medidas: ensaio, problemas } = await naArvore(ensaiarExtremos, r.medidas.espacoUtil);
+        r.medidas.extremos = ensaio;
+        if (problemas.length) somar({
+          id: 'q-dados-extremos', nivel: 'aviso', msg: 'O espaço disponível mudou com textos longos. Revise as áreas indicadas.',
+          exemplos: problemas.slice(0, 5).map(p => r.tamanho + ' · ' + p),
+        }, r.tamanho);
+      }
     }
     cobertura.links = await verificarLinks(entrada, links, somar);
     if (erros.length) somar({ id: 'erro-javascript', nivel: 'falha', msg: `${erros.length} erro(s) de JavaScript ao abrir a tela.`, exemplos: [...new Set(erros)].slice(0, 3) }, 'todos');
@@ -422,6 +526,21 @@ else for (const r of relatorios) {
     links.exemplosInconclusivos.forEach(x => console.log(`         - ${x}`));
   }
   const axe = r.cobertura.axe;
+  for (const [papel, m] of Object.entries(r.medidas)) {
+    const { conteudoPct, cabecalhoPx, rodapePx, menus } = m.espacoUtil;
+    const partes = [];
+    if (cabecalhoPx || rodapePx || menus.length) partes.push(`${conteudoPct}% de área livre, topo ${cabecalhoPx}px, rodapé ${rodapePx}px`);
+    menus.forEach(menu => partes.push(`menu com ${menu.destinosPx} de ${menu.alturaPx}px para destinos`));
+    for (const a of m.primeiraTarefa) partes.push(`${a.tipo} em ${a.topoPx}px (${a.estado})`);
+    if (m.extremos) {
+      const { amostras, cortes, rolagemExtraPx, perdasMenu } = m.extremos;
+      partes.push(amostras ? `${amostras} texto(s) alongado(s)` : 'sem amostras de texto longo');
+      if (cortes) partes.push(`${cortes} corte(s) novo(s)`);
+      if (rolagemExtraPx > 2) partes.push(`+${rolagemExtraPx}px de rolagem horizontal`);
+      for (const { antesPx, depoisPx } of perdasMenu) partes.push(`destinos com textos longos: ${antesPx} → ${depoisPx}px`);
+    }
+    if (partes.length) console.log(`  ${papel}: ${partes.join(' · ')}`);
+  }
   if (axe?.estado === 'executado') console.log(`  axe-core ${axe.versao}: ${axe.inconclusivos} regra(s) inconclusiva(s). Consulte axe.json.`);
   const d = r.medidas.desktop, peso = r.medidas.celular?.bytes; if (d) console.log(`  medidas: fontes ${d.fontes.join(', ')}; tamanhos ${d.tamanhosDeFonte.join(' ')}; ${d.palavrasNaDobra} palavras na dobra${peso ? `; ${(peso / MB).toFixed(1).replace('.', ',')} MB no celular` : ''}`);
 }

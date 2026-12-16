@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dados da oficina</title>
+<style>
+  body { margin: 0; }
+  aside { position: fixed; inset: 0 auto 0 0; width: 35%; }
+  body > header, body > footer { position: fixed; left: 0; right: 0; }
+  body > header { top: 0; height: 28vh; }
+  body > header nav { position: sticky; top: 0; height: 20vh; }
+  body > footer { bottom: 0; height: 26vh; }
+  main { margin: 28vh 0 26vh 35%; }
+  main header { height: 35vh; }
+  h1 { margin: 0; }
+  @media (max-width: 960px) {
+    aside { transform: translateX(-100%); }
+    body > header, body > footer { display: none; }
+    main { margin: 0; }
+  }
+</style>
+<aside><nav aria-label="Oficina"><a href="#">Agenda</a></nav></aside>
+<header><nav aria-label="Ajuda"><a href="#">Atendimento</a></nav></header>
+<main><header><h1>Dados da oficina</h1></header></main>
+<footer>Contato</footer>
+</html>

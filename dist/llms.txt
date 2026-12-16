@@ -25,6 +25,7 @@
 - [padroes/midia-e-libras.md](../skill/kit-frontend/references/padroes/midia-e-libras.md)
 - [padroes/navegacao.md](../skill/kit-frontend/references/padroes/navegacao.md)
 - [padroes/painel.md](../skill/kit-frontend/references/padroes/painel.md)
+- [padroes/primeira-tarefa.md](../skill/kit-frontend/references/padroes/primeira-tarefa.md)
 - [padroes/retorno.md](../skill/kit-frontend/references/padroes/retorno.md)
 - [padroes/selecao.md](../skill/kit-frontend/references/padroes/selecao.md)
 - [padroes/tema-escuro.md](../skill/kit-frontend/references/padroes/tema-escuro.md)

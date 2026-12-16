@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ensaios de prioridade</title>
+<style>
+  body { margin: 0; font: 18px/1.5 system-ui; color: #172838; background: white }
+  main { padding-inline: 12px }
+  [role=search], nav, [role=log] { height: 650px }
+  ol, ul, li { margin: 0; padding: 0; list-style: none }
+  li, textarea, input, button { display: block; min-height: 48px; font: inherit; box-sizing: border-box }
+  [hidden] { display: none }
+  .aviso { position: fixed; inset: auto 0 0; background: white; height: 92px }
+  .compositor { position: fixed; inset: auto 12px 16px }
+  @media (min-width: 750px) { [role=search], nav, [role=log] { height: 100px } }
+</style>
+<main></main>
+<script>
+  const caso = location.search.slice(1)
+  const main = document.querySelector('main')
+  const resultados = '<ul><li><a href="#aula">Reparo de tecidos</a></li></ul>'
+  const campo = '<input type="search" aria-label="Buscar curso">'
+  if (caso === 'etapas') main.innerHTML = '<nav aria-label="Etapas"><b aria-current="step">Pessoa</b></nav><input aria-label="Nome">'
+  else if (caso === 'conversa') main.innerHTML = '<div role="log">Ontem</div><textarea class="compositor" aria-label="Escrever"></textarea><div class="aviso">Ajuda</div>'
+  else if (caso === 'aulas') {
+    main.innerHTML = '<div id="host"></div>'
+    main.firstChild.attachShadow({mode: 'open'}).innerHTML = '<div style="height:96px;overflow:auto"><div style="height:110px">Introdução</div><button data-kit-prioridade="aulas">Ver aulas</button></div>'
+  } else if (caso === 'livre') main.innerHTML = '<h1>Apresentação</h1><p style="height:900px">História</p>'+resultados
+  else if (caso === 'compacto') main.innerHTML = '<div role="search" hidden>'+campo+'</div><button data-kit-prioridade="acao">Filtrar</button>'+resultados
+  else {
+    main.innerHTML = '<div role="search">'+campo+'<ul><li>Áreas</li></ul></div>'+resultados
+    if (caso === 'conferido') main.lastChild.setAttribute('data-conferido','q-primeira-tarefa')
+  }
+</script>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipe da oficina</title>
+<style>
+  @font-face {font-family: Oficina; src: url("fontes/public-sans-latin-wght-normal.woff2") format("woff2");}
+  body { margin: 0; font: 1rem/1.5 Oficina, sans-serif; display: flex; }
+  .pular { position: absolute; left: -9999px; padding: 1rem; }
+  .pular:focus { left: 0; z-index: 2; background: white; }
+  input { height: 48px; }
+  aside { width: 240px; flex: none; height: 100vh; position: sticky; top: 0; }
+  nav { display: flex; flex-direction: column; height: 100%; }
+  nav section { flex: 1; overflow-y: auto; }
+  nav a { display: block; padding: 1rem; }
+  .nome { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cargo { margin: 0; width: 135px; font-size: 1.25rem; }
+  main { min-width: 0; }
+  .referencia { white-space: nowrap; font-size: 1.25rem; }
+  .estatico { height: 1.5em; width: 5em; overflow: hidden; }
+  .adequado .referencia { white-space: normal; overflow-wrap: anywhere; }
+  .adequado .cargo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media(max-width: 900px) { aside { display: none; } }
+</style>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<aside>
+  <nav aria-label="Oficina">
+    <section><a href="#conteudo">Agenda</a><a href="#conteudo">Serviços</a></section>
+    <div class="nome">Ana</div>
+    <p class="cargo">Gestora</p>
+  </nav>
+</aside>
+<main id="conteudo">
+  <h1>Equipe</h1>
+  <registro-equipe></registro-equipe>
+  <p class="referencia" data-kit-extremo="codigo">123</p>
+  <div data-kit-extremo="ignorar"><span class="nome">Transmissão</span></div>
+  <div class="estatico" data-kit-extremo="texto">Texto que já estava cortado</div>
+  <form><label>Nome<input value="Ana"></label></form>
+  <p contenteditable="true" data-kit-extremo="texto">Editor</p>
+</main>
+<script>
+  const adequado = location.search === '?adequado';
+  if (adequado) document.body.classList.add('adequado');
+  const raiz = document.querySelector('registro-equipe').attachShadow({mode:'open'});
+  raiz.innerHTML = '<style>p {width:7em; margin:0; ' +
+    (adequado ? 'overflow-wrap:anywhere' : 'overflow:hidden; height:1.5em') +
+    '}</style><p data-kit-extremo="nome">Clara</p>';
+  // Observadores da aplicação não podem encontrar dados do ensaio após a rodada.
+  for (const alvo of [document.querySelector('main'), document.querySelector('aside'), raiz]) {
+    const original = alvo.textContent;
+    new MutationObserver(registros => {
+      if (alvo.textContent !== original) throw Error('O ensaio não restaurou o conteúdo');
+      if (registros.some(r => r.target.parentElement?.closest('form,[contenteditable],[data-kit-extremo=ignorar]'))) {
+        throw Error('Conteúdo excluído foi alterado');
+      }
+    }).observe(alvo, {subtree:true, characterData:true});
+  }
+  for (const evento of ['input','change','submit','click']) document.addEventListener(evento, () => {
+    throw Error('O ensaio disparou ' + evento);
+  });
+</script>
+</html>

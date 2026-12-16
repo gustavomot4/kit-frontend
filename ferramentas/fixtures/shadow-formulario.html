@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulário de contato</title>
+<style>
+  body { font: 1rem/1.5 sans-serif; }
+  painel-contato { display: block; color: white; background: #222; }
+</style>
+<painel-contato></painel-contato>
+<script>
+  // ?comum monta o mesmo formulário sem encapsulamento para comparar os achados.
+  const comum = location.search === '?comum';
+  const abrir = e => comum ? e : e.attachShadow({ mode: 'open' });
+  const painel = abrir(document.querySelector('painel-contato'));
+  painel.innerHTML = `
+    <main>
+      <h1>Contato</h1>
+      <form-contato></form-contato>
+      <div inert><exemplo-inerte></exemplo-inerte></div>
+    </main>`;
+  abrir(painel.querySelector('exemplo-inerte')).innerHTML = '<button></button>';
+  const host = painel.querySelector('form-contato');
+  const form = abrir(host);
+  const acao = '<button slot="acao" style="height:44px">Enviar</button>';
+  if (!comum) {
+    // Referências externas não nomeiam controles da outra raiz.
+    document.body.insertAdjacentHTML('beforeend', '<span hidden id="externo">Nome externo</span><span hidden id="editar">Outro nome</span>');
+    host.innerHTML = acao + 'Texto fraco<span slot="salvar">Salvar</span><img slot="nao-usado">';
+  }
+  form.innerHTML = `
+    <style>
+      button, input { box-sizing: border-box; width: 8rem; height: 44px; }
+      #mini { width: 16px; height: 16px; padding: 0; }
+      .recorte { width: 6em; height: 21px; overflow: hidden; font: 1rem/1.15 sans-serif; }
+      input[aria-label="Bairro"] { border: 0; }
+    </style>
+    <form>
+      <div class="recorte">Endereço</div>
+      <p>${comum ? '<span style="color:#555">Texto fraco</span>' : '<slot style="color:#555"></slot>'}</p>
+      <div><label for="nome">Nome</label> <input id="nome" aria-describedby="aviso"><span id="aviso">Nome inválido</span></div>
+      <div><label>Telefone <input aria-errormessage="erro"></label><span id="erro">Telefone inválido</span></div>
+      <div><input aria-label="Bairro"><span>Bairro obrigatório</span></div>
+      <button type="button" aria-labelledby="externo"></button>
+      <span id="editar" hidden>Editar</span><button type="button" id="mini" aria-labelledby="editar"></button>
+      <button type="button">${comum ? 'Salvar' : '<slot name="salvar"></slot>'}</button>
+      ${comum ? acao : '<slot name="acao"><img><button></button></slot>'}
+    </form>`;
+  const folha = new CSSStyleSheet();
+  folha.replaceSync('button { font-size: 16px } span { font-size: 16px } input { font-size: 16px } label { font-size: 16px }');
+  form.getRootNode().adoptedStyleSheets = [folha];
+</script>
+</html>

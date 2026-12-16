@@ -27,7 +27,7 @@ test('instala num projeto vazio com skill, pontes e correções', () => {
   const p = temp();
   const r = kit('instalar', p);
   assert.equal(r.status, 0, r.stderr);
-  for (const f of ['.agents/skills/kit-frontend/SKILL.md', '.agents/skills/kit-frontend/references/gosto/perfil.md', '.agents/skills/kit-frontend/scripts/verificar.mjs', '.agents/skills/kit-frontend/scripts/comparar-direcoes.mjs', '.agents/skills/kit-frontend/scripts/escolha-cega.mjs', '.agents/skills/kit-frontend/scripts/prancha.mjs', '.agents/skills/kit-frontend/scripts/conferir-tokens.mjs', '.agents/skills/kit-frontend/assets/modelos/ideias.md', '.agents/skills/kit-frontend/estilos/sistema-gestao/indice.md', '.claude/skills/kit-frontend/SKILL.md', 'AGENTS.md', 'CLAUDE.md', 'design/correcoes.md']) assert.ok(existsSync(join(p, f)), f);
+  for (const f of ['.agents/skills/kit-frontend/SKILL.md', '.agents/skills/kit-frontend/references/gosto/perfil.md', '.agents/skills/kit-frontend/scripts/verificar.mjs', '.agents/skills/kit-frontend/scripts/extremos.mjs', '.agents/skills/kit-frontend/scripts/comparar-direcoes.mjs', '.agents/skills/kit-frontend/scripts/escolha-cega.mjs', '.agents/skills/kit-frontend/scripts/prancha.mjs', '.agents/skills/kit-frontend/scripts/conferir-tokens.mjs', '.agents/skills/kit-frontend/assets/modelos/ideias.md', '.agents/skills/kit-frontend/estilos/sistema-gestao/indice.md', '.claude/skills/kit-frontend/SKILL.md', 'AGENTS.md', 'CLAUDE.md', 'design/correcoes.md']) assert.ok(existsSync(join(p, f)), f);
   assert.match(readFileSync(join(p, '.claude/skills/kit-frontend/SKILL.md'), 'utf8'), /\.agents\/skills\/kit-frontend\/SKILL\.md/);
   assert.ok(!existsSync(join(p, '.cursor')), 'não cria pasta de agente não detectado');
   rmSync(p, { recursive: true, force: true });
@@ -100,6 +100,34 @@ test('o verificador reprova a tela ruim e aprova a boa', () => {
 });
 
 const lerRelatorio = r => JSON.parse(r.stdout.slice(0, r.stdout.lastIndexOf('\n\nNão coberto')));
+
+test('dados extremos em quatro tamanhos preservam o original, medem a perda do menu e isolam cortes novos', () => {
+  const p = temp();
+  try {
+    const tela = join(dirname(BOA), 'extremos-equipe.html');
+    const [normal] = lerRelatorio(kit('verificar', tela, '--saida', p, '--json'));
+    assert.ok(normal.abriu);
+    assert.equal(normal.medidas.desktop.extremos, undefined);
+    const [ruim, boa] = lerRelatorio(kit('verificar', tela, tela + '?adequado', '--extremos', '--saida', p, '--json'));
+    assert.notEqual(ruim.capturas, boa.capturas);
+    for (const rel of [ruim, boa]) {
+      assert.ok(rel.abriu, JSON.stringify(rel.achados));
+      assert.ok(!rel.achados.some(a => a.id === 'erro-javascript'), JSON.stringify(rel.achados));
+      for (const papel of ['desktop', 'tablet', 'celular', 'zoom']) {
+        assert.ok(rel.medidas[papel].extremos.amostras >= 2, papel);
+      }
+    }
+    assert.deepEqual(ruim.medidas.desktop.espacoUtil, normal.medidas.desktop.espacoUtil);
+    const alerta = ruim.achados.find(a => a.id === 'q-dados-extremos');
+    assert.equal(alerta?.nivel, 'aviso');
+    assert.deepEqual(ruim.medidas.desktop.extremos.porTipo, { menu: 2, nome: 2, cargo: 1, codigo: 1, texto: 1 });
+    assert.equal(ruim.medidas.desktop.extremos.cortes, 1, 'apenas o corte novo no componente');
+    assert.ok(ruim.medidas.celular.extremos.rolagemExtraPx > 0);
+    assert.equal(ruim.medidas.desktop.extremos.perdasMenu.length, 1);
+    assert.deepEqual(boa.achados, []);
+    assert.equal(boa.medidas.desktop.extremos.cortes, 0);
+  } finally { rmSync(p, { recursive: true, force: true }); }
+});
 
 test('o verificador encontra âncora móvel, destino HTTP ausente e rastros visíveis', async () => {
   const p = temp();
@@ -345,6 +373,32 @@ test('a escolha cega exige ideias.md, recusa direções iguais e não entrega a 
   rmSync(p, { recursive: true, force: true });
 });
 
+test('precisão dos alvos considera cada área clicável e ignora controles desativados', () => {
+  const p = temp();
+  try {
+    const [r] = lerRelatorio(kit('verificar', join(raiz, 'ferramentas/fixtures/precisao-alvos.html'), '--saida', p, '--json'));
+    assert.ok(r.abriu);
+    const alvo = r.achados.find(a => a.id === 'a11y-alvo');
+    assert.match(alvo.msg, /^4 alvo/);
+    assert.deepEqual(alvo.exemplos, ['Sem rótulo clicável 18×18', 'Rótulo oculto 18×18', 'Sem clique 18×18', 'Avisos 12×80']);
+    assert.deepEqual(r.achados.find(a => a.id === 'a11y-toque').exemplos, ['Som 46×26']);
+  } finally { rmSync(p, { recursive: true, force: true }); }
+});
+
+test('precisão das ações distingue navegação e CTAs nos temas claro e escuro', () => {
+  const p = temp();
+  const url = pathToFileURL(join(raiz, 'ferramentas/fixtures/precisao-acoes.html')).href;
+  try {
+    const relatorios = lerRelatorio(kit('verificar', url, url + '?escuro', url + '?acoes', url + '?escuro&acoes', '--saida', p, '--json'));
+    for (const [i, r] of relatorios.entries()) {
+      assert.ok(r.abriu, r.tela);
+      const acoes = r.achados.find(a => a.id === 'g-acoes-demais');
+      if (i < 2) assert.equal(acoes, undefined, r.tela);
+      else assert.deepEqual(acoes?.exemplos, ['Salvar', 'Enviar', 'Começar'], r.tela);
+    }
+  } finally { rmSync(p, { recursive: true, force: true }); }
+});
+
 test('botão dentro de parágrafo é medido; link no meio da frase, não', () => {
   const p = temp();
   writeFileSync(join(p, 't.html'), '<!doctype html><html lang="pt-BR"><head><title>t</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>:focus-visible{outline:3px solid #000}.b{height:18px;width:18px;padding:0}</style></head><body><a href="#c" style="display:inline-block;padding:14px">Pular para o conteúdo</a><main id="c"><h1>Título</h1><p>Veja <a href="#r">o regulamento completo</a> antes.</p><p><button class="b" aria-label="Fechar aviso">x</button></p></main></body></html>');
@@ -434,6 +488,40 @@ test('identificador fora de ordem não é numeração', () => {
   assert.ok(!ids.achados.some(a => a.id === 'ia-numeracao'));
   assert.ok(seq.achados.some(a => a.id === 'ia-numeracao'));
   rmSync(p, { recursive: true, force: true });
+});
+
+test('shadow DOM aberto preserva nomes, contraste, alvos e formulários aninhados sem duplicar slots', () => {
+  const s = temp();
+  try {
+    const fixture = join(raiz, 'ferramentas', 'fixtures', 'shadow-formulario.html');
+    const controle = join(s, 'comum.html');
+    cpSync(fixture, controle);
+    const [sombra, comum] = lerRelatorio(kit('verificar', fixture, pathToFileURL(controle).href + '?comum', '--saida', s, '--json'));
+    for (const tela of [sombra, comum]) {
+      assert.ok(tela.abriu);
+      assert.equal(tela.medidas.desktop.alvos, 7);
+      for (const id of ['a11y-main', 'a11y-h1', 'a11y-alt']) assert.ok(!tela.achados.some(a => a.id === id), id);
+    }
+    assert.equal(sombra.medidas.desktop.palavrasNaDobra, comum.medidas.desktop.palavrasNaDobra);
+    for (const [id, exemplo] of [
+      ['a11y-nome', /aria-labelledby="externo"/],
+      ['a11y-contraste', /#555555 sobre #222222 "Texto fraco"/],
+      ['a11y-alvo', /Editar 16×16/],
+      ['a11y-erro-sem-ligacao', /Bairro obrigatório/],
+    ]) {
+      const achado = sombra.achados.find(a => a.id === id);
+      assert.deepEqual(achado, comum.achados.find(a => a.id === id), id);
+      assert.match(achado.msg, /^1 /, id);
+      assert.match(achado.exemplos.join(), exemplo, id);
+    }
+    assert.ok(sombra.achados.some(a => a.id === 'a11y-fonte-px'), 'folha adotada no componente');
+    for (const [id, texto] of [['a11y-letra-200', 'Endereço'], ['a11y-espacamento', 'Endereço'], ['a11y-alto-contraste', 'Bairro']]) {
+      for (const rel of [sombra, comum]) {
+        const achado = rel.achados.find(a => a.id === id);
+        assert.ok(achado?.exemplos.includes(texto), id + ' em ' + rel.tela);
+      }
+    }
+  } finally { rmSync(s, { recursive: true, force: true }); }
 });
 
 test('botão fixo em shadow DOM: o foco de dentro conta, e o texto sob ele é apontado', () => {
@@ -580,6 +668,78 @@ test('logo com o nome em curvas não é ícone sozinho; ícone continua sendo', 
   const icone = t.achados.find(a => a.id === 'a11y-icone-sem-texto');
   assert.match(icone.exemplos.join(), /Excluir/); assert.doesNotMatch(icone.exemplos.join(), /Oficina/);
   rmSync(p, { recursive: true, force: true });
+});
+
+test('tarefa inicial distingue conteúdo, controles auxiliares, recorte, sobreposição e ausência de sinal', () => {
+  const pasta = temp();
+  try {
+    const tela = join(dirname(BOA), 'primeira-tarefa.html');
+    const casos = ['', 'conferido', 'etapas', 'conversa', 'aulas', 'livre', 'compacto'];
+    const rel = lerRelatorio(kit('verificar', ...casos.map(c => tela + (c ? '?' + c : '')), '--celular-curto', '--saida', pasta, '--json'));
+    const [lista, visto, etapas, conversa, aulas, livre, compacto] = rel;
+    const alerta = t => t.achados.find(a => a.id === 'q-primeira-tarefa');
+    const alvos = (t, tamanho = 'celular-curto') => t.medidas[tamanho].primeiraTarefa;
+    assert.equal(rel.length, casos.length);
+    assert.equal(alerta(lista).nivel, 'aviso');
+    assert.deepEqual(alerta(lista).tamanhos, ['369x670']);
+    assert.deepEqual(alvos(lista), [{ tipo: 'resultado', origem: 'busca', topoPx: 650, alturaVisivelPx: 20, estado: 'parcial' }]);
+    assert.equal(alvos(lista,'celular')[0].estado, 'visivel');
+    assert.equal(alvos(lista,'desktop')[0].topoPx, 100);
+    assert.ok(existsSync(join(lista.capturas, 'celular-curto.png')));
+    assert.deepEqual(alvos(visto), alvos(lista));
+    assert.equal(alerta(visto), undefined);
+    assert.equal(alvos(etapas)[0].tipo, 'campo');
+    assert.equal(alvos(etapas)[0].estado, 'parcial');
+    assert.equal(alvos(conversa)[0].tipo, 'mensagem');
+    assert.equal(alvos(conversa)[0].estado, 'encoberto');
+    assert.equal(alvos(aulas)[0].estado, 'fora');
+    assert.equal(alvos(aulas)[0].alturaVisivelPx, 0);
+    for (const t of [aulas, conversa, etapas]) {
+      assert.ok(alerta(t));
+      assert.ok(!alerta(t).tamanhos.includes('320x256'));
+    }
+    assert.deepEqual(alvos(livre), []);
+    assert.equal(alvos(compacto)[0].estado, 'visivel');
+    for (const t of [livre, compacto]) assert.equal(alerta(t), undefined);
+  } finally { rmSync(pasta, { recursive: true, force: true }); }
+});
+
+test('espaço útil mede o rodapé do menu dentro do Shadow DOM e preserva a medida após conferir', () => {
+  const p = temp();
+  try {
+    const menu = join(raiz, 'ferramentas', 'fixtures', 'espaco-menu.html');
+    const fonte = readFileSync(menu, 'utf8');
+    const compacto = join(p, 'compacto.html'), conferido = join(p, 'conferido.html');
+    writeFileSync(compacto, fonte.replace('264px', '126px'));
+    writeFileSync(conferido, fonte.replace('<aside>', '<aside data-conferido="q-espaco-menu">'));
+    const [antes, depois, visto] = lerRelatorio(kit('verificar', menu, compacto, conferido, '--saida', p, '--json'));
+    const avisos = t => t.achados.filter(a => a.id.startsWith('q-espaco-'));
+    assert.deepEqual(avisos(antes).map(a => a.id), ['q-espaco-menu']);
+    assert.equal(avisos(antes)[0].nivel, 'aviso');
+    assert.match(avisos(antes)[0].exemplos[0], /rodapé 264px.*destinos 476px/);
+    assert.deepEqual(antes.medidas.desktop.espacoUtil, {
+      conteudoPct: 80, cabecalhoPx: 0, rodapePx: 0,
+      menus: [{ larguraPx: 288, alturaPx: 900, topoPx: 160, rodapePx: 264, destinosPx: 476 }],
+    });
+    assert.deepEqual(avisos(depois), []);
+    assert.equal(depois.medidas.desktop.espacoUtil.menus[0].destinosPx, 614);
+    assert.deepEqual(avisos(visto), []);
+    assert.deepEqual(visto.medidas.desktop.espacoUtil, antes.medidas.desktop.espacoUtil);
+  } finally { rmSync(p, { recursive: true, force: true }); }
+});
+
+test('espaço útil desconta faixas sobrepostas só uma vez e ignora o menu fora da tela e o herói', () => {
+  const p = temp();
+  try {
+    const barras = join(raiz, 'ferramentas', 'fixtures', 'espaco-barras.html');
+    const [t] = lerRelatorio(kit('verificar', barras, '--saida', p, '--json'));
+    const aviso = t.achados.find(a => a.id === 'q-espaco-util');
+    assert.equal(aviso.nivel, 'aviso');
+    assert.deepEqual(aviso.tamanhos, ['1440x900']);
+    assert.match(aviso.exemplos[0], /cabeçalho 252px, rodapé 234px, menu lateral 504px, área livre 30%/);
+    assert.equal(t.medidas.desktop.espacoUtil.conteudoPct, 30); // 65% da largura × 46% da altura
+    assert.deepEqual(t.medidas.celular.espacoUtil, { conteudoPct: 100, cabecalhoPx: 0, rodapePx: 0, menus: [] });
+  } finally { rmSync(p, { recursive: true, force: true }); }
 });
 
 test('G08 mede onde o texto termina, não a caixa do título', () => {
@@ -737,7 +897,7 @@ test('prancha-marca mostra cada SVG e acusa texto, fundo quadrado e nome que con
 test('prompt único cabe e traz o essencial', () => {
   const t = readFileSync(join(raiz, 'dist/prompt-unico.md'), 'utf8');
   assert.ok(t.length / 3.4 < 32000, `${Math.round(t.length / 3.4)} tokens`);
-  for (const x of ['G01', 'Convenção na interação', 'WCAG 2.2', 'padroes/lista-tabela', 'Tela-modelo', 'Primeiro, a superfície', 'Gerar imagem, vídeo, som e 3D']) assert.ok(t.includes(x), x);
+  for (const x of ['G01', 'Convenção na interação', 'WCAG 2.2', 'padroes/lista-tabela', 'q-primeira-tarefa', '--celular-curto', 'Tela-modelo', 'Primeiro, a superfície', 'Gerar imagem, vídeo, som e 3D']) assert.ok(t.includes(x), x);
   for (const nome of ['marca/composicao.md', 'marca/aprendizado-hydra.md', 'marca/criatividade.md', 'padroes/conversa-e-area-de-trabalho.md']) {
     const completo = readFileSync(join(raiz, 'skill/kit-frontend/references', nome), 'utf8').replace(/\r\n/g, '\n');
     const compacto = completo.match(/<!-- prompt-unico:inicio -->([\s\S]*?)<!-- prompt-unico:fim -->/)[1].trim();

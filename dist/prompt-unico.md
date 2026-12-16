@@ -1,4 +1,4 @@
-# Kit de frontend (versão 3.3.0): prompt único
+# Kit de frontend (versão 3.5.0): prompt único
 
 Cole este arquivo numa conversa com qualquer LLM. As referências de uso estão incluídas abaixo, com sínteses dos estudos e do repertório de composição. Os textos completos, os estilos de partida e os scripts ficam no repositório. Sem acesso a arquivos ou terminal, entregue o HTML e os comandos e relate os limites da verificação.
 
@@ -24,7 +24,8 @@ Cole este arquivo numa conversa com qualquer LLM. As referências de uso estão 
 | --- | --- |
 | Projeto sem telas e sem `DESIGN.md` | Etapas 1 a 8 |
 | Site institucional ou landing, novo | Etapas 1 a 8. A home é a tela principal, e os estados da etapa 5 vêm de `references/padroes/landing.md` |
-| Produto existente sem `DESIGN.md`, ou "está com cara de IA" | Rode a verificação nas telas atuais, mostre o diagnóstico com capturas e siga as etapas 1 a 8. Se já há marca, a etapa 2 a documenta |
+| Melhoria de fluxo ou prioridade em produto existente, inclusive sem DESIGN.md | Etapas 6 a 8. Preserve a identidade, compare a mesma tarefa antes e depois no celular e no PC. Use `references/padroes/primeira-tarefa.md` |
+| Revisão da identidade de um produto sem `DESIGN.md`, ou "está com cara de IA" | Rode a verificação nas telas atuais, mostre o diagnóstico com capturas e siga as etapas 1 a 8. Se já há marca, a etapa 2 a documenta |
 | Pedido de marca, identidade ou brief | Etapas 1 a 4: o kit de identidade vem depois da direção |
 | Só logo ou ícone | Brief curto; depois `references/marca/simbolo-e-icone.md` e `scripts/prancha-marca.mjs` |
 | Tela nova com `DESIGN.md` aprovado | Etapas 6 a 8 |
@@ -36,6 +37,7 @@ Cole este arquivo numa conversa com qualquer LLM. As referências de uso estão 
 Estas regras moram em `references/`, mas valem já nas três direções. Deixá-las para depois faz o dono escolher uma tela que vai mudar:
 
 - **Site público:** botão de Libras desde as direções. É uma linha, sem vídeo (`references/padroes/midia-e-libras.md`).
+- **Telas de trabalho.** Verifique o que a pessoa consegue ler ou fazer antes de rolar. No celular, dê prioridade ao conteúdo sobre filtros, instruções e índices extensos.
 - **Altura até 480px:** o que é fixo passa a rolar junto.
 - **Hover:** só dentro de `@media (hover: hover) and (pointer: fine)`.
 - **Barra de ação fixa no celular:** tire o mesmo botão da primeira dobra.
@@ -88,6 +90,7 @@ No máximo 3 telas por entrega. Antes de cada tela, leia o padrão correspondent
 
 | Tela ou peça | Leia |
 | --- | --- |
+| Tarefa no celular, aulas, detalhes e ajuda contextual | `references/padroes/primeira-tarefa.md` e `assets/exemplos/primeira-tarefa.html` |
 | Lista, tabela, busca, filtro | `references/padroes/lista-tabela.md` |
 | Formulário, cadastro, passo a passo | `references/padroes/formulario.md` |
 | Escolha entre opções, dropdown | `references/padroes/selecao.md` |
@@ -113,8 +116,9 @@ Em cada tela alterada, com ela no ar ou como arquivo:
 node <pasta da skill>/scripts/verificar.mjs http://localhost:5173/agenda
 ```
 
-O verificador mede quatro tamanhos, foco, letra em 200%, alto contraste, peso, links internos e texto de implementação exposto. Em `design/verificacao/<tela>/` ficam `resultado.json`, as capturas (`desktop-inteira.jpg` e `celular-inteira.jpg` mostram a página inteira), `prancha.html` e `leitor-de-tela.txt`.
+O verificador mede espaço útil, foco, letra a 200%, alto contraste, peso, links e texto de implementação em quatro tamanhos, inclusive no Shadow DOM aberto. Para menus, perfis e tabelas com dados fictícios, rode também com `--extremos` e confira quantas amostras foram testadas. Em `design/verificacao/<tela>/` ficam `resultado.json`, as capturas da página inteira, `prancha.html` e `leitor-de-tela.txt`.
 
+- Em telas de trabalho, inclua `--celular-curto` e compare `primeiraTarefa` com a captura de PC. Se o vetor estiver vazio, inspecione a tarefa manualmente ou marque o alvo conforme `references/padroes/primeira-tarefa.md`.
 - Corrija falhas e resolva ou justifique avisos. Decisão aprovada entra no `DESIGN.md`.
 - Corrija pelo relatório primeiro. Na última rodada, abra uma vez a página inteira e a prancha. A primeira dobra pode esconder defeitos. Em cinco segundos, identifique o que a tela informa e qual ação oferece.
 - Percorra a tarefa principal a partir do `PRODUTO.md` e registre o resultado conforme `references/qualidade/jornadas.md`.
@@ -729,6 +733,7 @@ Mesma casca, título que explica e "Voltar para o início". Sem código 403 nem 
 - **Rótulo visível acima do campo.** Dica de uma frase abaixo do rótulo. Placeholder só como exemplo de formato.
 - **Preencha pela pessoa.** CEP preenche o endereço, com foco indo para o número; se a busca falhar, os campos ficam livres. `autocomplete` e `inputmode` em todo campo. Comece do contexto da tela de origem. (G15)
 - **Tamanho do campo sugere o tamanho da resposta.** Largura limitada e formulário centralizado na área útil. (G08)
+- **Progresso compacto.** Em tela estreita, mostre o campo atual junto de “Etapa 1 de 4” e abra a lista sob demanda. Em tela larga, experimente etapas laterais. Mantenha o foco ao voltar. [Observação do 1Extra, 16/12/2026](primeira-tarefa.md).
 - **Mais de 8 campos:** divida em seções com título. Para público com pouca familiaridade, uma pergunta por tela, com "Voltar" no topo e "Continuar" fixo no rodapé.
 - **Valide ao tentar avançar**, não enquanto a pessoa digita. Aceite formatos variados: limpe espaço e pontuação de número e código antes de validar.
 - **Erro em três lugares:** prefixo "Erro:" no título da aba, resumo no topo com foco e links para os campos, mensagem junto de cada campo. Em formulário curto, leve o foco direto ao primeiro campo com erro.
@@ -738,23 +743,6 @@ Mesma casca, título que explica e "Voltar para o início". Sem código 403 nem 
 - **Confirme antes de sair** com alterações não salvas.
 - **Dado pessoal:** diga para que serve e onde está a política, antes do botão de envio.
 - **Escolha única até 5 opções:** botões de opção visíveis. Mais que isso, ver `references/padroes/selecao.md`.
-
-## Como os grandes fazem
-
-| Sistema | O que aproveitar |
-| --- | --- |
-| GOV.UK | Validar ao avançar; resumo de erros com foco; "Erro:" no título; uma pergunta por página; "Continuar"; link "Voltar" no topo; não pedir duas vezes |
-| Atlassian | Mensagem de erro: causa, o que fazer, o que acontece se não fizer; sem "por favor" nem "desculpe" para erro simples |
-| Uber, iFood | Um passo por tela, resumo sempre à vista, escolha por cartão (observação) |
-
-GOV.UK desliga o `required` nativo e usa `novalidate` para controlar a mensagem. Faça o mesmo quando houver validação própria.
-
-## Erros comuns
-
-Rótulo dentro do campo; campo de data em três dropdowns; máscara que impede colar; erro só em cor; botão desabilitado sem dizer o que falta; formulário que quebra em 375px; campos colados à esquerda com o vazio à direita.
-
-**Verifique:** `a11y-nome`, `a11y-alvo`, `g-colado-a-esquerda`, e rode em 375 e 320 cada formulário. Force o erro e faça o caminho só com teclado.
-
 
 ---
 
@@ -807,7 +795,7 @@ Comece pelo conteúdo real do negócio, nunca por seções de modelo. Mostre o q
 - **Sempre diga o que é cada dado:** `<table>` com `<th scope="col">`, cabeçalho visível e legenda oculta. Abaixo de 600px vira lista de cartões, com cada valor acompanhado do nome. (G12)
 - **Densidade por tipo de uso.** Linha de 40px para uso diário denso, 48px como padrão de sistema, 56 a 64px quando a linha tem duas linhas de texto. O cabeçalho tem a mesma altura das linhas. No toque, nunca abaixo de 44px.
 - **Alinhamento.** Número e moeda à direita, com `tabular-nums`. Texto à esquerda. Data no formato de sempre.
-- **Busca e filtros acima, paginação abaixo, sempre à vista.** A paginação fica no rodapé da tabela. Mostre a faixa e o total: "21–40 de 134". (G10)
+- **Busca e filtros ao alcance.** Deixe o primeiro resultado visível. No celular, expanda a lupa e abra filtros em painel quando os controles ocuparem a tela. No PC, mantenha os controles em linha quando couberem. Veja [A tarefa na primeira tela](primeira-tarefa.md), observação do 1Extra em 16/12/2026. A paginação fica no rodapé da tabela. Mostre faixa e total quando disponíveis, por exemplo “21–40 de 134”. (G10)
 - **Filtro e busca mudam a URL** (exceto dado pessoal) e voltam à página 1. Voltar do detalhe devolve à mesma página.
 - **Ordem padrão declarada.** Coluna ordenável usa botão no cabeçalho com `aria-sort`. O ícone aparece na coluna ativa.
 - **Ações na linha:** até 2 visíveis, com nome completo para leitor de tela ("Editar Marina Teles"). O resto em "Mais ações". Nada aparece só no hover: no toque, hover não existe.
@@ -816,22 +804,6 @@ Comece pelo conteúdo real do negócio, nunca por seções de modelo. Mostre o q
 - **Sem cabeçalho quando vazia:** o estado vazio substitui a tabela inteira (`references/padroes/estados.md`).
 - **Carregando:** esqueleto nas linhas, nunca spinner no lugar da tabela.
 
-## Como os grandes fazem
-
-| Sistema | O que aproveitar |
-| --- | --- |
-| Carbon (IBM) | Cinco alturas de linha (24, 32, 40, 48, 64px), cabeçalho igual à linha, paginação no rodapé, barra de lote no topo |
-| Polaris (Shopify) | Filtros e abas de visão acima da lista, busca junto, ação em massa contextual (conhecimento geral) |
-| Linear | Densidade alta sem ruído: hierarquia por peso e contraste, poucos separadores |
-| Stripe | Número alinhado, filtro por chips, linha inteira abre o detalhe (observação) |
-
-## Erros comuns
-
-Tabela alta com a paginação fora da tela; ação revelada só no hover; rolagem horizontal em tabela de dados no celular; linha clicável sem link de verdade; texto pequeno para caber mais (compacte com espaçamento, não com fonte).
-
-**Verifique:** `g-tabela-sem-cabecalho`, `g-lista-sem-paginacao`, `a11y-rolagem-horizontal`.
-
-
 ---
 
 <!-- references/padroes/midia-e-libras.md -->
@@ -839,6 +811,8 @@ Tabela alta com a paginação fora da tela; ação revelada só no hover; rolage
 # Mídia e Libras
 
 Libras é uma língua, com gramática própria, e não substitui o português escrito (Lei 10.436/2002). Para muitos surdos, o texto é segunda língua, então a legenda nem sempre basta (W3C, critério 1.2.6). Uma coisa não dispensa a outra.
+
+Para cursos, veja [a sequência de aulas junto ao conteúdo](primeira-tarefa.md), observada no 1Extra em 16/12/2026. Confira se a janela do intérprete e o atalho preservam o acesso aos controles da aula.
 
 ## Três níveis
 
@@ -923,22 +897,6 @@ Em altura de até 480px (celular deitado, zoom alto), tudo o que é fixo passa a
 - **Coluna de detalhe** ao lado da lista acompanha a rolagem. Só o corpo dela rola, e a ação principal fica sempre à vista. (G09)
 - **Hover** só dentro de `@media (hover: hover) and (pointer: fine)`. Alvo se decide por `pointer`, não por largura.
 
-## Como os grandes fazem
-
-| Sistema | O que aproveitar |
-| --- | --- |
-| Android, classes de janela | Faixas em 600, 840, 1200 e 1600dp; altura compacta abaixo de 480dp desaconselha dois painéis |
-| Apple | Controles com 44pt no toque e 28pt com mouse; ampliação de texto de pelo menos 200% |
-| Linear | Navegação recua para o conteúdo aparecer: barra lateral com contraste baixo, ícones menores |
-| WhatsApp, Instagram | Abas embaixo, poucos destinos, ícone e rótulo (observação) |
-
-## Erros comuns
-
-Menu de hambúrguer no computador; layout de celular centralizado num monitor; barra lateral fixa em 320px; dois menus para a mesma coisa; ícone sem texto em público leigo; rota nova sem foco no título.
-
-**Verifique:** `g-pouco-uso-da-tela`, `a11y-camadas-fixas`, `a11y-pular`, `g-logo-em-quadrado`.
-
-
 ---
 
 <!-- references/padroes/painel.md -->
@@ -983,6 +941,14 @@ Evite a fórmula de barra escura, quatro cartões e gráfico de área. Alternati
 
 **Verifique:** `g-muito-texto`, `g-acoes-demais`, `ia-cards-iguais`. Faça o teste dos 5 segundos.
 
+
+---
+
+<!-- references/padroes/primeira-tarefa.md -->
+
+# A tarefa na primeira tela
+
+Observação do 1Extra, 16/12/2026. Compare o que a pessoa vê sem rolar no celular e no PC. Recolha o que compete com a tarefa. Aulas têm índice junto ao conteúdo no celular e lateral no PC. Mantenha a escrita visível, preserve o rascunho em falhas e recolha a dica inicial só após o primeiro envio próprio confirmado por conversa. Permita reabri-la. Preserve avisos obrigatórios. Teste retorno, teclado e texto ampliado. O aviso `q-primeira-tarefa` aponta alvos fora da janela, recortados ou encobertos. Se a tarefa for ambígua, marque o alvo com `data-kit-prioridade`. Sem medição, confira a captura.
 
 ---
 
@@ -1539,6 +1505,7 @@ Tudo aqui afeta decisões de tela. O que não souber, marque como "não sei" e s
 
 ## O que precisam fazer
 - **Tarefa mais frequente:** <verbo e objeto; quantas vezes por dia>
+- **Ao abrir no celular e no PC.** <qual dado ou controle deve aparecer sem rolar, o que pode abrir sob demanda e o que deve persistir ao voltar>
 - **Jornada principal:** <público, aparelho e modo de uso, ponto de partida e resultado observável. Indique a fonte ou marque como hipótese>
 - **Meta de cliques para ela:** <número>
 - **Outras tarefas, em ordem:** <…>

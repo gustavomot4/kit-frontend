@@ -133,6 +133,38 @@ node bin/kit.mjs empacotar
 
 Em cada tela informada, o verificador procura âncoras locais sem destino, conteúdo como `R$ NaN` ou templates expostos e até 30 destinos internos distintos. Para links HTTP, informa 404 e 410 confirmados. Redirecionamentos e outras respostas ficam inconclusivos. Links externos e âncoras de outras páginas pedem a [verificação da jornada](skill/kit-frontend/references/qualidade/jornadas.md). Use `<code>` para mostrar exemplos de implementação intencionais.
 
+### Conferir menus e dados longos
+
+O kit mede a área livre em cada tamanho. Na lateral, compare os pixels disponíveis para destinos antes e depois de mudar o cabeçalho ou o perfil. Em `resultado.json`, consulte `medidas.desktop.espacoUtil` e as medidas correspondentes de `tablet`, `celular` e `zoom`.
+
+Para ensaiar com textos fictícios, use uma tela de teste. Este exemplo roda na pasta do kit e compara o mesmo menu com duas soluções de layout.
+
+```bash
+node bin/kit.mjs verificar ferramentas/fixtures/extremos-equipe.html "ferramentas/fixtures/extremos-equipe.html?adequado" --extremos
+```
+
+O ensaio aponta cortes novos, rolagem horizontal adicional e perda de espaço para os destinos. O verificador restaura os textos e mantém as capturas da tela original. A opção `--extremos` não preenche campos, dispara cliques nem envia formulários. A aplicação pode observar as alterações temporárias do DOM. Use dados de teste.
+
+- O kit procura nomes e cargos pelos atributos `itemprop`, `data-testid`, `id` e `class`. Também testa os rótulos dos menus e o texto das células de tabela. O limite é de 24 amostras por tipo em cada tamanho.
+- Use `data-kit-extremo="nome"`, `"cargo"`, `"menu"`, `"texto"` ou `"codigo"` no elemento desejado. O tipo `codigo` gera uma referência longa sem espaços. Para excluir um trecho, use `data-kit-extremo="ignorar"`. Formulários, editores e regiões de anúncio ficam fora.
+- Confira `medidas.desktop.extremos.porTipo` e `amostras`. Zero amostras significa que nenhum conteúdo elegível estava visível. Abra o estado necessário em uma página de teste. O kit respeita reticências e limites de linhas intencionais. Confira à mão se o texto completo continua disponível.
+
+Os avisos de espaço são critérios do kit para revisão visual. Acima de 480 px de altura, `q-espaco-menu` sinaliza uma lateral com menos de 60% da altura para os destinos ou mais de 25% para o topo ou o rodapé. `q-espaco-util` sinaliza menos de 50% da área livre, lateral mais larga que um terço da janela, topo ou rodapé acima de 25% da altura ou barras horizontais ocupando mais de 35% juntas. As áreas sobrepostas são descontadas uma vez. Após conferir um caso intencional, marque o bloco com `data-conferido="q-espaco-menu"` ou `data-conferido="q-espaco-util"`. As medidas continuam disponíveis.
+
+### O que dá para fazer antes de rolar?
+
+Abra o [exemplo interativo](skill/kit-frontend/assets/exemplos/primeira-tarefa.html) em janela estreita e larga. A [ficha de prioridade](skill/kit-frontend/references/padroes/primeira-tarefa.md) traz os critérios e o roteiro de interação para listas, aulas, conversas, detalhes e cadastro.
+
+```bash
+node bin/kit.mjs verificar skill/kit-frontend/assets/exemplos/primeira-tarefa.html --celular-curto --design docs/testes/2026-12-16-prioridade/design.md --saida ../verificacao-oficina
+```
+
+A opção acrescenta a captura `celular-curto.png` em 369 × 670 px. O verificador mede `primeiraTarefa` também nos tamanhos padrão. O aviso `q-primeira-tarefa` sinaliza um alvo que começa fora da janela, está recortado ou parece encoberto. Marque um elemento específico com `data-kit-prioridade="resultado"` se a inferência não representar a tarefa. Um vetor vazio indica falta de sinal. O verificador não executa a interação.
+
+### Conferir componentes
+
+O verificador percorre o Shadow DOM aberto, incluindo componentes aninhados e conteúdo distribuído por slots. Confere nomes e referências de acessibilidade na raiz de cada controle. Raízes fechadas e documentos em iframes ficam fora dessa varredura. Os alvos consideram as caixas do controle e de seus rótulos associados, sem somar o espaço vazio entre eles. Ainda é preciso testar o toque real. A contagem de ações principais distingue links de navegação de botões de ação.
+
 Para testar o piloto de semântica ARIA, use uma cópia local do `axe.min.js` da [distribuição do axe-core](https://github.com/dequelabs/axe-core/releases/tag/v4.14.0):
 
 ```bash

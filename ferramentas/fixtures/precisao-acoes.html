@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navegação por atalhos e ações de campanha</title>
+<style>
+  body { background: white; color: #141d28; }
+  .escuro { background: #121924; color: white; }
+  nav ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+  nav a { background: #eee; color: inherit; }
+  .escuro nav a { background: #234b7f; }
+  a, button, input { display: inline-block; padding: 16px; }
+  nav small { display: block; }
+  .acao { background: #234b7f; color: white; }
+</style>
+<main id="inicio">
+  <h1>Início</h1>
+  <nav aria-label="Atalhos"><ul></ul></nav>
+  <div id="acoes" hidden>
+    <button class="acao">Salvar</button>
+    <input class="acao" type="submit" value="Enviar">
+    <a class="acao" href="#inicio">Começar</a>
+    <button class="acao" disabled>Excluir</button>
+  </div>
+</main>
+<script>
+  const parametros = new URLSearchParams(location.search);
+  document.body.classList.toggle('escuro', parametros.has('escuro'));
+  document.getElementById('acoes').hidden = !parametros.has('acoes');
+  const lista = document.querySelector('nav ul');
+  for (const nome of ['Pessoas', 'Agenda', 'Locais', 'Mapas', 'Equipe', 'Eventos', 'Perfil']) {
+    const item = document.createElement('li');
+    item.innerHTML = '<a href="#inicio"><strong>' + nome + '</strong><small>Abrir seção</small></a>';
+    lista.append(item);
+  }
+</script>
+</html>

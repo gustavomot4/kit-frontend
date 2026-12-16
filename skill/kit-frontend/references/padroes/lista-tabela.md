@@ -1,3 +1,4 @@
+<!-- prompt-unico:inicio -->
 # Lista e tabela
 
 **Quando:** qualquer conjunto de registros que a pessoa percorre, compara ou opera.
@@ -7,7 +8,7 @@
 - **Sempre diga o que é cada dado:** `<table>` com `<th scope="col">`, cabeçalho visível e legenda oculta. Abaixo de 600px vira lista de cartões, com cada valor acompanhado do nome. (G12)
 - **Densidade por tipo de uso.** Linha de 40px para uso diário denso, 48px como padrão de sistema, 56 a 64px quando a linha tem duas linhas de texto. O cabeçalho tem a mesma altura das linhas. No toque, nunca abaixo de 44px.
 - **Alinhamento.** Número e moeda à direita, com `tabular-nums`. Texto à esquerda. Data no formato de sempre.
-- **Busca e filtros acima, paginação abaixo, sempre à vista.** A paginação fica no rodapé da tabela. Mostre a faixa e o total: "21–40 de 134". (G10)
+- **Busca e filtros ao alcance.** Deixe o primeiro resultado visível. No celular, expanda a lupa e abra filtros em painel quando os controles ocuparem a tela. No PC, mantenha os controles em linha quando couberem. Veja [A tarefa na primeira tela](primeira-tarefa.md), observação do 1Extra em 16/12/2026. A paginação fica no rodapé da tabela. Mostre faixa e total quando disponíveis, por exemplo “21–40 de 134”. (G10)
 - **Filtro e busca mudam a URL** (exceto dado pessoal) e voltam à página 1. Voltar do detalhe devolve à mesma página.
 - **Ordem padrão declarada.** Coluna ordenável usa botão no cabeçalho com `aria-sort`. O ícone aparece na coluna ativa.
 - **Ações na linha:** até 2 visíveis, com nome completo para leitor de tela ("Editar Marina Teles"). O resto em "Mais ações". Nada aparece só no hover: no toque, hover não existe.
@@ -15,6 +16,8 @@
 - **Colunas demais:** corte a que não muda decisão. Só depois considere truncar, e o texto completo precisa estar no detalhe.
 - **Sem cabeçalho quando vazia:** o estado vazio substitui a tabela inteira (`references/padroes/estados.md`).
 - **Carregando:** esqueleto nas linhas, nunca spinner no lugar da tabela.
+
+<!-- prompt-unico:fim -->
 
 ## Como os grandes fazem
 

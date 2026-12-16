@@ -12,6 +12,7 @@ Tudo aqui afeta decisões de tela. O que não souber, marque como "não sei" e s
 
 ## O que precisam fazer
 - **Tarefa mais frequente:** <verbo e objeto; quantas vezes por dia>
+- **Ao abrir no celular e no PC.** <qual dado ou controle deve aparecer sem rolar, o que pode abrir sob demanda e o que deve persistir ao voltar>
 - **Jornada principal:** <público, aparelho e modo de uso, ponto de partida e resultado observável. Indique a fonte ou marque como hipótese>
 - **Meta de cliques para ela:** <número>
 - **Outras tarefas, em ordem:** <…>

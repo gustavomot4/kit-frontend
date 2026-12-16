@@ -1,3 +1,4 @@
+<!-- prompt-unico:inicio -->
 # Formulário
 
 **Quando:** cadastro, edição, agendamento, qualquer coleta de dados.
@@ -8,6 +9,7 @@
 - **Rótulo visível acima do campo.** Dica de uma frase abaixo do rótulo. Placeholder só como exemplo de formato.
 - **Preencha pela pessoa.** CEP preenche o endereço, com foco indo para o número; se a busca falhar, os campos ficam livres. `autocomplete` e `inputmode` em todo campo. Comece do contexto da tela de origem. (G15)
 - **Tamanho do campo sugere o tamanho da resposta.** Largura limitada e formulário centralizado na área útil. (G08)
+- **Progresso compacto.** Em tela estreita, mostre o campo atual junto de “Etapa 1 de 4” e abra a lista sob demanda. Em tela larga, experimente etapas laterais. Mantenha o foco ao voltar. [Observação do 1Extra, 16/12/2026](primeira-tarefa.md).
 - **Mais de 8 campos:** divida em seções com título. Para público com pouca familiaridade, uma pergunta por tela, com "Voltar" no topo e "Continuar" fixo no rodapé.
 - **Valide ao tentar avançar**, não enquanto a pessoa digita. Aceite formatos variados: limpe espaço e pontuação de número e código antes de validar.
 - **Erro em três lugares:** prefixo "Erro:" no título da aba, resumo no topo com foco e links para os campos, mensagem junto de cada campo. Em formulário curto, leve o foco direto ao primeiro campo com erro.
@@ -17,6 +19,8 @@
 - **Confirme antes de sair** com alterações não salvas.
 - **Dado pessoal:** diga para que serve e onde está a política, antes do botão de envio.
 - **Escolha única até 5 opções:** botões de opção visíveis. Mais que isso, ver `references/padroes/selecao.md`.
+
+<!-- prompt-unico:fim -->
 
 ## Como os grandes fazem
 
