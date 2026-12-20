@@ -1,0 +1,17 @@
+{
+  "a-mare": {
+    "nome": "A — Maré",
+    "assinatura": "O barco de papel vem das dobras de um recibo. O amarelo liga o aluguel ao ponto mais baixo do gráfico.",
+    "cega": "Aparência 8/10 para ambos. Uso 8 e 9/10. “O barco quase toma a cena.” O saldo mínimo está identificado, mas faltam valores nos demais degraus."
+  },
+  "b-chave": {
+    "nome": "B — Chave do dia",
+    "assinatura": "O chaveiro identifica o aluguel. O recorte no verde separa o saldo de hoje do que deve sobrar em dois dias.",
+    "cega": "Escolhida pelos dois agentes. Aparência e uso 9/10. “A chave compete com o valor, mas identifica a despesa.” No computador, o dia 21 fica à esquerda e a lista recomeça no dia 22."
+  },
+  "c-estudio": {
+    "nome": "C — Estúdio",
+    "assinatura": "A fachada traz o estúdio da Marina para o caixa. A agenda termina num recibo com a previsão do mês.",
+    "cega": "Aparência 9/10 e uso 8/10 para ambos. “O dia 21 salta da linha pontilhada.” No celular, as quebras dos nomes em duas colunas dificultam seguir as datas."
+  }
+}

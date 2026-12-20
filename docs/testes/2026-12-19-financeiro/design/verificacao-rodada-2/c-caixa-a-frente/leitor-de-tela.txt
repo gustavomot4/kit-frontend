@@ -1,0 +1,20 @@
+link: Pular para o conteúdo
+banner: (sem nome)
+  link: lastro
+main: (sem nome)
+  heading: De hoje ao fim do mês
+  button: Novo lançamento
+  region: Projeção do caixa
+    heading: Saldo disponível
+    image: Ilustração editorial de um livro-caixa com degraus coloridos e uma moeda
+    heading: Saldo previsto em 31 dez.
+  heading: Entrou mais do que saiu
+  heading: Próximos vencimentos
+  link: Ver contas
+  heading: Extrato recente
+  link: Ver movimentações
+  table: Movimentações mais recentes
+navigation: Navegação principal
+  link: Visão geral
+  link: Movimentações
+  link: Contas

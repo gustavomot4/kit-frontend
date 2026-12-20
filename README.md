@@ -15,6 +15,8 @@ Artefatos que qualquer agente de código usa para criar frontend com a sua cara,
 | "Para todos" só no texto | [Fichas por público](skill/kit-frontend/references/qualidade/publicos.md) e [Libras e mídia](skill/kit-frontend/references/padroes/midia-e-libras.md), ativadas pelo `PRODUTO.md` e cobradas pelo verificador |
 | Reinventar o que já existe | [Padrões](skill/kit-frontend/references/) tirados do [benchmark](docs/pesquisa/benchmark.md) |
 | Tela correta, mas sem impacto | [Criatividade](skill/kit-frontend/references/marca/criatividade.md), medida [nos sites que você admira](docs/pesquisa/referencias-sites.md) |
+| Cores que competem com a tarefa | [Harmonia e papéis da cor](skill/kit-frontend/references/marca/cores.md), com cinco relações cromáticas em OKLCH e verificação de contraste |
+| O usuário precisa adivinhar por onde começar | [Atenção, reconhecimento e ajuda contextual](skill/kit-frontend/references/padroes/atencao-e-ajuda.md) aplicados no [teste do financeiro Lastro](docs/testes/2026-12-19-financeiro/relatorio.md) |
 | Marca que só aparece na home | [Estudo de identidade e sistemas](docs/pesquisa/identidade-e-sistemas.md): sete referências novas, regras compartilhadas e aplicação nos componentes |
 | Sem imagem, animação nem 3D | [Catálogo de bibliotecas e geração de mídia](skill/kit-frontend/references/recursos/bibliotecas.md) |
 
@@ -109,6 +111,12 @@ node ../kit-frontend/bin/kit.mjs paleta "#0e5f4b"
 
 ```bash
 node ../kit-frontend/bin/kit.mjs paleta "#0e5f4b" --tema alto-contraste
+```
+
+Use `--harmonia` para explorar acentos relacionados à cor primária. As opções são `analoga`, `monocromatica`, `complementar`, `complementar-dividida` e `triadica`. Confira o efeito nas áreas e nos controles onde as cores serão usadas.
+
+```bash
+node ../kit-frontend/bin/kit.mjs paleta "#087f79" --harmonia analoga
 ```
 
 ```bash

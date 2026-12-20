@@ -1,0 +1,17 @@
+{
+  "a-pulso": {
+    "nome": "A — Pulso do caixa",
+    "assinatura": "A gravura lembra uma cédula. O mesmo âmbar liga o aluguel ao ponto mais baixo do gráfico.",
+    "cega": "Escolhida pelos dois agentes, com 9/10 em aparência. “Vi saldo, aluguel e gráfico.” No celular, a previsão exige rolagem. Ambos aproximariam o atalho do extrato do resumo mensal."
+  },
+  "b-compromissos": {
+    "nome": "B — Próximos compromissos",
+    "assinatura": "A agenda azul reserva o dourado para o prazo mais próximo. Cada semana fecha com o saldo previsto.",
+    "cega": "Aparência 6/10 para ambos. “Os números grandes dos dias dão ritmo à agenda.” A repetição do azul reduziu a personalidade e o primeiro total fica parcialmente visível no celular."
+  },
+  "c-conta-que-fecha": {
+    "nome": "C — Conta que fecha",
+    "assinatura": "Um livro-caixa ilustrado conecta o saldo em amora à previsão em rosa. A conta fica escrita por extenso.",
+    "cega": "Aparência 9/10 e 8/10. “Sinto acolhimento, como ao abrir uma agenda de papel.” No computador, a atenção vai à previsão antes do aluguel e o valor fica longe da data."
+  }
+}

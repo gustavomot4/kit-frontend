@@ -1,0 +1,15 @@
+link: Pular para o caixa
+banner: (sem nome)
+  link: lastro
+  navigation: Principal
+    link: Visão geral
+    link: Movimentações
+    link: Contas
+main: (sem nome)
+  heading: Saldo disponível 19 dez. 2026
+  button: Novo lançamento
+  heading: Próximas contas
+  link: Ver contas
+  heading: Previsão até 31 dez.
+  heading: Movimentações
+  link: Ver extrato

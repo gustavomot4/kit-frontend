@@ -126,3 +126,47 @@ As sete referências novas do dono foram estudadas em [identidade-e-sistemas.md]
 ## O que falta estudar
 
 Interior dos apps de Nubank, iFood e Mercado Livre; a home do iFood, que parou numa verificação de segurança; ERP brasileiros; Padrão Digital de Governo (gov.br/ds não carregou conteúdo); teste com leitor de tela e com pessoas do público.
+
+## Identidade nas telas de trabalho — 19/12/2026
+
+Depois da terceira rodada da Lastro, o dono apontou a aparência datada e a pouca presença da identidade. O kit passou a examinar também o que se vê ao rolar a página e perder o destaque de vista.
+
+| Fonte | O que se observou | Aplicação a testar |
+| --- | --- | --- |
+| [Pesquisa do Google Design sobre Material 3 Expressive](https://design.google/library/expressive-material-design-google-research) | Em experiências com aplicações específicas, a alteração conjunta de forma, agrupamento, cor e tamanho favoreceu a descoberta de ações. A equipe também avaliou impressão de modernidade. | Variar a silhueta dos controles e as relações entre áreas. Conferir se o olhar chega ao dado e à ação desejados. Resultados de outros aplicativos não estimam o ganho da Lastro. |
+| [Wise, apresentação da marca de 2023](https://wise.com/gb/blog/a-brand-for-everywhere-wise-unveils-bold-new-look) | Paleta ampliada ao redor de uma cor principal, acompanhada por símbolos, tipografia e imagem relacionados ao uso em diferentes países. | Estender a identidade dos valores à seleção, ações e ícones. |
+| [Monzo, processo de 2022](https://monzo.com/blog/weve-had-a-little-makeover) | A equipe estudou os elementos reconhecíveis e desenvolveu uma linguagem de ilustração, fotografia e tipografia em torno do coral. | Testar linguagens completas nas direções. Distinguir o que é próprio do produto e o que precisa continuar convencional. |
+
+Os relatos de marca são históricos. Não houve acesso a aplicativos financeiros autenticados. As [observações externas da rodada](../testes/2026-12-19-financeiro/design/rodada-4/ideias.md) separam medidas de interpretação.
+
+## Cor, atenção e sistemas de trabalho — 19/12/2026
+
+Pesquisa motivada pelas duas reprovações do teste [Lastro](../testes/2026-12-19-financeiro/relatorio.md). Os estudos abaixo trazem evidência sobre percepção humana. As aplicações à interface são decisões do kit, a validar com o público de cada projeto.
+
+| Fonte lida | Achado | Tradução para o kit |
+| --- | --- | --- |
+| [Schloss e Palmer (2011), Aesthetic response to color combinations](https://link.springer.com/article/10.3758/s13414-010-0027-0) | Nos pares estudados, proximidade de matiz se relacionou à percepção de harmonia. Preferência também depende de luminosidade, cores individuais e relação figura-fundo. | Construir famílias tonais primeiro, usar contraste de matiz com intenção e conferir os pares nas superfícies reais. A harmonia geométrica é uma hipótese, sem garantia de preferência. |
+| [Wolfe (2021), Guided Search 6.0](https://doi.org/10.3758/s13423-020-01859-9) | Modelo de busca visual em que objetivos, saliência, experiência, valor e contexto contribuem para a seleção da atenção. | Fazer cor, escala, agrupamento e rótulo apontarem para o que o usuário veio buscar. Reduzir competição entre alvos. |
+| [Wagemans et al. (2012), A Century of Gestalt Psychology](https://elderlab.yorku.ca/wp-content/uploads/2016/12/WagemansPsychBull12.pdf) | Revisão de princípios de organização perceptual, incluindo proximidade, similaridade, continuidade, região comum e conexão. | Dar às informações relacionadas proximidade, ritmo e limites comuns. Usar linha ou sequência quando uma relação precisa ser compreendida. |
+| [Cowan (2001), capacidade da memória de curto prazo](https://doi.org/10.1017/S0140525X01003922) | A capacidade de retenção depende das condições do experimento e de agrupamentos significativos. | Manter o contexto perto da decisão e evitar exigir memorização entre etapas. Não transformar um valor de laboratório em número obrigatório de opções na interface. |
+| [Cleveland e McGill (1986), An experiment in graphical perception](https://doi.org/10.1016/S0020-7373(86)80019-0) | Comparações por posição e comprimento tiveram maior precisão que ângulos e áreas no experimento. | Quando a tarefa pede comparação numérica, alinhar valores sobre uma escala comum e manter rótulos diretos. |
+| [NN/G, hierarquia visual](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) | Contraste local, escala e proximidade influenciam o percurso do olhar. Intensidade semelhante em muitos elementos reduz a hierarquia. | Mapear a ordem de atenção antes de atribuir estilos. Definir cor e peso em relação ao contexto da tela. |
+| [Material 3, papéis de cor](https://developer.android.com/codelabs/jetpack-compose-theming) | Primary, secondary, tertiary e superfícies desempenham funções de ênfase distintas e têm pares para conteúdo. | Separar superfícies, ação, acento de marca, foco e estados. Calcular contraste de todos os pares usados. |
+| [IBM Carbon, paletas de visualização](https://www.carbondesignsystem.com/building-blocks/data-visualization/color-palettes) | Famílias categóricas, sequenciais e de alerta atendem propósitos diferentes, com contraste entre tons. | Escolher a paleta do gráfico conforme a natureza do dado e preservar o significado entre telas. |
+| [W3C, compreensão](https://www.w3.org/WAI/WCAG2/supplemental/objectives/o1-understandable/) e [foco](https://www.w3.org/WAI/WCAG2/supplemental/objectives/o5-user-focus/) | Familiaridade, rótulos, relações entre controles e conteúdo e redução de distrações ajudam pessoas com dificuldades cognitivas. | Usar sinais conhecidos do público, contexto visível e navegação estável. Preservar a tarefa em interrupções. |
+| [NN/G, reconhecimento e recordação](https://www.nngroup.com/articles/recognition-and-recall/), [teste de ícones](https://www.nngroup.com/articles/how-to-test-digital-icons/) | Reconhecer uma forma e entender sua ação no contexto são problemas diferentes. Pistas e rótulos próximos reduzem a necessidade de recordar instruções. | Ícones com texto, significado consistente e teste da interpretação pelo público. |
+| [DWP, hint text](https://design-system.dwp.gov.uk/guidance/hint-text), [Atlassian, tooltip](https://atlassian.design/components/tooltip/usage), [NN/G, ajuda contextual](https://www.nngroup.com/articles/onboarding-tutorials/) | Dicas curtas resolvem dúvidas específicas. Ajuda sob demanda completa controles complexos. Tooltip carrega informação auxiliar. | Ajuda no ponto de dúvida, conteúdo essencial visível, descrição associada ao campo, controle de abertura por teclado e toque. |
+| [NN/G, divulgação progressiva](https://www.nngroup.com/articles/progressive-disclosure/), [W3C, personalização familiar](https://www.w3.org/WAI/WCAG2/supplemental/patterns/o8p04-interface/) | A apresentação gradual reduz o esforço inicial. Familiaridade varia entre pessoas. | Mostrar o necessário à tarefa, permitir detalhe, atalhos e preferências quando a recorrência e o público pedirem. |
+
+### Padrões de produtos financeiros atuais
+
+Foram consultadas páginas oficiais, inclusive documentação de suporte. Os sinais abaixo descrevem fluxos documentados, sem alegar inspeção de contas autenticadas ou copiar suas interfaces.
+
+| Produto e fonte | Padrão documentado | Aplicação a Lastro, hipótese de design |
+| --- | --- | --- |
+| [Mercury, saldos](https://support.mercury.com/hc/en-us/articles/28767842120852-Understanding-your-Mercury-balances) | Saldos disponíveis e pendentes têm definições distintas, com o resumo encaminhando ao detalhe. | Separar dinheiro disponível, compromissos futuros e saldo calculado. Mostrar de onde vem a projeção. |
+| [Mercury, movimentações](https://support.mercury.com/hc/en-us/articles/38790547830036-Viewing-cashflow-and-transactions-data-on-your-Transactions-page) | Gráfico e registros têm escopo compartilhado de filtros. O detalhe pode ser agrupado. | Período perto do gráfico e próxima etapa de conferência ao abrir movimentações. |
+| [Ramp, início](https://support.ramp.com/introduction-to-homepage/) | Abertura com tarefas concretas, informações de gastos e rotas de acesso. Notificações informativas e tarefas têm tratamentos distintos. | Vencimento próximo como ação contextual e fluxo mensal como informação de apoio. |
+| [Nu Empresas, Assistente de Cobranças](https://nubank.com.br/empresas/solucoes-para-cobranca/assistente-de-cobrancas) | Cobranças são encontradas por situação e têm ações no registro. | No financeiro, manter tipo, situação e vencimento reconhecíveis. Distinguir registro e operação real. |
+| [Stripe, busca do Dashboard](https://docs.stripe.com/dashboard/search) | Busca por diferentes dados conhecidos, resultados imediatos e aprofundamento em lista. | Filtro e busca por descrição, valor e data na tela de movimentações, com possibilidades avançadas sob demanda. |
+| [QuickBooks, monitoramento de caixa](https://quickbooks.intuit.com/learn-support/en-us/help-article/budget-and-planning/monitor-cash-balance-customize-cash-flow-chart/L46e4318k_US_en_US), atualizado em 18/12/2026 | Histórico e projeção distinguíveis por traços contínuos e pontilhados; compromissos em aberto e fonte dos saldos selecionáveis. | Mostrar a previsão como extensão do saldo atual e explicar o escopo em linguagem simples. |

@@ -1,0 +1,354 @@
+{
+ "tela": "docs/testes/2026-12-19-financeiro/design/rodada-2/c-caixa-a-frente.html",
+ "capturas": "docs/testes/2026-12-19-financeiro/design/verificacao-rodada-2/c-caixa-a-frente",
+ "publicos": [
+  "baixa-visao",
+  "pessoas-cegas",
+  "daltonismo",
+  "mobilidade"
+ ],
+ "abriu": true,
+ "falhas": 0,
+ "avisos": 0,
+ "achados": [],
+ "medidas": {
+  "desktop": {
+   "fontes": [
+    "Manrope",
+    "Archivo",
+    "Georgia"
+   ],
+   "tamanhosDeFonte": [
+    12,
+    12.16,
+    12.32,
+    12.8,
+    12.96,
+    13.12,
+    14,
+    14.4,
+    14.56,
+    14.88,
+    16,
+    16.32,
+    16.48,
+    18.4,
+    18.88,
+    19.84,
+    20.8,
+    21.6,
+    35.2,
+    38.88,
+    43.2,
+    45.76,
+    48
+   ],
+   "palavrasNaDobra": 109,
+   "raios": {
+    "10px": 1,
+    "19px": 1,
+    "50%": 3,
+    "8px": 5,
+    "17px": 2
+   },
+   "sombras": 0,
+   "camadasFixasPx": 0,
+   "alvos": 8,
+   "espacoUtil": {
+    "conteudoPct": 87,
+    "cabecalhoPx": 120,
+    "rodapePx": 0,
+    "menus": []
+   },
+   "primeiraTarefa": [
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 353,
+     "alturaVisivelPx": 48,
+     "estado": "visivel"
+    }
+   ],
+   "extremos": {
+    "amostras": 15,
+    "porTipo": {
+     "texto": 12,
+     "menu": 3
+    },
+    "cortes": 0,
+    "rolagemExtraPx": 0,
+    "perdasMenu": []
+   }
+  },
+  "tablet": {
+   "fontes": [
+    "Manrope",
+    "Archivo",
+    "Georgia"
+   ],
+   "tamanhosDeFonte": [
+    12,
+    12.16,
+    12.32,
+    12.8,
+    12.96,
+    13.12,
+    14,
+    14.4,
+    14.56,
+    14.88,
+    16,
+    16.32,
+    16.48,
+    18.4,
+    18.88,
+    19.84,
+    20.8,
+    21.6,
+    25.6,
+    26.88,
+    34.944,
+    38.4,
+    48
+   ],
+   "palavrasNaDobra": 95,
+   "raios": {
+    "10px": 1,
+    "19px": 1,
+    "50%": 1,
+    "8px": 3,
+    "17px": 2
+   },
+   "sombras": 0,
+   "camadasFixasPx": 66,
+   "alvos": 8,
+   "espacoUtil": {
+    "conteudoPct": 88,
+    "cabecalhoPx": 58,
+    "rodapePx": 66,
+    "menus": []
+   },
+   "primeiraTarefa": [
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 245,
+     "alturaVisivelPx": 29,
+     "estado": "visivel"
+    }
+   ],
+   "extremos": {
+    "amostras": 15,
+    "porTipo": {
+     "texto": 12,
+     "menu": 3
+    },
+    "cortes": 0,
+    "rolagemExtraPx": 0,
+    "perdasMenu": []
+   }
+  },
+  "celular": {
+   "fontes": [
+    "Manrope",
+    "Archivo",
+    "Georgia"
+   ],
+   "tamanhosDeFonte": [
+    11.2,
+    11.52,
+    12,
+    12.16,
+    12.48,
+    12.8,
+    12.96,
+    13.12,
+    13.92,
+    14.56,
+    14.72,
+    14.88,
+    16,
+    17.28,
+    21.6,
+    26.88,
+    27.68,
+    31.36,
+    34.944,
+    36
+   ],
+   "palavrasNaDobra": 68,
+   "raios": {
+    "10px": 1,
+    "14px": 3,
+    "50%": 1,
+    "8px": 3
+   },
+   "sombras": 0,
+   "camadasFixasPx": 66,
+   "alvos": 8,
+   "espacoUtil": {
+    "conteudoPct": 85,
+    "cabecalhoPx": 58,
+    "rodapePx": 66,
+    "menus": []
+   },
+   "primeiraTarefa": [
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 248,
+     "alturaVisivelPx": 40,
+     "estado": "visivel"
+    }
+   ],
+   "bytes": 124843,
+   "extremos": {
+    "amostras": 15,
+    "porTipo": {
+     "texto": 12,
+     "menu": 3
+    },
+    "cortes": 0,
+    "rolagemExtraPx": 0,
+    "perdasMenu": []
+   }
+  },
+  "celular-curto": {
+   "fontes": [
+    "Manrope",
+    "Archivo",
+    "Georgia"
+   ],
+   "tamanhosDeFonte": [
+    11.2,
+    11.52,
+    12,
+    12.16,
+    12.48,
+    12.8,
+    12.96,
+    13.12,
+    13.92,
+    14.56,
+    14.72,
+    14.88,
+    16,
+    17.28,
+    21.6,
+    26.88,
+    27.68,
+    31.36,
+    34.944,
+    36
+   ],
+   "palavrasNaDobra": 62,
+   "raios": {
+    "10px": 1,
+    "14px": 3,
+    "50%": 1,
+    "8px": 3
+   },
+   "sombras": 0,
+   "camadasFixasPx": 66,
+   "alvos": 8,
+   "espacoUtil": {
+    "conteudoPct": 81,
+    "cabecalhoPx": 58,
+    "rodapePx": 66,
+    "menus": []
+   },
+   "primeiraTarefa": [
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 248,
+     "alturaVisivelPx": 40,
+     "estado": "visivel"
+    }
+   ],
+   "extremos": {
+    "amostras": 15,
+    "porTipo": {
+     "texto": 12,
+     "menu": 3
+    },
+    "cortes": 0,
+    "rolagemExtraPx": 0,
+    "perdasMenu": []
+   }
+  },
+  "zoom": {
+   "fontes": [
+    "Manrope",
+    "Archivo",
+    "Georgia"
+   ],
+   "tamanhosDeFonte": [
+    11.2,
+    11.52,
+    12,
+    12.16,
+    12.48,
+    12.8,
+    12.96,
+    13.12,
+    13.92,
+    14.56,
+    14.72,
+    14.88,
+    16,
+    17.28,
+    21.6,
+    26.88,
+    27.68,
+    31.36,
+    34.944,
+    36
+   ],
+   "palavrasNaDobra": 11,
+   "raios": {
+    "10px": 1,
+    "14px": 3,
+    "50%": 1,
+    "8px": 3
+   },
+   "sombras": 0,
+   "camadasFixasPx": 0,
+   "alvos": 8,
+   "espacoUtil": {
+    "conteudoPct": 78,
+    "cabecalhoPx": 58,
+    "rodapePx": 0,
+    "menus": []
+   },
+   "primeiraTarefa": [
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 283,
+     "alturaVisivelPx": 0,
+     "estado": "fora"
+    }
+   ],
+   "extremos": {
+    "amostras": 15,
+    "porTipo": {
+     "texto": 12,
+     "menu": 3
+    },
+    "cortes": 0,
+    "rolagemExtraPx": 0,
+    "perdasMenu": []
+   }
+  }
+ },
+ "cobertura": {
+  "links": {
+   "encontrados": 0,
+   "consultados": 0,
+   "quebrados": 0,
+   "inconclusivos": 0,
+   "exemplosInconclusivos": []
+  }
+ }
+}

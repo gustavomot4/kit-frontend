@@ -1,0 +1,18 @@
+link: Pular para o conteúdo
+banner: (sem nome)
+  link: lastro
+main: (sem nome)
+  heading: Caixa de hoje
+  button: Novo lançamento
+  heading: Saldo disponível
+  heading: Próximos compromissos
+  link: Ver contas
+  heading: Trajetória do caixa
+  heading: Entrou mais do que saiu neste mês
+  heading: Últimos lançamentos
+  link: Ver movimentações
+  table: Movimentações recentes
+navigation: Navegação principal
+  link: Visão geral
+  link: Movimentações
+  link: Contas

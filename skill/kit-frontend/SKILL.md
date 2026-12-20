@@ -52,6 +52,8 @@ Estas regras moram em `references/`, mas valem já nas três direções. Deixá-
 
 Crie `PRODUTO.md` a partir de `assets/modelos/produto.md`. Aproveite o código e os documentos. Faça até 5 perguntas que mudem decisões de tela, com uma recomendação por pergunta. Preencha `publicos:` seguindo `references/qualidade/publicos.md`.
 
+Registre o contexto cognitivo, a familiaridade, os riscos e a prioridade da tarefa. Aplique `references/padroes/atencao-e-ajuda.md`.
+
 ### 2. Marca: portão
 
 Defina a mensagem antes do visual. Use `assets/modelos/marca.md` e `references/marca/criar-marca.md`. Registre hipóteses sobre personas e o que cada decisão de marca muda na tela. Confira com `scripts/conferir-marca.mjs`. Com marca existente, peça o logo e as cores originais. Para começar do zero, siga "Quando a pessoa não tem nada" na referência.
@@ -65,6 +67,9 @@ Sem código de produção antes da escolha. Cada direção expressa o `MARCA.md`
 - **Antes de qualquer referência,** escreva a primeira ideia em `design/direcoes/primeira-ideia.md`. Depois, `design/direcoes/ideias.md` (modelo em `assets/modelos/ideias.md`): duas referências de fora do setor medidas com `scripts/medir-referencia.mjs` e os três conceitos, no máximo um vindo da primeira ideia. Não recomende nada ainda.
 - Nas referências, ligue sinal visual, mensagem percebida, regra de sistema e aplicação no produto (`references/marca/criatividade.md`). Separe observação de interpretação.
 - Explore a composição a partir da tarefa e dos objetos do domínio com `references/marca/composicao.md`. Compare entrada, prioridade, agrupamento e detalhe usando os mesmos dados. A identidade deve continuar nos estados e no celular. As lições contextualizadas do Hydra estão em `references/marca/aprendizado-hydra.md`.
+- Defina o sentimento e o recurso visual que cada direção transmite, inclusive a proporção de cor viva e imagem, desenho ou iconografia conforme `references/marca/criatividade.md`. Revise as imagens pela beleza, pela identidade e pela tarefa, também em telas de trabalho (G24).
+- Antes de desenhar, defina a ordem de atenção e os papéis cromáticos, os sinais reconhecíveis e a ajuda de cada direção. Use `references/marca/cores.md` e `references/padroes/atencao-e-ajuda.md` (G25).
+- Teste a continuidade da marca (G26) como em `references/marca/identidade-no-uso.md`. Examine a tela sem o destaque. Se restar a mesma grade genérica, mude a composição e leve a linguagem visual aos dados, controles e navegação. Compare com a rodada anterior quando houver.
 - Em `design/direcoes/`: a tela mais usada do produto (num site, a home), com os mesmos dados, em três arquivos HTML estáticos que diferem em ideia, tipografia, composição e cor. Título, imagem e ordem das seções são de cada direção. Cada um com o próprio CSS, sem gerador nem folha comum, e sem sacola, diálogo ou filtro funcionando. Gere cada paleta com `scripts/paleta.mjs`. Sem fonte definida, escolha com `references/recursos/fontes.md`.
 - Com marca existente, use o logo real e faça ao menos uma direção partir de como ela aparece hoje. Sem o arquivo, escreva o nome em texto: não desenhe um substituto.
 - Rode `scripts/comparar-direcoes.mjs design/direcoes` e refaça as quase iguais. Rode a verificação nas três e corrija as falhas. Olhe a página inteira de cada uma, até o fim.

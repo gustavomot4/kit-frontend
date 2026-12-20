@@ -18,7 +18,9 @@ Parta de `MARCA.md` (`references/marca/criar-marca.md`): cada direção é uma f
 | Composição | Grade, densidade, alinhamento e o que é herói | Dá para distinguir da grade de cartões padrão? |
 | Elemento-assinatura | Um tratamento reconhecível que ajuda a tarefa | Que prioridade, relação ou diferença ele ajuda a perceber? |
 | Voz | Como o produto fala: 3 frases reais de botão, vazio e erro | Soa como pessoa do setor, não como anúncio |
-| Imagem | Foto, ilustração ou nenhuma, e com qual tratamento | Sem imagem de banco nem blob decorativo |
+| Imagem e iconografia | Foto, ilustração, render, diagrama ou ícones, com função, estilo e ligação ao sentimento | O recurso desperta a personalidade e ajuda a reconhecer o produto? Confira no celular. |
+
+Para ligar as partes, use o [teste de continuidade](identidade-no-uso.md) na abertura, no miolo e no fim da página. Se uma tela precisa de mais personalidade, comece pelos elementos que a pessoa encontra todo dia.
 
 ## Exemplos de elemento-assinatura
 
@@ -42,7 +44,7 @@ Explore as possibilidades de [composicao.md](composicao.md). No [Hydra](aprendiz
    Com marca existente, ao menos uma direção parte de como ela aparece hoje: o mesmo fundo, as mesmas cores, o nome na mesma forma. Claro por padrão (G05) não dispensa mostrar essa opção.
 
    Nem sempre a mais própria vence: o dono escolheu a B numa barbearia e a A numa marmitaria cuja dona não entende de tecnologia. A direção A também precisa de decisão própria: familiar não pode virar genérica.
-4. **Derive os tokens do conceito** e escreva uma linha do porquê de cada escolha. Se a justificativa serve para qualquer produto, ela não vale. Registre também o que se repete nos componentes e o que varia por superfície, como em `references/marca/criatividade.md`.
+4. **Derive os tokens do conceito** e escreva uma linha do porquê de cada escolha. Se a justificativa serve para qualquer produto, ela não vale. Planeje também o sentimento, a ênfase de cor e os recursos gráficos de cada direção, inclusive onde usar imagem ou biblioteca. Registre o que se repete nos componentes e o que varia por superfície, como em `references/marca/criatividade.md`.
 5. **Revise contra `references/marca/anti-generico.md`.** Troque toda escolha que caiu num padrão e diga o que trocou.
 6. **Aplique à mesma tela real, com os mesmos dados.** A tela mais usada do produto, não a home nem o login. Num site institucional ou landing, a home é essa tela. Dados fictícios realistas, nomes brasileiros, um caso difícil (nome longo, lista cheia). O mesmo título sobre as mesmas seções é uma ideia só, com outra pele.
 

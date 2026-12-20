@@ -1,0 +1,17 @@
+{
+  "a-livro-caixa": {
+    "nome": "A — Livro-caixa",
+    "assinatura": "Saldo em verde profundo com vencimentos em uma sequência de trabalho.",
+    "cega": "2 de 2 escolheram A. Ambos viram saldo e próximo vencimento na primeira dobra. Pediram reduzir a lacuna no bloco verde, destacar a conta de dia 21 e recuperar a marca no celular."
+  },
+  "b-proximos-dias": {
+    "nome": "B — Próximos dias",
+    "assinatura": "Agenda com datas tipográficas grandes e forma própria para pagar e receber.",
+    "cega": "A agenda e os dias da semana foram elogiados. Os dois avaliadores sentiram falta do saldo na primeira dobra do celular."
+  },
+  "c-balanco": {
+    "nome": "C — Balanço",
+    "assinatura": "Conta visual em três partes, do saldo de hoje ao saldo projetado em dourado.",
+    "cega": "O demonstrativo foi lembrado pela projeção e pelo caráter editorial. As listas separadas exigiram cruzar datas para achar o próximo vencimento."
+  }
+}

@@ -1,0 +1,18 @@
+link: Pular para o conteúdo
+banner: (sem nome)
+  link: lastro
+main: (sem nome)
+  heading: O caixa nos próximos dias
+  button: Novo lançamento
+  region: Agenda financeira
+    heading: Agenda financeira
+    link: Ver contas
+  heading: Entradas superam as saídas
+  heading: Saldo disponível
+  heading: Movimentações registradas
+  link: Ver movimentações
+  table: Movimentações recentes, da nova à antiga
+navigation: Navegação principal
+  link: Visão geral
+  link: Movimentações
+  link: Contas

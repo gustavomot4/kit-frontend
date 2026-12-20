@@ -1,0 +1,383 @@
+{
+ "tela": "docs/testes/2026-12-19-financeiro/design/rodada-3/a-pulso.html",
+ "capturas": "docs/testes/2026-12-19-financeiro/design/verificacao-rodada-3/a-pulso",
+ "publicos": [
+  "baixa-visao",
+  "pessoas-cegas",
+  "daltonismo",
+  "mobilidade"
+ ],
+ "abriu": true,
+ "falhas": 0,
+ "avisos": 0,
+ "achados": [],
+ "medidas": {
+  "desktop": {
+   "fontes": [
+    "Manrope",
+    "Bricolage"
+   ],
+   "tamanhosDeFonte": [
+    12,
+    12.48,
+    12.8,
+    12.96,
+    13.12,
+    13.6,
+    13.92,
+    14.4,
+    15.2,
+    15.36,
+    16,
+    16.64,
+    17.6,
+    19.2,
+    22.4,
+    25.6,
+    32,
+    39.2,
+    56.8
+   ],
+   "palavrasNaDobra": 144,
+   "raios": {
+    "50%": 1,
+    "9px": 2,
+    "19px": 1,
+    "15px": 3,
+    "10px": 1,
+    "8px": 6,
+    "12px": 1
+   },
+   "sombras": 1,
+   "camadasFixasPx": 0,
+   "alvos": 9,
+   "espacoUtil": {
+    "conteudoPct": 92,
+    "cabecalhoPx": 71,
+    "rodapePx": 0,
+    "menus": []
+   },
+   "primeiraTarefa": [
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 245,
+     "alturaVisivelPx": 65,
+     "estado": "visivel"
+    },
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 262,
+     "alturaVisivelPx": 94,
+     "estado": "visivel"
+    }
+   ],
+   "extremos": {
+    "amostras": 19,
+    "porTipo": {
+     "texto": 16,
+     "menu": 3
+    },
+    "cortes": 0,
+    "rolagemExtraPx": 0,
+    "perdasMenu": []
+   }
+  },
+  "tablet": {
+   "fontes": [
+    "Manrope",
+    "Bricolage"
+   ],
+   "tamanhosDeFonte": [
+    12,
+    12.16,
+    12.48,
+    12.8,
+    12.96,
+    13.6,
+    13.92,
+    14.24,
+    14.4,
+    15.2,
+    16,
+    16.64,
+    17.6,
+    19.2,
+    22.4,
+    25.6,
+    26.4,
+    36.8,
+    39.2
+   ],
+   "palavrasNaDobra": 107,
+   "raios": {
+    "50%": 1,
+    "9px": 1,
+    "19px": 1,
+    "15px": 3,
+    "10px": 1,
+    "8px": 6,
+    "12px": 1
+   },
+   "sombras": 1,
+   "camadasFixasPx": 65,
+   "alvos": 9,
+   "espacoUtil": {
+    "conteudoPct": 88,
+    "cabecalhoPx": 59,
+    "rodapePx": 65,
+    "menus": []
+   },
+   "primeiraTarefa": [
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 229,
+     "alturaVisivelPx": 42,
+     "estado": "visivel"
+    },
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 435,
+     "alturaVisivelPx": 83,
+     "estado": "visivel"
+    }
+   ],
+   "extremos": {
+    "amostras": 19,
+    "porTipo": {
+     "texto": 16,
+     "menu": 3
+    },
+    "cortes": 0,
+    "rolagemExtraPx": 0,
+    "perdasMenu": []
+   }
+  },
+  "celular": {
+   "fontes": [
+    "Manrope",
+    "Bricolage"
+   ],
+   "tamanhosDeFonte": [
+    12,
+    12.16,
+    12.32,
+    12.48,
+    12.8,
+    13.28,
+    13.44,
+    13.6,
+    14.24,
+    14.4,
+    16,
+    16.96,
+    17.6,
+    19.2,
+    22.08,
+    25.6,
+    26.4,
+    35.2
+   ],
+   "palavrasNaDobra": 100,
+   "raios": {
+    "50%": 1,
+    "9px": 1,
+    "19px": 1,
+    "15px": 3,
+    "10px": 1,
+    "8px": 6,
+    "12px": 1
+   },
+   "sombras": 1,
+   "camadasFixasPx": 65,
+   "alvos": 9,
+   "espacoUtil": {
+    "conteudoPct": 85,
+    "cabecalhoPx": 59,
+    "rodapePx": 65,
+    "menus": []
+   },
+   "primeiraTarefa": [
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 192,
+     "alturaVisivelPx": 40,
+     "estado": "visivel"
+    },
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 382,
+     "alturaVisivelPx": 83,
+     "estado": "visivel"
+    }
+   ],
+   "bytes": 97274,
+   "extremos": {
+    "amostras": 19,
+    "porTipo": {
+     "texto": 16,
+     "menu": 3
+    },
+    "cortes": 0,
+    "rolagemExtraPx": 0,
+    "perdasMenu": []
+   }
+  },
+  "celular-curto": {
+   "fontes": [
+    "Manrope",
+    "Bricolage"
+   ],
+   "tamanhosDeFonte": [
+    12,
+    12.16,
+    12.32,
+    12.48,
+    12.8,
+    13.28,
+    13.44,
+    13.6,
+    14.24,
+    14.4,
+    16,
+    16.96,
+    17.6,
+    19.2,
+    22.08,
+    25.6,
+    26.4,
+    35.2
+   ],
+   "palavrasNaDobra": 72,
+   "raios": {
+    "50%": 1,
+    "9px": 1,
+    "19px": 1,
+    "15px": 3,
+    "10px": 1,
+    "8px": 6,
+    "12px": 1
+   },
+   "sombras": 1,
+   "camadasFixasPx": 65,
+   "alvos": 9,
+   "espacoUtil": {
+    "conteudoPct": 81,
+    "cabecalhoPx": 59,
+    "rodapePx": 65,
+    "menus": []
+   },
+   "primeiraTarefa": [
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 192,
+     "alturaVisivelPx": 40,
+     "estado": "visivel"
+    },
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 382,
+     "alturaVisivelPx": 83,
+     "estado": "visivel"
+    }
+   ],
+   "extremos": {
+    "amostras": 19,
+    "porTipo": {
+     "texto": 16,
+     "menu": 3
+    },
+    "cortes": 0,
+    "rolagemExtraPx": 0,
+    "perdasMenu": []
+   }
+  },
+  "zoom": {
+   "fontes": [
+    "Manrope",
+    "Bricolage"
+   ],
+   "tamanhosDeFonte": [
+    12,
+    12.16,
+    12.32,
+    12.48,
+    12.8,
+    13.28,
+    13.44,
+    13.6,
+    14.24,
+    14.4,
+    16,
+    16.96,
+    17.6,
+    19.2,
+    22.08,
+    25.6,
+    26.4,
+    32
+   ],
+   "palavrasNaDobra": 13,
+   "raios": {
+    "50%": 1,
+    "9px": 1,
+    "19px": 1,
+    "15px": 3,
+    "10px": 1,
+    "8px": 6,
+    "12px": 1
+   },
+   "sombras": 1,
+   "camadasFixasPx": 0,
+   "alvos": 9,
+   "espacoUtil": {
+    "conteudoPct": 78,
+    "cabecalhoPx": 59,
+    "rodapePx": 0,
+    "menus": []
+   },
+   "primeiraTarefa": [
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 222,
+     "alturaVisivelPx": 34,
+     "estado": "parcial"
+    },
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 408,
+     "alturaVisivelPx": 0,
+     "estado": "fora"
+    }
+   ],
+   "extremos": {
+    "amostras": 19,
+    "porTipo": {
+     "texto": 16,
+     "menu": 3
+    },
+    "cortes": 0,
+    "rolagemExtraPx": 0,
+    "perdasMenu": []
+   }
+  }
+ },
+ "cobertura": {
+  "links": {
+   "encontrados": 0,
+   "consultados": 0,
+   "quebrados": 0,
+   "inconclusivos": 0,
+   "exemplosInconclusivos": []
+  }
+ }
+}

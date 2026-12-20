@@ -1,0 +1,21 @@
+link: Pular para o conteúdo
+main: (sem nome)
+  heading: Visão geral
+  button: Novo lançamento
+  region: Saldo disponível
+    heading: Saldo disponível
+  region: Próximos vencimentos
+    heading: Próximos vencimentos
+    link: Ver contas
+  region: Entradas superam as saídas
+    heading: Entradas superam as saídas
+    heading: Saldo previsto em 31 dez.
+  heading: Últimos lançamentos
+  link: Ver movimentações
+  table: Movimentações mais recentes, da nova à antiga
+complementary: (sem nome)
+  link: lastro
+  navigation: Navegação principal
+    link: Visão geral
+    link: Movimentações
+    link: Contas

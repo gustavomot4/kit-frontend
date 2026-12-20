@@ -363,6 +363,8 @@ test('a escolha cega exige ideias.md, recusa direções iguais e não entrega a 
   for (const letra of Object.keys(chave)) for (const f of ['primeira-dobra', 'computador-1', 'celular-primeira-dobra', 'celular-1']) assert.ok(existsSync(join(pasta, 'cega', `tela-${letra}-${f}.jpg`)), `${letra} ${f}`);
   assert.ok(!existsSync(join(pasta, 'cega', 'cega-chave.json')), 'a chave fica fora do pacote');
   const pedido = readFileSync(join(pasta, 'cega', 'pedido.md'), 'utf8');
+  assert.match(pedido, /duas notas de 1 a 10/);
+  assert.match(pedido, /Ignore o logo e o bloco de maior destaque/);
   assert.doesNotMatch(pedido, /[abc]\.html|Conversa, mas|Entregador, mas/, 'quem escolhe não sabe qual é qual');
   assert.doesNotMatch(pedido, /nenhum pedido se perde/, 'a marca fica fora do pedido, até dizer o que viu');
   assert.match(readFileSync(join(pasta, 'cega', 'etapa-2.md'), 'utf8'), /nenhum pedido se perde/);
@@ -621,6 +623,30 @@ test('paleta passa em qualquer cor, nos três temas, e o contraste confirma', ()
   rmSync(p, { recursive: true, force: true });
 });
 
+test('paleta harmonica deriva acentos acessiveis sem mudar a primaria', () => {
+  const cor = '#276c89';
+  for (const tema of ['claro', 'escuro', 'alto-contraste']) {
+    const base = kit('paleta', cor, '--tema', tema).stdout.match(/^  primary: "(#[\da-f]+)"/m)[1];
+    for (const harmonia of ['monocromatica', 'analoga', 'complementar', 'complementar-dividida', 'triadica']) {
+      const r = kit('paleta', cor, '--tema', tema, '--harmonia', harmonia);
+      assert.equal(r.status, 0, `${tema} ${harmonia}: ${r.stdout}`);
+      assert.match(r.stdout, new RegExp(`^  primary: "${base}"`, 'm'));
+      assert.match(r.stdout, /^  secondary: "#[\da-f]+"/m);
+      assert.match(r.stdout, /on-secondary sobre secondary/);
+      assert.match(r.stdout, /secondary-text sobre background/);
+      if (['analoga', 'complementar-dividida', 'triadica'].includes(harmonia)) assert.match(r.stdout, /^  tertiary: "#[\da-f]+"/m);
+      else assert.doesNotMatch(r.stdout, /^  tertiary: /m);
+    }
+  }
+  const analogica = kit('paleta', cor, '--harmonia', 'analoga').stdout.match(/^  secondary: "(#[\da-f]+)"/m)[1];
+  const complementar = kit('paleta', cor, '--harmonia', 'complementar').stdout.match(/^  secondary: "(#[\da-f]+)"/m)[1];
+  assert.notEqual(analogica, complementar);
+  assert.equal(kit('paleta', cor, '--harmonia', 'invalida').status, 2);
+  assert.equal(kit('paleta', cor, '--harmonia').status, 2);
+  assert.match(kit('paleta', '#999999', '--harmonia', 'analoga').stdout, /semente é quase neutra/);
+  assert.match(kit('paleta', cor, '--harmonia', 'analoga', '--css').stdout, /--on-secondary-soft: #[\da-f]+;/);
+});
+
 test('medir-referencia mede o que abre e avisa o que não abre', () => {
   const p = temp();
   const ok = kit('referencia', BOA, '--saida', p);
@@ -640,6 +666,7 @@ test('a sonda de site aponta ação repetida e logo de cor fixa, e respeita o qu
   const achado = id => sonda.achados.find(a => a.id === id);
   assert.equal(achado('g-acao-repetida')?.nivel, 'aviso'); assert.match(achado('g-acao-repetida').exemplos.join(), /Onde fica/);
   assert.equal(achado('a11y-logo-alto-contraste')?.nivel, 'aviso'); assert.match(achado('a11y-logo-alto-contraste').exemplos.join(), /Oficina do Teste/);
+  assert.deepEqual(achado('a11y-logo-alto-contraste').exemplos, ['Oficina do Teste'], 'ícone decorativo do cabeçalho não é logo');
   assert.equal(achado('a11y-contraste-imagem'), undefined, 'data-conferido tira o aviso');
   rmSync(s, { recursive: true, force: true });
 });
@@ -700,6 +727,9 @@ test('tarefa inicial distingue conteúdo, controles auxiliares, recorte, sobrepo
     }
     assert.deepEqual(alvos(livre), []);
     assert.equal(alvos(compacto)[0].estado, 'visivel');
+    const saldo = alvos(compacto).find(a => a.tipo === 'resultado');
+    assert.equal(saldo.estado, 'visivel');
+    assert.ok(saldo.alturaVisivelPx > 0);
     for (const t of [livre, compacto]) assert.equal(alerta(t), undefined);
   } finally { rmSync(pasta, { recursive: true, force: true }); }
 });
@@ -829,6 +859,12 @@ test('a prancha junta as direções num HTML e num PDF', () => {
   const html = readFileSync(join(pasta, 'comparar-direcoes.html'), 'utf8');
   for (const v of ['Três propostas de teste', 'A, Conversa', 'Conversa, mas com o preço', 'O carimbo', 'Escolhida pelos dois', 'data:image/png;base64,']) assert.ok(html.includes(v), v);
   assert.doesNotMatch(html, /src="[^d]/, 'as imagens vão dentro do arquivo');
+  const capa = html.split('</header>')[0];
+  assert.equal(capa.match(/<img /g)?.length, 2);
+  for (const i of [1, 2]) {
+    assert.ok(capa.includes(`href="#direcao-${i}"`));
+    assert.ok(html.includes(`id="direcao-${i}"`));
+  }
   assert.equal(readFileSync(join(pasta, 'comparar-direcoes.pdf')).subarray(0, 4).toString(), '%PDF');
   const denovo = roda();
   assert.equal(denovo.status, 0, 'a prancha não entra na lista de direções');
@@ -898,7 +934,7 @@ test('prompt único cabe e traz o essencial', () => {
   const t = readFileSync(join(raiz, 'dist/prompt-unico.md'), 'utf8');
   assert.ok(t.length / 3.4 < 32000, `${Math.round(t.length / 3.4)} tokens`);
   for (const x of ['G01', 'Convenção na interação', 'WCAG 2.2', 'padroes/lista-tabela', 'q-primeira-tarefa', '--celular-curto', 'Tela-modelo', 'Primeiro, a superfície', 'Gerar imagem, vídeo, som e 3D']) assert.ok(t.includes(x), x);
-  for (const nome of ['marca/composicao.md', 'marca/aprendizado-hydra.md', 'marca/criatividade.md', 'padroes/conversa-e-area-de-trabalho.md']) {
+  for (const nome of ['marca/composicao.md', 'marca/aprendizado-hydra.md', 'marca/criatividade.md', 'marca/cores.md', 'marca/identidade-no-uso.md', 'padroes/atencao-e-ajuda.md', 'padroes/conversa-e-area-de-trabalho.md']) {
     const completo = readFileSync(join(raiz, 'skill/kit-frontend/references', nome), 'utf8').replace(/\r\n/g, '\n');
     const compacto = completo.match(/<!-- prompt-unico:inicio -->([\s\S]*?)<!-- prompt-unico:fim -->/)[1].trim();
     assert.ok(t.includes(compacto), `síntese ausente: ${nome}`);

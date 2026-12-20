@@ -62,11 +62,15 @@ components:
 
 **O que se repete:** <sinais de marca e regras compartilhadas entre navegação, conteúdo e estados.>
 
+**Continuidade da marca** — <qual forma, proporção, ritmo ou cor reconhecemos ao rolar para longe da abertura? Como se aplica à lista, seleção, ação e navegação do celular? Que partes ficam discretas de propósito?>
+
 **O que varia por superfície:** <diferenças entre marca, trabalho e tarefa curta; só as que o produto tem.>
 
 ## Colors
 
 <Papel de cada cor, onde pode e onde não pode aparecer, e o porquê da escolha.>
+
+<Intenção cromática, relação entre matizes, luminosidade e croma. Papéis de marca, superfícies, ações, foco, situações e gráficos. Par de texto ou ícone de cada superfície e como a intensidade orienta a sequência de atenção.>
 
 ## Typography
 

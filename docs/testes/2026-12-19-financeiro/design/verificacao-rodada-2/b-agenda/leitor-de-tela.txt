@@ -1,0 +1,19 @@
+link: Pular para o conteúdo
+banner: (sem nome)
+  link: lastro
+main: (sem nome)
+  heading: O caixa nos próximos dias
+  button: Novo lançamento
+  heading: Próximo vencimento
+  image: Calendário laranja tridimensional com um dia marcado
+  heading: Saldo disponível
+  heading: Depois do dia 21
+  link: Ver contas
+  heading: Entrou mais do que saiu
+  heading: Movimentações registradas
+  link: Ver movimentações
+  table: Movimentações mais recentes
+navigation: Navegação principal
+  link: Visão geral
+  link: Movimentações
+  link: Contas

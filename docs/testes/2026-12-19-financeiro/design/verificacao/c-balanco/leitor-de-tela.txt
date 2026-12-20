@@ -1,0 +1,22 @@
+link: Pular para o conteúdo
+banner: (sem nome)
+  link: lastro
+main: (sem nome)
+  heading: Balanço de dezembro
+  button: Novo lançamento
+  region: Projeção do saldo até o fim do mês
+    heading: Saldo disponível
+    heading: Saldo previsto em 31 dez.
+  heading: Entradas superam as saídas neste mês
+  region: Movimentações de 1 a 19 de dezembro
+  heading: Próximos recebimentos
+  link: Ver recebimentos
+  heading: Próximos pagamentos
+  link: Ver pagamentos
+  heading: Extrato recente
+  link: Ver movimentações
+  table: Movimentações recentes, da nova à antiga
+navigation: Navegação principal
+  link: Visão geral
+  link: Movimentações
+  link: Contas

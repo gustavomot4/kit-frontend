@@ -1,0 +1,21 @@
+link: Pular para o conteúdo
+banner: (sem nome)
+  link: lastro
+main: (sem nome)
+  heading: Panorama de dezembro
+  button: Novo lançamento
+  region: Do saldo disponível ao saldo previsto
+    heading: Saldo disponível
+    region: Próximo vencimento
+    image: Ilustração de um livro-caixa com o caminho dos compromissos
+    heading: Saldo previsto em 31 dez.
+  heading: Demais compromissos
+  link: Ver contas
+  heading: Entrou mais do que saiu
+  heading: Extrato recente
+  link: Ver movimentações
+  table: Movimentações recentes
+navigation: Navegação principal
+  link: Visão geral
+  link: Movimentações
+  link: Contas

@@ -1,4 +1,14 @@
+<!-- prompt-unico:inicio -->
 # Bibliotecas e geração de mídia
+
+Use o que já existe no projeto e resolva o que for possível com HTML/CSS. Confira licença e peso antes de instalar. Use a biblioteca pelo comportamento, com aparência própria. React Aria/Radix/Ark para interação; Phosphor, Iconoir e Tabler para ícones; Fontsource para fontes locais; Motion para movimento; ECharts ou SVG para gráficos; model-viewer/Three.js para 3D. Sirva ativos locais em produção, preserve teclado, alvos e movimento reduzido. Escolha ícones pelo significado reconhecido no contexto e use rótulos quando necessário.
+
+## Gerar imagem, vídeo, som e 3D
+
+Prefira material próprio, mídia gerada com direção artística definida, ilustração de domínio ou ausência de mídia quando não houver função. Use gerador disponível; registre estilo, fonte, limitações e prompts em `design/midia.md`. Imagem e ilustração devem conversar com a paleta, a tarefa e o público. Entregue WebP/AVIF com dimensões e alt, faça lazy loading fora da primeira dobra e confira o peso. Vídeo com pausa, 3D com alternativa estática. Não apresente um rosto gerado como cliente real.
+<!-- prompt-unico:fim -->
+
+# Catálogo detalhado
 
 Catálogo para não escrever à mão o que já existe, e para conseguir o que um agente sozinho não produz: imagem, vídeo, som e 3D. Licença e tamanho conferidos no npm em 30/10/2026, salvo marcação. Confira de novo antes de instalar.
 

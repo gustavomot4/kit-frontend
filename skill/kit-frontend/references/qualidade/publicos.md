@@ -37,6 +37,8 @@ Fonte para dislexia: o estudo de Wery e Diliberto, com 12 alunos, não achou gan
 
 ## Preferências dentro do produto
 
+Além das necessidades de acessibilidade, leve em conta frequência, experiência no domínio, papel e contexto. A tarefa mais frequente muda a primeira dobra. Quem está começando pode precisar de exemplos e explicações curtas. Quem faz a mesma operação todos os dias se beneficia de controles estáveis, seleção preservada e acesso direto aos detalhes. Veja `references/padroes/atencao-e-ajuda.md` e aplique a hipótese com pessoas do público. [WAI, interface personalizada e familiar](https://www.w3.org/WAI/WCAG2/supplemental/patterns/o8p04-interface/).
+
 Em aplicativo de uso diário, ofereça temas e tamanho de letra como em `estilos/app-tarefas-acessivel`. Respeite antes o que o sistema já pede: `prefers-reduced-motion`, `prefers-contrast`, `forced-colors`, tamanho de fonte do navegador. A preferência fica salva na conta ou no aparelho.
 
 ## O que não fazer

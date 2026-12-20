@@ -40,11 +40,14 @@ const arquivoNotas = join(pasta, 'notas.json');
 let notas = {};
 if (existsSync(arquivoNotas)) { try { notas = JSON.parse(readFileSync(arquivoNotas, 'utf8')); } catch (e) { console.error(`notas.json não é JSON válido: ${e.message}`); process.exit(2); } }
 
+const nomes = direcoes.map((d, i) => notas[d]?.nome || conceitos[i]?.[1] || d);
+// A primeira comparação é visual. As notas ficam junto das telas em tamanho maior.
+const capa = direcoes.map((d, i) => `<a href="#direcao-${i + 1}"><span>${esc(nomes[i])}</span><img src="${img(d, 'celular.png')}" alt=""></a>`).join('\n');
 const secoes = direcoes.map((d, i) => {
   const n = notas[d] || {}, linha = conceitos[i] || [];
-  const nome = n.nome || linha[1] || d, conceito = n.conceito || linha[2] || '';
+  const nome = nomes[i], conceito = n.conceito || linha[2] || '';
   const itens = [['Ideia', conceito], ['O que só ela tem', n.assinatura], ['Avaliação às cegas', n.cega]].filter(([, v]) => v);
-  return `<section class="folha">
+  return `<section class="folha" id="direcao-${i + 1}">
   <h2>${esc(nome)}</h2>
   ${itens.length ? `<dl>${itens.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
   <div class="telas">
@@ -53,10 +56,10 @@ const secoes = direcoes.map((d, i) => {
   </div>
 </section>
 <section class="folha inteira">
-  <h2>${esc(nome)}: a página inteira</h2>
+  <h2>${esc(nome)} · Página inteira</h2>
   <div class="telas">
     <figure><img src="${img(d, 'desktop-inteira.jpg')}" alt="${esc(nome)}, página inteira no computador"><figcaption>Computador</figcaption></figure>
-    <figure><img src="${img(d, 'celular-inteira.jpg')}" alt="${esc(nome)}, página inteira no celular"><figcaption>Celular. Barras fixas aparecem só na primeira tela.</figcaption></figure>
+    <figure><img src="${img(d, 'celular-inteira.jpg')}" alt="${esc(nome)}, página inteira no celular"><figcaption>Celular sem as barras fixas</figcaption></figure>
   </div>
 </section>`;
 }).join('\n');
@@ -70,7 +73,13 @@ const html = `<!doctype html>
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { margin: 0; background: #fff; color: #1a1a1a; font: 400 18px/1.45 system-ui, sans-serif; }
 .capa, .folha { padding: 32px 40px; }
-.capa h1 { font-size: 44px; line-height: 1.1; margin: 0; }
+.capa { background: #eff2f5; color: #162334; }
+.capa h1 { font-size: 40px; line-height: 1.15; margin: 0 0 28px; }
+.capa nav { display: flex; justify-content: center; gap: 36px; align-items: stretch; }
+.capa a { max-width: 375px; min-width: 0; display: flex; flex-direction: column; gap: 14px; text-decoration: none; font-size: 21px; font-weight: 650; color: inherit; overflow-wrap: anywhere; }
+.capa a:hover span, .capa a:focus-visible span { text-decoration: underline; }
+.capa a:focus-visible { outline: 3px solid #15489a; outline-offset: 6px; }
+.capa img { margin-top: auto; border-radius: 14px; border-color: #c8cfd8; width: 100%; }
 h2 { font-size: 34px; line-height: 1.1; margin: 0 0 12px; }
 dl { display: grid; grid-template-columns: 190px 1fr; gap: 2px 16px; margin: 0 0 20px; }
 dt { font-weight: 700; } dd { margin: 0; }
@@ -79,18 +88,27 @@ figure { margin: 0; }
 img { display: block; max-width: 100%; height: auto; border: 1px solid #767676; }
 figcaption { margin-top: 6px; font-size: 16px; max-width: 330px; }
 .pc img { width: 1000px; } .cel img { width: 300px; }
-.inteira img { width: auto; height: 860px; max-width: none; }
+.inteira img { width: auto; height: auto; max-height: 840px; }
 @media print {
+  .capa { min-height: 1038px; }
   .folha { break-before: page; height: 1040px; overflow: hidden; }
-  .telas { flex-wrap: nowrap; } figure { flex: none; }
+  .telas { flex-wrap: nowrap; } figure { min-width: 0; }
+  .inteira figure:first-child { max-width: 1040px; }
+  .inteira figure:last-child { max-width: 250px; }
 }
 @media screen and (max-width: 900px) {
   .capa, .folha { padding: 20px 16px; }
+  .capa h1 { font-size: 29px; }
+  .capa nav { gap: 14px; }
+  .capa a { font-size: 16px; }
   dl { grid-template-columns: 1fr; } dd { margin-bottom: 8px; }
-  .pc img, .inteira img { width: 100%; height: auto; max-width: 100%; }
+  .pc img, .inteira img { width: 100%; height: auto; max-width: 100%; max-height: none; }
+}
+@media screen and (max-width: 600px) {
+  .capa nav { flex-direction: column; gap: 28px; align-items: center; }
 }
 </style></head>
-<body><header class="capa"><h1>${esc(titulo)}</h1></header><main>
+<body><header class="capa"><h1>${esc(titulo)}</h1><nav aria-label="Comparar as direções">${capa}</nav></header><main>
 ${secoes}
 </main></body></html>`;
 writeFileSync(`${saida}.html`, html);

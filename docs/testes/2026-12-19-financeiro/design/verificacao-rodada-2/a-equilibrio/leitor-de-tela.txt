@@ -1,0 +1,19 @@
+link: Pular para o conteúdo
+main: (sem nome)
+  heading: Seu caixa
+  button: Novo lançamento
+  region: Saldo disponível
+    heading: Saldo disponível
+    image: Balança azul equilibrando moedas verdes e douradas
+  heading: Próximos vencimentos
+  link: Ver contas
+  heading: Entrou mais do que saiu
+  heading: Últimos lançamentos
+  link: Ver movimentações
+  table: Movimentações mais recentes
+complementary: (sem nome)
+  link: lastro
+  navigation: Navegação principal
+    link: Visão geral
+    link: Movimentações
+    link: Contas

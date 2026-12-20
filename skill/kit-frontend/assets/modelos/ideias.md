@@ -44,6 +44,22 @@ Use `references/marca/composicao.md`. Mantenha a mesma tarefa e os mesmos dados 
 
 **Diferença perceptível com a cor removida** — <o que faz as direções serem reconhecidas pela hierarquia, imagem e composição>.
 
+**Sem a abertura e o logo** — <em cada proposta, que detalhe da navegação, do conteúdo e da ação ainda pertence a esta marca? Onde um agrupamento pode dispensar borda e caixa? Que escolha transmite a idade visual desejada pelo público?>
+
 **Estado que pode desafiar a ideia** — <conteúdo longo, vazio, seleção, falha ou outro estado relevante>.
 
 **Hipótese a validar** — <qual decisão depende de informação ou recurso ainda ausente>.
+
+## Expressão das três direções
+
+| Direção | Sentimento pretendido | Cor e superfície | Imagem, desenho ou ícones e sua função | Continuidade no celular e estados |
+| --- | --- | --- | --- | --- |
+| A | <sentimento do brief> | <cor e proporção> | <recurso, biblioteca ou motivo para dispensar> | <como aparece> |
+| B | <sentimento do brief> | <cor e proporção> | <recurso, biblioteca ou motivo para dispensar> | <como aparece> |
+| C | <sentimento do brief> | <cor e proporção> | <recurso, biblioteca ou motivo para dispensar> | <como aparece> |
+
+| Direção | Relação cromática e papéis | Primeiro, segundo e terceiro alvos do olhar | Pistas reconhecíveis e ajuda |
+| --- | --- | --- | --- |
+| A | <matiz, famílias e acento, uso em situações> | <ordem de leitura> | <por que os sinais são familiares ao público> |
+| B | <matiz, famílias e acento, uso em situações> | <ordem de leitura> | <por que os sinais são familiares ao público> |
+| C | <matiz, famílias e acento, uso em situações> | <ordem de leitura> | <por que os sinais são familiares ao público> |

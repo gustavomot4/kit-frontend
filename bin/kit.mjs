@@ -215,7 +215,7 @@ const AJUDA = `kit-frontend ${versao}
       --extremos              simula textos longos e mede perdas de espaço, cortes e rolagem
   contraste <a> <b>           razão entre duas cores; ou contraste DESIGN.md
   marca [pasta]               confere se MARCA.md e design/marca/ estão completos
-  paleta <cor>                gera paleta completa com contraste calculado; --tema escuro|alto-contraste, --evitar, --css
+  paleta <cor>                gera paleta completa com contraste calculado; --tema, --harmonia, --evitar, --css
   referencia <url|arquivo>    mede fontes, escala, cores e raios de páginas de que a pessoa gosta
   direcoes <pasta|arquivos>   compara as direções visuais; sai com 1 se duas forem quase iguais
   escolha [pasta]             prepara a escolha da direção por um agente novo, às cegas; sai com 1 se faltar ideias.md

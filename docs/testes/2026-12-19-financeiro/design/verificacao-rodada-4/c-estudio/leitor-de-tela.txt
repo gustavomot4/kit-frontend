@@ -1,0 +1,22 @@
+link: Pular para o conteúdo
+banner: (sem nome)
+  link: lastro
+  navigation: Principal
+    link: Visão geral
+    link: Movimentações
+    link: Contas
+main: (sem nome)
+  heading: Dezembro 2026
+  button: Novo lançamento
+  heading: Saldo disponível
+  image: Fachada ilustrada do Estúdio Cedro
+  heading: Agenda do mês
+  link: Ver contas
+  heading: Aluguel do estúdio
+  heading: Projeto Aurora
+  heading: Gráfica Horizonte
+  heading: Consultoria Norte
+  heading: Equipe de produção
+  heading: Fechamento previsto
+  heading: Últimos lançamentos
+  link: Ver extrato

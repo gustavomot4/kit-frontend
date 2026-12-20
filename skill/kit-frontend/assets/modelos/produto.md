@@ -9,6 +9,7 @@ Tudo aqui afeta decisões de tela. O que não souber, marque como "não sei" e s
 - **publicos:** [] <!-- Liste os que valem, mesmo como hipótese: surdos-libras, pouca-leitura, idosos, baixa-visao, pessoas-cegas, daltonismo, dislexia, cognitivo, mobilidade. Em site público, inclua surdos-libras: a base é um botão de VLibras e português simples, sem vídeo. Ver references/qualidade/publicos.md -->
 - **superficie:** <publica ou interna>
 - **Aparelho e situação:** <celular na mão, computador o dia todo, sol, pressa, uma mão só>
+- **Frequência, conhecimento do domínio e risco:** <o que o público conhece; se usa diariamente ou ocasionalmente; onde precisa de apoio ou confirmação>
 
 ## O que precisam fazer
 - **Tarefa mais frequente:** <verbo e objeto; quantas vezes por dia>
@@ -17,6 +18,7 @@ Tudo aqui afeta decisões de tela. O que não souber, marque como "não sei" e s
 - **Meta de cliques para ela:** <número>
 - **Outras tarefas, em ordem:** <…>
 - **A decisão que a tela principal precisa ajudar a tomar:** <…>
+- **Ordem de atenção e ajuda:** <o que precisa perceber primeiro, depois e antes da ação; dúvidas específicas para hint ou ajuda sob demanda>
 
 ## Mundo do produto
 <Palavras, objetos, lugares e rituais do setor. É a matéria-prima da identidade.>

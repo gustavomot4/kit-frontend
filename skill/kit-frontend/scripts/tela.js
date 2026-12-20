@@ -450,7 +450,8 @@
       const p = pai(filho);
       if (!p || p === document.body) break;
       const s = cs(p);
-      if (s.overflowX === 'visible' && s.overflowY === 'visible') continue;
+      // display: contents não gera uma caixa para recortar os descendentes.
+      if (s.display === 'contents' || (s.overflowX === 'visible' && s.overflowY === 'visible')) continue;
       const r = p.getBoundingClientRect();
       if (s.overflowX !== 'visible') { left = Math.max(left, r.left); right = Math.min(right, r.right); }
       if (s.overflowY !== 'visible') { top = Math.max(top, r.top); bottom = Math.min(bottom, r.bottom); }
@@ -652,7 +653,12 @@
     if (maior && maior.length >= 3) achar('g-acoes-demais', 'aviso', `${maior.length} botões preenchidos com a mesma cor na primeira dobra: qual é a ação principal? (G01)`, maior);
 
     // SVG em <img> tem cor fixa: em alto contraste o fundo muda, e o logo pode sumir
-    const logosFixos = imagens.filter(vis).filter(i => /\.svg(\?|$)/i.test(i.currentSrc || i.src) && (/logo|marca/i.test(i.currentSrc || i.src) || proximo(i, 'header'))).filter(i => !proximo(i, 'picture')?.querySelector('source[media*="forced-colors"]') && !proximo(i, '[data-conferido~="a11y-logo-alto-contraste"]'));
+    const logosFixos = imagens.filter(vis).filter(i => {
+      const src = i.currentSrc || i.src;
+      // Ícones decorativos junto de rótulos no cabeçalho não são a marca.
+      // Um arquivo identificado como logo continua sendo verificado, mesmo com alt vazio.
+      return /\.svg(\?|$)/i.test(src) && (/logo|marca/i.test(src) || (proximo(i, 'header') && i.alt.trim()));
+    }).filter(i => !proximo(i, 'picture')?.querySelector('source[media*="forced-colors"]') && !proximo(i, '[data-conferido~="a11y-logo-alto-contraste"]'));
     if (logosFixos.length) achar('a11y-logo-alto-contraste', 'aviso', 'Logo em SVG com cor fixa pode sumir em alto contraste: dê a versão para fundo escuro com <picture> e media="(forced-colors: active)".', logosFixos.map(i => curto(i.alt || i.src.split('/').pop(), 30)));
 
     // logo em quadradinho

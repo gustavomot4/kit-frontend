@@ -12,6 +12,8 @@
 Nas referências, registre sinal observado, mensagem percebida, regra aproveitável e aplicação. Marque interpretações. Defina o que se repete e o que varia por superfície. Escolha cores, fontes, formas e mídia conforme a marca.
 
 Use o repertório de composição e o estudo do Hydra. Compare direções com a mesma tarefa e conteúdo. Confira detalhe, estados e celular. Contraste, foco, teclado e redução de movimento acompanham a expressão.
+
+Trabalho também precisa encantar (G24). Defina o sentimento de cada direção, teste cor viva em área relevante e explore imagem, desenho, ícones ou bibliotecas pertinentes ao domínio. Julgue a aparência e a identidade separadamente da facilidade de uso. A captura aprovada precisa sustentar as três dimensões.
 <!-- prompt-unico:fim -->
 
 ## O que os sites admirados fazem
@@ -61,6 +63,19 @@ O Canva documenta [tokens e variantes](https://www.canva.dev/docs/apps/app-ui-ki
 2. Em `DESIGN.md`, registre o que se repete: papéis de cor, tipografia, tratamento de imagem, voz e formas. Separe marca, ação, foco e estados; evite valores isolados por tela.
 3. Defina o que varia entre marca, trabalho e tarefa curta. Componentes compartilham tokens, variantes e estados; composições específicas ficam no domínio que as usa.
 4. Na tela-modelo, confira a continuidade na navegação, no conteúdo e nos estados. Reuse essas regras nas telas seguintes e documente exceções. Uma campanha não define sozinha um sistema.
+
+## Expressão visual também é parte do trabalho
+
+Em 19/12/2026, no teste do financeiro Lastro, o dono reprovou as três direções como "uma tela sem sal uma tela nota 5" e pediu "cores vivas", desenhos, imagens, ícones e uso de bibliotecas. As três já passavam na verificação automática e diferiam em composição, mas a expressão ficou restrita a cores apagadas, tipografia e listas. A escolha cega favoreceu a prioridade da tarefa e seus avaliadores também notaram que a direção escolhida serviria a outro setor com a troca de texto. A preferência visual está registrada em G24 no perfil de gosto.
+
+Antes de codificar cada direção, descreva o sentimento pretendido, a cena ou objeto que o transmite, onde entra e como continua no celular. Escolha os recursos em conjunto:
+
+- **Cor.** Teste uma cor viva em área relevante, com neutros que a equilibrem. Gere pares de contraste, mas decida a intensidade vendo a paleta aplicada. Uma cor intensa pode ocupar o saldo, agenda, seleção ou momento da decisão. Os textos e estados mantêm legibilidade.
+- **Imagem e desenho.** Explore foto própria, ilustração editorial, render 3D ou diagrama de domínio. Um balanço visual pode representar a relação entre saldo disponível e compromissos. Uma agenda pode ter elementos gráficos que marquem tempo. Use o gerador ou a biblioteca adequada quando houver benefício real (`references/recursos/bibliotecas.md`). Imagem usada em tela de trabalho precisa caber junto da tarefa, inclusive no celular.
+- **Ícone e forma.** Escolha família e peso coerentes com a personalidade. Aproveite duotone, formas e símbolos específicos do domínio. Inclua texto quando o ícone sozinho não for claro. Use ícones na navegação, nos estados e nas ações onde ajudam a leitura.
+- **Composição e tipo.** Reserve escala para a informação decisiva, crie ritmo e contraste de forma, trate os dados como matéria visual. Trabalhe a assinatura na casca, nos detalhes e nos estados, além do destaque de abertura.
+
+Na revisão das propostas, examine uma captura por vez. Ela desperta o sentimento do brief? Existe um detalhe visual memorável que tem relação com o produto? Há vontade de usar a interface? Descreva o lugar exato que provoca essa percepção. Se a resposta for apenas "consegue usar", a direção ainda precisa de uma rodada de expressão. Depois confira a tarefa, a acessibilidade e o peso com o verificador. O resultado técnico é parte da avaliação de qualidade visual. O dono decide a proposta.
 
 ## O que não levar
 

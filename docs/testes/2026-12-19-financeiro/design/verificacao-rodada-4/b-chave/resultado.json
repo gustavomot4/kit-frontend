@@ -1,0 +1,397 @@
+{
+ "tela": "docs/testes/2026-12-19-financeiro/design/rodada-4/b-chave.html",
+ "capturas": "docs/testes/2026-12-19-financeiro/design/verificacao-rodada-4/b-chave",
+ "publicos": [
+  "baixa-visao",
+  "pessoas-cegas",
+  "daltonismo",
+  "mobilidade"
+ ],
+ "abriu": true,
+ "falhas": 0,
+ "avisos": 0,
+ "achados": [],
+ "medidas": {
+  "desktop": {
+   "fontes": [
+    "Figtree",
+    "Space"
+   ],
+   "tamanhosDeFonte": [
+    13.28,
+    13.6,
+    13.76,
+    14.24,
+    14.56,
+    14.72,
+    15.04,
+    15.2,
+    16,
+    16.32,
+    16.64,
+    16.8,
+    17.28,
+    18.72,
+    21.12,
+    22.88,
+    27.2,
+    28.8,
+    33.12,
+    40,
+    41.2848,
+    43.2,
+    67.68
+   ],
+   "palavrasNaDobra": 154,
+   "raios": {
+    "40px": 1,
+    "50%": 10,
+    "50px": 1,
+    "28px": 3,
+    "34px": 1
+   },
+   "sombras": 0,
+   "camadasFixasPx": 0,
+   "alvos": 8,
+   "espacoUtil": {
+    "conteudoPct": 100,
+    "cabecalhoPx": 0,
+    "rodapePx": 0,
+    "menus": []
+   },
+   "primeiraTarefa": [
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 165,
+     "alturaVisivelPx": 74,
+     "estado": "visivel"
+    },
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 609,
+     "alturaVisivelPx": 146,
+     "estado": "visivel"
+    }
+   ],
+   "extremos": {
+    "amostras": 12,
+    "porTipo": {
+     "nome": 9,
+     "menu": 3
+    },
+    "cortes": 0,
+    "rolagemExtraPx": 0,
+    "perdasMenu": []
+   }
+  },
+  "tablet": {
+   "fontes": [
+    "Figtree",
+    "Space"
+   ],
+   "tamanhosDeFonte": [
+    12.48,
+    12.8,
+    13.28,
+    13.6,
+    13.76,
+    14.24,
+    14.56,
+    14.72,
+    15.04,
+    16,
+    16.32,
+    16.64,
+    16.8,
+    17.28,
+    18.72,
+    21.12,
+    22.88,
+    25.6,
+    26.4,
+    27.2,
+    32,
+    32.8,
+    34.16,
+    56
+   ],
+   "palavrasNaDobra": 81,
+   "raios": {
+    "40px": 1,
+    "50%": 10,
+    "35px": 1,
+    "26px": 3,
+    "34px": 1
+   },
+   "sombras": 1,
+   "camadasFixasPx": 70,
+   "alvos": 8,
+   "espacoUtil": {
+    "conteudoPct": 93,
+    "cabecalhoPx": 0,
+    "rodapePx": 70,
+    "menus": []
+   },
+   "primeiraTarefa": [
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 128,
+     "alturaVisivelPx": 62,
+     "estado": "visivel"
+    },
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 467,
+     "alturaVisivelPx": 141,
+     "estado": "visivel"
+    }
+   ],
+   "extremos": {
+    "amostras": 12,
+    "porTipo": {
+     "nome": 9,
+     "menu": 3
+    },
+    "cortes": 0,
+    "rolagemExtraPx": 0,
+    "perdasMenu": []
+   }
+  },
+  "celular": {
+   "fontes": [
+    "Figtree",
+    "Space"
+   ],
+   "tamanhosDeFonte": [
+    12,
+    12.16,
+    12.48,
+    12.8,
+    12.96,
+    13.44,
+    13.6,
+    13.92,
+    14.08,
+    14.24,
+    14.72,
+    15.2,
+    16,
+    16.32,
+    16.96,
+    18.4,
+    19.68,
+    19.84,
+    22.08,
+    22.4,
+    25.1625,
+    29.12,
+    41.25
+   ],
+   "palavrasNaDobra": 90,
+   "raios": {
+    "40px": 1,
+    "50%": 10,
+    "31px": 1,
+    "26px": 3,
+    "24px": 1
+   },
+   "sombras": 1,
+   "camadasFixasPx": 70,
+   "alvos": 8,
+   "espacoUtil": {
+    "conteudoPct": 91,
+    "cabecalhoPx": 0,
+    "rodapePx": 69,
+    "menus": []
+   },
+   "primeiraTarefa": [
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 100,
+     "alturaVisivelPx": 45,
+     "estado": "visivel"
+    },
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 353,
+     "alturaVisivelPx": 85,
+     "estado": "visivel"
+    }
+   ],
+   "bytes": 103308,
+   "extremos": {
+    "amostras": 12,
+    "porTipo": {
+     "nome": 9,
+     "menu": 3
+    },
+    "cortes": 0,
+    "rolagemExtraPx": 0,
+    "perdasMenu": []
+   }
+  },
+  "celular-curto": {
+   "fontes": [
+    "Figtree",
+    "Space"
+   ],
+   "tamanhosDeFonte": [
+    12,
+    12.16,
+    12.48,
+    12.8,
+    12.96,
+    13.44,
+    13.6,
+    13.92,
+    14.08,
+    14.24,
+    14.72,
+    15.2,
+    16,
+    16.32,
+    16.96,
+    18.4,
+    19.68,
+    19.84,
+    22.08,
+    22.4,
+    24.7599,
+    29.12,
+    40.59
+   ],
+   "palavrasNaDobra": 67,
+   "raios": {
+    "40px": 1,
+    "50%": 10,
+    "31px": 1,
+    "26px": 3,
+    "24px": 1
+   },
+   "sombras": 1,
+   "camadasFixasPx": 70,
+   "alvos": 8,
+   "espacoUtil": {
+    "conteudoPct": 90,
+    "cabecalhoPx": 0,
+    "rodapePx": 69,
+    "menus": []
+   },
+   "primeiraTarefa": [
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 100,
+     "alturaVisivelPx": 45,
+     "estado": "visivel"
+    },
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 352,
+     "alturaVisivelPx": 85,
+     "estado": "visivel"
+    }
+   ],
+   "extremos": {
+    "amostras": 12,
+    "porTipo": {
+     "nome": 9,
+     "menu": 3
+    },
+    "cortes": 0,
+    "rolagemExtraPx": 0,
+    "perdasMenu": []
+   }
+  },
+  "zoom": {
+   "fontes": [
+    "Figtree",
+    "Space"
+   ],
+   "tamanhosDeFonte": [
+    12,
+    12.16,
+    12.48,
+    12.8,
+    12.96,
+    13.44,
+    13.6,
+    13.92,
+    14.08,
+    14.24,
+    14.72,
+    15.2,
+    16,
+    16.32,
+    16.96,
+    17.92,
+    18.4,
+    19.68,
+    21.472,
+    22.08,
+    22.4,
+    29.12,
+    35.2
+   ],
+   "palavrasNaDobra": 27,
+   "raios": {
+    "40px": 1,
+    "50%": 9,
+    "31px": 1,
+    "26px": 3,
+    "24px": 1
+   },
+   "sombras": 0,
+   "camadasFixasPx": 0,
+   "alvos": 8,
+   "espacoUtil": {
+    "conteudoPct": 100,
+    "cabecalhoPx": 0,
+    "rodapePx": 0,
+    "menus": []
+   },
+   "primeiraTarefa": [
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 100,
+     "alturaVisivelPx": 39,
+     "estado": "visivel"
+    },
+    {
+     "tipo": "resultado",
+     "origem": "marcacao",
+     "topoPx": 346,
+     "alturaVisivelPx": 0,
+     "estado": "fora"
+    }
+   ],
+   "extremos": {
+    "amostras": 12,
+    "porTipo": {
+     "nome": 9,
+     "menu": 3
+    },
+    "cortes": 0,
+    "rolagemExtraPx": 0,
+    "perdasMenu": []
+   }
+  }
+ },
+ "cobertura": {
+  "links": {
+   "encontrados": 0,
+   "consultados": 0,
+   "quebrados": 0,
+   "inconclusivos": 0,
+   "exemplosInconclusivos": []
+  }
+ }
+}

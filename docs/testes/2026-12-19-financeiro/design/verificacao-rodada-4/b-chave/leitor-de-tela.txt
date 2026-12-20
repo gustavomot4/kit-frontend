@@ -1,0 +1,14 @@
+link: Pular para o conteúdo
+main: (sem nome)
+  link: lastro
+  button: Novo lançamento
+  heading: Aluguel do estúdio
+  navigation: Principal
+    link: Visão geral
+    link: Movimentações
+    link: Contas
+  heading: Na sequência
+  link: Ver contas
+  heading: Saldo previsto em 31 dez.
+  heading: Já aconteceu
+  link: Ver extrato

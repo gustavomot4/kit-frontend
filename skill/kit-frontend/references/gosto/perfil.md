@@ -1,6 +1,7 @@
+<!-- prompt-unico:inicio -->
 # Perfil de gosto do dono do kit
 
-Tirado das mensagens que ele escreveu ao aprovar ou reprovar telas e indicar referências, de agosto a novembro de 2026. Cada regra traz a frase e a data. Prevalece sobre `references/padroes/` e `estilos/`, e perde para o piso de `references/qualidade/acessibilidade.md`, para o `DESIGN.md` aprovado no projeto e para um pedido explícito na conversa.
+Tirado das mensagens que ele escreveu ao aprovar ou reprovar telas e indicar referências, de agosto a dezembro de 2026. Cada regra traz a frase e a data. Prevalece sobre `references/padroes/` e `estilos/`, e perde para o piso de `references/qualidade/acessibilidade.md`, para o `DESIGN.md` aprovado no projeto e para um pedido explícito na conversa.
 
 Em uma frase: **em tela de trabalho, limpo e direto como a Apple e familiar como o WhatsApp e o Uber; em tela de marca, impacto como Nubank e Valorant. Sempre com cara própria, e sem nada que pareça feito por IA.**
 
@@ -33,6 +34,9 @@ As regras marcadas com `[script]` são checadas por `scripts/verificar.mjs`. As 
 | G21 | **Tema escuro só com estudo.** Nunca inverta cores. Siga `references/padroes/tema-escuro.md` e mostre ideias antes de aplicar. | "esse modo escuro está muito feio"; "faça um estudo com outros do mercado" (09/10) |
 | G22 | **Emoção quando o produto pede.** Em jogo e entretenimento, animação, som e imagem são o produto. Só de bater o olho a pessoa sabe o que é. | "sinto que falta emoção" (20/08) |
 | G23 | **Para todos, de verdade.** Libras, pouca leitura, daltonismo e baixa visão são requisito de produto, e não podem custar a identidade. Liste quem usa em `publicos:` e siga `references/qualidade/publicos.md`. `[script]` | "com acessibilidades (libras, leitura, daltonismos, pessoas com pouca leitura, pessoas com pouca visibilidade etc...) para todos, bonito, intuitivo" (30/10) |
+| G24 | **Trabalho também precisa encantar.** No teste financeiro, ele pediu cores vivas, desenhos, imagens e ícones para dar sentimento e personalidade às telas. Aplique esse repertório conforme a tarefa e avalie a beleza das propostas junto da facilidade de uso. | "essas paginas bem sem graça, não da um sentimento não encanta os olhos é uma tela sem sal uma tela nota 5"; "telas diferenciadas e bonitas com cores vivas essas cores que voce utilizou são bem mortas"; "adiconar icones desenhos imagens utilizar de bibliotecas" (19/12/2026, teste financeiro Lastro) |
+| G25 | **A expressão precisa ter intenção.** Construa cores por relação e papel, guie o olhar para a tarefa, use sinais reconhecíveis e ajuda contextual. A escolha deve considerar as necessidades do público e padrões estudados. | "teoria das cores, não apenas jogar as cores de qualquer jeito"; "parece que as coisas estão apenas jogadas"; "veja esses estudos da mente humana"; "o sistemas deve ter hint, icones reconheciveis, deixar em destaque aquilo que realmente importa" (19/12/2026, segunda rodada Lastro) |
+| G26 | **A marca acompanha o uso.** No teste Lastro, ele pediu mais presença de cor e um estilo jovem e atual. Explore outra organização se a tela voltar à grade de caixas genéricas depois do destaque. Verifique navegação, dados e ação sem o logo nem o primeiro bloco. | "o kit utiliza pouco das cores do sistema utiliza pouco da identidadade visual" e "parece muito quadrado parece algo mais datado, não parece algo mais moderno e jovem" (19/12/2026, terceira rodada Lastro) |
 
 ## Como ele decide
 
@@ -42,6 +46,9 @@ As regras marcadas com `[script]` são checadas por `scripts/verificar.mjs`. As 
 - **Decide com a equipe e o cliente.** Entregue as imagens num formato fácil de repassar (PDF ou página). Um pedido do cliente pode vetar parte da proposta: a agenda em grade, com horas num eixo e dias no outro, foi exigência.
 - **Testa de verdade e volta com lista.** Quando ele reclama de uma tela, verifique todas: "tem várias páginas com esse mesmo problema".
 - **Pede prova.** Diga o que rodou, com o resultado real, e o que não foi verificado.
+
+Nas calibrações, a composição familiar funcionou com públicos leigos e a identidade própria com outros negócios. A escolha é contextual. Ele rejeitou índigo/lilás padrão, temas escuros por inversão, painel genérico de cartões iguais, excesso de informações e marca dentro de quadrado. Os registros completos, referências citadas e hipóteses estão neste arquivo no repositório.
+<!-- prompt-unico:fim -->
 
 ## Calibração por imagem
 

@@ -6,7 +6,7 @@
 ## Regra
 
 - **Peça só o necessário.** Obrigatório é o que a regra de negócio exige. Marque os **opcionais** com "(opcional)"; não use asterisco quando a maioria é obrigatória.
-- **Rótulo visível acima do campo.** Dica de uma frase abaixo do rótulo. Placeholder só como exemplo de formato.
+- **Rótulo visível acima do campo.** Dica curta quando houver uma dúvida concreta sobre formato, origem ou efeito. Associe a dica ao campo com `aria-describedby`; mantenha instrução essencial visível. Placeholder só como exemplo de formato. Veja `atencao-e-ajuda.md` (DWP, orientação de hint text lida em 19/12/2026).
 - **Preencha pela pessoa.** CEP preenche o endereço, com foco indo para o número; se a busca falhar, os campos ficam livres. `autocomplete` e `inputmode` em todo campo. Comece do contexto da tela de origem. (G15)
 - **Tamanho do campo sugere o tamanho da resposta.** Largura limitada e formulário centralizado na área útil. (G08)
 - **Progresso compacto.** Em tela estreita, mostre o campo atual junto de “Etapa 1 de 4” e abra a lista sob demanda. Em tela larga, experimente etapas laterais. Mantenha o foco ao voltar. [Observação do 1Extra, 16/12/2026](primeira-tarefa.md).

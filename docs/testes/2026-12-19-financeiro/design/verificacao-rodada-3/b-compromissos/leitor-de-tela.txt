@@ -1,0 +1,17 @@
+link: Pular para o conteúdo
+main: (sem nome)
+  heading: O que vence a seguir
+  button: Novo lançamento
+  heading: Agenda de caixa
+  link: Ver contas
+  heading: Saldo disponível hoje
+  heading: Entrou mais do que saiu
+  heading: Últimos lançamentos
+  link: Ver movimentações
+  table: Movimentações recentes
+complementary: (sem nome)
+  link: lastro
+  navigation: Navegação principal
+    link: Visão geral
+    link: Movimentações
+    link: Contas

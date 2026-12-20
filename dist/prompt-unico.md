@@ -49,6 +49,8 @@ Estas regras moram em `references/`, mas valem já nas três direções. Deixá-
 
 Crie `PRODUTO.md` a partir de `assets/modelos/produto.md`. Aproveite o código e os documentos. Faça até 5 perguntas que mudem decisões de tela, com uma recomendação por pergunta. Preencha `publicos:` seguindo `references/qualidade/publicos.md`.
 
+Registre o contexto cognitivo, a familiaridade, os riscos e a prioridade da tarefa. Aplique `references/padroes/atencao-e-ajuda.md`.
+
 ### 2. Marca: portão
 
 Defina a mensagem antes do visual. Use `assets/modelos/marca.md` e `references/marca/criar-marca.md`. Registre hipóteses sobre personas e o que cada decisão de marca muda na tela. Confira com `scripts/conferir-marca.mjs`. Com marca existente, peça o logo e as cores originais. Para começar do zero, siga "Quando a pessoa não tem nada" na referência.
@@ -62,6 +64,9 @@ Sem código de produção antes da escolha. Cada direção expressa o `MARCA.md`
 - **Antes de qualquer referência,** escreva a primeira ideia em `design/direcoes/primeira-ideia.md`. Depois, `design/direcoes/ideias.md` (modelo em `assets/modelos/ideias.md`): duas referências de fora do setor medidas com `scripts/medir-referencia.mjs` e os três conceitos, no máximo um vindo da primeira ideia. Não recomende nada ainda.
 - Nas referências, ligue sinal visual, mensagem percebida, regra de sistema e aplicação no produto (`references/marca/criatividade.md`). Separe observação de interpretação.
 - Explore a composição a partir da tarefa e dos objetos do domínio com `references/marca/composicao.md`. Compare entrada, prioridade, agrupamento e detalhe usando os mesmos dados. A identidade deve continuar nos estados e no celular. As lições contextualizadas do Hydra estão em `references/marca/aprendizado-hydra.md`.
+- Defina o sentimento e o recurso visual que cada direção transmite, inclusive a proporção de cor viva e imagem, desenho ou iconografia conforme `references/marca/criatividade.md`. Revise as imagens pela beleza, pela identidade e pela tarefa, também em telas de trabalho (G24).
+- Antes de desenhar, defina a ordem de atenção e os papéis cromáticos, os sinais reconhecíveis e a ajuda de cada direção. Use `references/marca/cores.md` e `references/padroes/atencao-e-ajuda.md` (G25).
+- Teste a continuidade da marca (G26) como em `references/marca/identidade-no-uso.md`. Examine a tela sem o destaque. Se restar a mesma grade genérica, mude a composição e leve a linguagem visual aos dados, controles e navegação. Compare com a rodada anterior quando houver.
 - Em `design/direcoes/`: a tela mais usada do produto (num site, a home), com os mesmos dados, em três arquivos HTML estáticos que diferem em ideia, tipografia, composição e cor. Título, imagem e ordem das seções são de cada direção. Cada um com o próprio CSS, sem gerador nem folha comum, e sem sacola, diálogo ou filtro funcionando. Gere cada paleta com `scripts/paleta.mjs`. Sem fonte definida, escolha com `references/recursos/fontes.md`.
 - Com marca existente, use o logo real e faça ao menos uma direção partir de como ela aparece hoje. Sem o arquivo, escreva o nome em texto: não desenhe um substituto.
 - Rode `scripts/comparar-direcoes.mjs design/direcoes` e refaça as quase iguais. Rode a verificação nas três e corrija as falhas. Olhe a página inteira de cada uma, até o fim.
@@ -161,7 +166,7 @@ Curto, com imagem. Nesta ordem:
 
 # Perfil de gosto do dono do kit
 
-Tirado das mensagens que ele escreveu ao aprovar ou reprovar telas e indicar referências, de agosto a novembro de 2026. Cada regra traz a frase e a data. Prevalece sobre `references/padroes/` e `estilos/`, e perde para o piso de `references/qualidade/acessibilidade.md`, para o `DESIGN.md` aprovado no projeto e para um pedido explícito na conversa.
+Tirado das mensagens que ele escreveu ao aprovar ou reprovar telas e indicar referências, de agosto a dezembro de 2026. Cada regra traz a frase e a data. Prevalece sobre `references/padroes/` e `estilos/`, e perde para o piso de `references/qualidade/acessibilidade.md`, para o `DESIGN.md` aprovado no projeto e para um pedido explícito na conversa.
 
 Em uma frase: **em tela de trabalho, limpo e direto como a Apple e familiar como o WhatsApp e o Uber; em tela de marca, impacto como Nubank e Valorant. Sempre com cara própria, e sem nada que pareça feito por IA.**
 
@@ -194,6 +199,9 @@ As regras marcadas com `[script]` são checadas por `scripts/verificar.mjs`. As 
 | G21 | **Tema escuro só com estudo.** Nunca inverta cores. Siga `references/padroes/tema-escuro.md` e mostre ideias antes de aplicar. | "esse modo escuro está muito feio"; "faça um estudo com outros do mercado" (09/10) |
 | G22 | **Emoção quando o produto pede.** Em jogo e entretenimento, animação, som e imagem são o produto. Só de bater o olho a pessoa sabe o que é. | "sinto que falta emoção" (20/08) |
 | G23 | **Para todos, de verdade.** Libras, pouca leitura, daltonismo e baixa visão são requisito de produto, e não podem custar a identidade. Liste quem usa em `publicos:` e siga `references/qualidade/publicos.md`. `[script]` | "com acessibilidades (libras, leitura, daltonismos, pessoas com pouca leitura, pessoas com pouca visibilidade etc...) para todos, bonito, intuitivo" (30/10) |
+| G24 | **Trabalho também precisa encantar.** No teste financeiro, ele pediu cores vivas, desenhos, imagens e ícones para dar sentimento e personalidade às telas. Aplique esse repertório conforme a tarefa e avalie a beleza das propostas junto da facilidade de uso. | "essas paginas bem sem graça, não da um sentimento não encanta os olhos é uma tela sem sal uma tela nota 5"; "telas diferenciadas e bonitas com cores vivas essas cores que voce utilizou são bem mortas"; "adiconar icones desenhos imagens utilizar de bibliotecas" (19/12/2026, teste financeiro Lastro) |
+| G25 | **A expressão precisa ter intenção.** Construa cores por relação e papel, guie o olhar para a tarefa, use sinais reconhecíveis e ajuda contextual. A escolha deve considerar as necessidades do público e padrões estudados. | "teoria das cores, não apenas jogar as cores de qualquer jeito"; "parece que as coisas estão apenas jogadas"; "veja esses estudos da mente humana"; "o sistemas deve ter hint, icones reconheciveis, deixar em destaque aquilo que realmente importa" (19/12/2026, segunda rodada Lastro) |
+| G26 | **A marca acompanha o uso.** No teste Lastro, ele pediu mais presença de cor e um estilo jovem e atual. Explore outra organização se a tela voltar à grade de caixas genéricas depois do destaque. Verifique navegação, dados e ação sem o logo nem o primeiro bloco. | "o kit utiliza pouco das cores do sistema utiliza pouco da identidadade visual" e "parece muito quadrado parece algo mais datado, não parece algo mais moderno e jovem" (19/12/2026, terceira rodada Lastro) |
 
 ## Como ele decide
 
@@ -204,62 +212,7 @@ As regras marcadas com `[script]` são checadas por `scripts/verificar.mjs`. As 
 - **Testa de verdade e volta com lista.** Quando ele reclama de uma tela, verifique todas: "tem várias páginas com esse mesmo problema".
 - **Pede prova.** Diga o que rodou, com o resultado real, e o que não foi verificado.
 
-## Calibração por imagem
-
-Escolhas feitas olhando telas lado a lado. Cada linha é um sinal, não uma regra: vira regra quando se repete em outro produto.
-
-| Data | Tela e opções | Escolha | O que sugere |
-| --- | --- | --- | --- |
-| 30/10/2026 | Tela Hoje de uma barbearia fictícia. A: lista como a de conversas. B: o salão por cadeira, com a listra do poste. C: cartaz com o próximo cliente | **B** | Prefere a tela organizada por algo real do negócio a uma lista genérica. Aceita tipografia com caráter e cantos retos num sistema de trabalho, quando têm função |
-
-| 30/10/2026 | Tela principal de uma marmitaria fictícia: uma tela feita por agente sem o kit contra três direções feitas com ele | **A, lista e detalhe, a mais familiar** | Para uma dona que não entende de tecnologia, prefere o formato que ela já conhece, sem painel de indicadores e com pouco texto |
-| 01/11/2026 | Site de uma oficina de bairro, em teste do kit. A: conversa de WhatsApp. B: ordem de serviço. C: luzes do painel | **A, a conversa** | De novo o formato familiar para público leigo. Os dois agentes da escolha cega apontaram a B |
-
-Nas três vezes ele só deu a escolha, sem motivo: a coluna da direita é leitura do agente. Na primeira, a prancha recomendava a B, o que pode ter pesado. Na segunda, a prancha dizia qual tela vinha do kit, que é dele, e não recomendava nenhuma.
-
-Hipótese a confirmar: a escolha muda com o público. Quanto menos familiaridade de quem usa, mais pesa o formato conhecido. A clínica aponta para o mesmo lado: em 28/10, o grupo preferiu a proposta "conversa". A oficina também, e mostra que a escolha cega não prevê o dono: use a crítica dos avaliadores, não só o voto.
-
-## Referências que ele cita
-
-| Referência | O que aproveitar | Contexto |
-| --- | --- | --- |
-| Apple | Limpeza, hierarquia, poucos elementos, tom claro | Pedido em 02/09 e origem do `base-design-system` |
-| WhatsApp, Instagram | Lista de conversas, familiaridade | Público leigo |
-| Uber, 99, iFood, GetNinjas | Fluxo direto, uma decisão por vez, escolha por cartões | População com níveis variados de letramento |
-| EA FC | Menus com impacto, animação, imagem | Só para jogo |
-| Nubank, C6, Itaú, 99, iFood Parceiros | Título enorme, cor de marca em área grande, foto real, um campo na primeira dobra | Citados em 30/10 como os que gosta, para criatividade |
-| Valorant, Fortnite, Epic Store | Arte dominante, tipografia de impacto, escuro com cor forte | Citados em 30/10, para criatividade |
-| Hyper3D, CozyGPU, Cequence | Produto em ação, ilustração própria, diagrama | Citados em 30/10, para criatividade |
-
-Como aplicar essas referências está em `references/marca/criatividade.md`. Ele citou os sites sem dizer do que gosta em cada um: o "o que aproveitar" dessas três linhas é leitura do agente.
-
-## Referências indicadas em 01/11/2026
-
-McDonald’s, Burger King, Canva, Globoplay, Netflix Brasil, Mercado Livre e Inter. Links e análise em `references/marca/criatividade.md`.
-
-> "site que eu acho bonito e o kit deveria pegar inspirações neles, para entender como essas marcas construa sua identidade visual e como elas transmite isso e como elas construem o seus sistemas" — dono do kit, 01/11/2026, nesta conversa.
-
-Pedido confirmado: estudar identidade, sua transmissão e construção de sistemas. Ele não escolheu cor, fonte, tema ou detalhe de cada site. As interpretações do estudo são do agente e dependem da marca e do público do projeto; não ampliam automaticamente G05 ou G22.
-
-## Já reprovado
-
-- Paleta índigo e lilás padrão do Tailwind (`#6366f1`, `#a5b4fc`, `#c7d2fe`): "muita cara de IA".
-- Tema escuro por inversão de cores.
-- Barra lateral escura com turquesa e cartões brancos iguais: o painel administrativo genérico.
-- Tela densa, cansativa, com muita informação ao mesmo tempo.
-- Marca dentro de quadrado colorido.
-
-## Ainda sem resposta: pergunte uma vez e registre aqui
-
-1. Há fontes que ele prefere ou detesta?
-2. Tema escuro é desejado por padrão ou só quando o produto pedir?
-3. Quanto de expressão ele aceita num sistema de trabalho? Em 30/10 escolheu a mais própria numa barbearia e a mais familiar numa marmitaria. Falta entender o que decide.
-4. Do que exatamente ele gosta em cada site citado em 30/10? Mostre `references/marca/criatividade.md` e peça para ele marcar o que acertou e o que errou.
-
-## Como este arquivo cresce
-
-Correção recebida em projeto vai para `design/correcoes.md` (ver `SKILL.md`, etapa 8). O comando `kit coletar` junta as correções em `references/gosto/correcoes-coletadas.md`. Quando a mesma correção aparece em dois projetos, ela vira regra aqui.
-
+Nas calibrações, a composição familiar funcionou com públicos leigos e a identidade própria com outros negócios. A escolha é contextual. Ele rejeitou índigo/lilás padrão, temas escuros por inversão, painel genérico de cartões iguais, excesso de informações e marca dentro de quadrado. Os registros completos, referências citadas e hipóteses estão neste arquivo no repositório.
 
 ---
 
@@ -374,6 +327,14 @@ Parta da tarefa, do objeto reconhecível do domínio, da decisão e da próxima 
 | Como o produto fica no meu contexto? | Produto em uso com escolhas e resultado próximos |
 
 Compare entrada, prioridade, agrupamento e detalhe com os mesmos dados. Num portal, explore consulta, guia por tarefa ou exemplo anotado. Dê função a tipografia, imagem, forma, cor e movimento. Reduza repetição preservando letra e alvos. Confira celular, conteúdo longo e estados. Registre hipóteses.
+
+---
+
+<!-- references/marca/cores.md -->
+
+# Teoria da cor na interface
+
+Parta do sentimento, da tarefa e dos papéis da cor. Use OKLCH para relacionar luminosidade, croma e matiz. Uma família tonal cria continuidade; matizes vizinhos, complementares ou divididos são hipóteses para a composição. Gere opções com `scripts/paleta.mjs "#cor" --harmonia analoga` e decida olhando a aplicação real. Mantenha cor de ação, superfícies, acentos, foco, situações e séries com funções explícitas e pares de contraste. Registre onde a cor aparece, a relação com as outras e o que ela ajuda a perceber. Teste conjuntos, escala de cinza, texto ampliado e primeira dobra. Nenhuma combinação matemática garante atração nem a mesma reação em todos os públicos.
 
 ---
 
@@ -530,6 +491,16 @@ Nas referências, registre sinal observado, mensagem percebida, regra aproveitá
 
 Use o repertório de composição e o estudo do Hydra. Compare direções com a mesma tarefa e conteúdo. Confira detalhe, estados e celular. Contraste, foco, teclado e redução de movimento acompanham a expressão.
 
+Trabalho também precisa encantar (G24). Defina o sentimento de cada direção, teste cor viva em área relevante e explore imagem, desenho, ícones ou bibliotecas pertinentes ao domínio. Julgue a aparência e a identidade separadamente da facilidade de uso. A captura aprovada precisa sustentar as três dimensões.
+
+---
+
+<!-- references/marca/identidade-no-uso.md -->
+
+# Identidade durante o uso
+
+Defina como a marca se reconhece em uma área grande, no ritmo de uma lista e em um detalhe de interação. Varie a intensidade conforme a tarefa. Antes de escolher, cubra o logo e o maior destaque. Examine o restante em computador e celular. Se a identidade sumir, altere agrupamento, silhueta, escala e uso das cores. Experimente uma composição sem caixas individuais. Um sistema jovem pode ter dados precisos e superfícies tranquilas. Julgue a linguagem com o público e a tarefa, sem fórmulas de idade, raio ou saturação.
+
 ---
 
 <!-- references/marca/identidade.md -->
@@ -554,7 +525,9 @@ Parta de `MARCA.md` (`references/marca/criar-marca.md`): cada direção é uma f
 | Composição | Grade, densidade, alinhamento e o que é herói | Dá para distinguir da grade de cartões padrão? |
 | Elemento-assinatura | Um tratamento reconhecível que ajuda a tarefa | Que prioridade, relação ou diferença ele ajuda a perceber? |
 | Voz | Como o produto fala: 3 frases reais de botão, vazio e erro | Soa como pessoa do setor, não como anúncio |
-| Imagem | Foto, ilustração ou nenhuma, e com qual tratamento | Sem imagem de banco nem blob decorativo |
+| Imagem e iconografia | Foto, ilustração, render, diagrama ou ícones, com função, estilo e ligação ao sentimento | O recurso desperta a personalidade e ajuda a reconhecer o produto? Confira no celular. |
+
+Para ligar as partes, use o [teste de continuidade](identidade-no-uso.md) na abertura, no miolo e no fim da página. Se uma tela precisa de mais personalidade, comece pelos elementos que a pessoa encontra todo dia.
 
 ## Exemplos de elemento-assinatura
 
@@ -578,7 +551,7 @@ Explore as possibilidades de [composicao.md](composicao.md). No [Hydra](aprendiz
    Com marca existente, ao menos uma direção parte de como ela aparece hoje: o mesmo fundo, as mesmas cores, o nome na mesma forma. Claro por padrão (G05) não dispensa mostrar essa opção.
 
    Nem sempre a mais própria vence: o dono escolheu a B numa barbearia e a A numa marmitaria cuja dona não entende de tecnologia. A direção A também precisa de decisão própria: familiar não pode virar genérica.
-4. **Derive os tokens do conceito** e escreva uma linha do porquê de cada escolha. Se a justificativa serve para qualquer produto, ela não vale. Registre também o que se repete nos componentes e o que varia por superfície, como em `references/marca/criatividade.md`.
+4. **Derive os tokens do conceito** e escreva uma linha do porquê de cada escolha. Se a justificativa serve para qualquer produto, ela não vale. Planeje também o sentimento, a ênfase de cor e os recursos gráficos de cada direção, inclusive onde usar imagem ou biblioteca. Registre o que se repete nos componentes e o que varia por superfície, como em `references/marca/criatividade.md`.
 5. **Revise contra `references/marca/anti-generico.md`.** Troque toda escolha que caiu num padrão e diga o que trocou.
 6. **Aplique à mesma tela real, com os mesmos dados.** A tela mais usada do produto, não a home nem o login. Num site institucional ou landing, a home é essa tela. Dados fictícios realistas, nomes brasileiros, um caso difícil (nome longo, lista cheia). O mesmo título sobre as mesmas seções é uma ideia só, com outra pele.
 
@@ -659,6 +632,14 @@ Receitas completas em `estilos/sistema-clinica-conversa/` e `estilos/sistema-ges
 
 ---
 
+<!-- references/padroes/atencao-e-ajuda.md -->
+
+# Atenção, reconhecimento e ajuda contextual
+
+Antes de desenhar, registre quem usa, conhecimento do domínio, frequência, aparelho, risco e a tarefa que precisa concluir. Planeje o que a pessoa vê primeiro, identifica a seguir e aciona. Use hierarquia de cor, escala, peso, espaço e agrupamento em conjunto. Rótulos e ícones familiares eliminam adivinhação; preserve contexto, memória e estado. Ajuda curta no ponto de dúvida, com `aria-describedby` quando associada a campos. Informações essenciais visíveis; tooltip só para apoio com teclado/toque quando apropriado. Detalhe e ações avançadas sob demanda. Valide pelo percurso e pela interpretação dos ícones com gente do público quando possível.
+
+---
+
 <!-- references/padroes/conversa-e-area-de-trabalho.md -->
 
 # Conversa, área de trabalho e revisão
@@ -730,7 +711,7 @@ Mesma casca, título que explica e "Voltar para o início". Sem código 403 nem 
 ## Regra
 
 - **Peça só o necessário.** Obrigatório é o que a regra de negócio exige. Marque os **opcionais** com "(opcional)"; não use asterisco quando a maioria é obrigatória.
-- **Rótulo visível acima do campo.** Dica de uma frase abaixo do rótulo. Placeholder só como exemplo de formato.
+- **Rótulo visível acima do campo.** Dica curta quando houver uma dúvida concreta sobre formato, origem ou efeito. Associe a dica ao campo com `aria-describedby`; mantenha instrução essencial visível. Placeholder só como exemplo de formato. Veja `atencao-e-ajuda.md` (DWP, orientação de hint text lida em 19/12/2026).
 - **Preencha pela pessoa.** CEP preenche o endereço, com foco indo para o número; se a busca falhar, os campos ficam livres. `autocomplete` e `inputmode` em todo campo. Comece do contexto da tela de origem. (G15)
 - **Tamanho do campo sugere o tamanho da resposta.** Largura limitada e formulário centralizado na área útil. (G08)
 - **Progresso compacto.** Em tela estreita, mostre o campo atual junto de “Etapa 1 de 4” e abra a lista sob demanda. Em tela larga, experimente etapas laterais. Mantenha o foco ao voltar. [Observação do 1Extra, 16/12/2026](primeira-tarefa.md).
@@ -907,11 +888,14 @@ Em altura de até 480px (celular deitado, zoom alto), tudo o que é fixo passa a
 
 ## Regra
 
+Observação do ensaio Lastro de 19/12/2026. Um saldo expressivo pode esconder uma sequência de retângulos iguais. Experimente compor resumo e pendências sobre uma área contínua, deixando o alinhamento organizar o extrato. Confira [a identidade depois da abertura](../marca/identidade-no-uso.md).
+
 - **Responda a uma pergunta.** Antes de desenhar, escreva qual decisão a pessoa toma ao abrir. "Quem vem agora?" muda o layout inteiro em relação a "Quanto faturei?".
 - **Herói é o que muda os próximos minutos**, não o número mais impressionante. Ele fica no topo, sem precisar de cartão.
 - **Só o que vira ação.** Para cada indicador, escreva a ação que ele dispara. Sem ação, sai. Até 4 indicadores por visão.
 - **Indicador:** rótulo, número e uma comparação quando houver, com o período explícito. A definição fica a um toque de distância; não vira parágrafo no cartão. Conflito conhecido: o `sistema-gestao` manda escrever a definição no cartão, o que já gerou reclamação de excesso de texto. Prevalece esta regra.
 - **Pendências com atalho:** "23 sem confirmação" abre a lista já filtrada.
+- **Resumo, causa, detalhe.** Mostre o que muda a decisão, indique de onde vem o dado e permita aprofundar ou filtrar mantendo o mesmo período e contexto. Se o valor tem definição ambígua, dê uma explicação contextual curta (`atencao-e-ajuda.md`).
 - **Sem repetir** o mesmo dado em cartão, gráfico e tabela.
 - **Desconhecido não é zero.** Valor ausente aparece como ausente e fica fora da soma.
 
@@ -922,6 +906,7 @@ Em altura de até 480px (celular deitado, zoom alto), tudo o que é fixo passa a
 - Eixo começando em zero em barras. Sem 3D, sem sombra, sem linha suavizada escondendo dado.
 - Duas cores que se distinguem em tons de cinza, com posição ou padrão como segundo sinal.
 - Alternativa em tabela, pois nem todo mundo lê gráfico. Sem altura artificial para o zero.
+- Para comparar valores, prefira a mesma escala e posição ou comprimento. Para acompanhar uma evolução, explicite o tempo. Mantenha as cores de séries e estados consistentes ao aprofundar os dados. [Cleveland e McGill, 1986](https://doi.org/10.1016/S0020-7373(86)80019-0), [Carbon, paletas](https://www.carbondesignsystem.com/building-blocks/data-visualization/color-palettes).
 
 ## Fugindo do painel genérico
 
@@ -938,6 +923,8 @@ Evite a fórmula de barra escura, quatro cartões e gráfico de área. Alternati
 | Linear | Densidade sem sobrecarga: hierarquia por peso e contraste, menos separadores e ícones |
 | Stripe | Número com comparação e período claros (observação) |
 | Apple | Subtração: elementos que não servem à tarefa saem |
+| Mercury (documentação lida em 19/12/2026) | Separar saldos disponíveis e futuros, apresentar resumo com detalhe e manter escopo entre gráfico e transações. |
+| Ramp (documentação lida em 19/12/2026) | Tarefas que exigem ação no início e informações de apoio distinguíveis. |
 
 **Verifique:** `g-muito-texto`, `g-acoes-demais`, `ia-cards-iguais`. Faça o teste dos 5 segundos.
 
@@ -1227,6 +1214,8 @@ Fonte para dislexia: o estudo de Wery e Diliberto, com 12 alunos, não achou gan
 
 ## Preferências dentro do produto
 
+Além das necessidades de acessibilidade, leve em conta frequência, experiência no domínio, papel e contexto. A tarefa mais frequente muda a primeira dobra. Quem está começando pode precisar de exemplos e explicações curtas. Quem faz a mesma operação todos os dias se beneficia de controles estáveis, seleção preservada e acesso direto aos detalhes. Veja `references/padroes/atencao-e-ajuda.md` e aplique a hipótese com pessoas do público. [WAI, interface personalizada e familiar](https://www.w3.org/WAI/WCAG2/supplemental/patterns/o8p04-interface/).
+
 Em aplicativo de uso diário, ofereça temas e tamanho de letra como em `estilos/app-tarefas-acessivel`. Respeite antes o que o sistema já pede: `prefers-reduced-motion`, `prefers-contrast`, `forced-colors`, tamanho de fonte do navegador. A preferência fica salva na conta ou no aparelho.
 
 ## O que não fazer
@@ -1241,82 +1230,11 @@ Em aplicativo de uso diário, ofereça temas e tamanho de letra como em `estilos
 
 # Bibliotecas e geração de mídia
 
-Catálogo para não escrever à mão o que já existe, e para conseguir o que um agente sozinho não produz: imagem, vídeo, som e 3D. Licença e tamanho conferidos no npm em 30/10/2026, salvo marcação. Confira de novo antes de instalar.
+Use o que já existe no projeto e resolva o que for possível com HTML/CSS. Confira licença e peso antes de instalar. Use a biblioteca pelo comportamento, com aparência própria. React Aria/Radix/Ark para interação; Phosphor, Iconoir e Tabler para ícones; Fontsource para fontes locais; Motion para movimento; ECharts ou SVG para gráficos; model-viewer/Three.js para 3D. Sirva ativos locais em produção, preserve teclado, alvos e movimento reduzido. Escolha ícones pelo significado reconhecido no contexto e use rótulos quando necessário.
 
-## Regras
+## Gerar imagem, vídeo, som e 3D
 
-1. **O que o projeto já usa vem primeiro.** Só acrescente se resolver um problema real da tela.
-2. **O nativo vem antes:** CSS para transição, `<dialog>` para diálogo, `<details>` para expansível, `popover` para balão.
-3. **Antes de instalar:** `npm view <pacote> license dist.unpackedSize`. Sem licença clara, não use em produto.
-4. **Protótipo pode usar CDN.** Produção instala com versão fixa e serve do próprio projeto.
-5. **Biblioteca pronta traz a aparência pronta.** Use o comportamento e troque o visual (`references/marca/anti-generico.md`).
-6. **Movimento e 3D custam.** Respeite `prefers-reduced-motion`, ofereça alternativa estática e meça o peso num celular simples.
-
-## Código
-
-| Precisa de | Use | Pacote | Licença | Observação |
-| --- | --- | --- | --- | --- |
-| Diálogo, combobox, abas e menus acessíveis em React | React Aria Components | `react-aria-components` | Apache-2.0 | O mais completo em acessibilidade. Sem visual |
-| O mesmo, em peças separadas | Radix Primitives | `@radix-ui/react-dialog` e outros | MIT | Base do shadcn/ui |
-| O mesmo, fora do React | Ark UI | `@ark-ui/react`; há versões para outros frameworks (não conferidas) | MIT | Sem visual |
-| Ícones com personalidade | Phosphor | `@phosphor-icons/web` | MIT | Seis pesos, inclusive duotone |
-| Ícones de traço | Iconoir, Tabler | `iconoir`, `@tabler/icons-webfont` | MIT; a Tabler não declara no npm: confira | Boas opções ao Lucide |
-| Ícones padrão de gerador | Lucide | `lucide` | ISC | Serve, mas é a escolha de inércia. Decida |
-| Fonte servida pelo projeto | Fontsource | `@fontsource-variable/<familia>` | A da fonte: confira | Sem CDN em produção, por causa da LGPD. Qual escolher: `references/recursos/fontes.md` |
-| Gerar paleta com contraste | `scripts/paleta.mjs` | Nenhum | Do kit | Parte de uma cor e calcula todos os pares |
-| Logotipo em curvas | `scripts/logotipo.py`, com fonttools; em JavaScript, opentype.js | `fonttools` (pip), `opentype.js` | fonttools: MIT, por conhecimento geral; opentype.js: MIT | `logotipo.py` aplica o kerning da fonte: confira no olho |
-| Reduzir fonte a um subconjunto | pyftsubset, subset-font | `fonttools` (pip), `subset-font` | subset-font: BSD-3-Clause | Fonte com subconjunto latino pesa bem menos |
-| Animação de interface | Motion | `motion` | MIT | Para o que CSS não resolve |
-| Animação com linha do tempo e rolagem | GSAP | `gsap` | Licença própria, gratuita, não é de código aberto: leia | Para peças de marca |
-| Animação feita em ferramenta | dotLottie, Rive | `@lottiefiles/dotlottie-web`, `@rive-app/canvas` | MIT | Pedem um arquivo de animação. A Hyper3D carrega Rive |
-| Carrossel | Embla, Swiper | `embla-carousel`, `swiper` | MIT | Embla é o menor. Swiper aparece em Nubank, 99 e Fortnite. Siga as regras de pausa |
-| Rolagem suavizada | Lenis | `lenis` | MIT | Evite salvo pedido: mexe na rolagem nativa e no zoom |
-| Modelo 3D numa página, com pouco código | model-viewer | `@google/model-viewer` | Apache-2.0 | Tem `alt` e carrega `.glb`. Comece por ele |
-| Cena 3D sob medida | Three.js | `three` | MIT | Peso alto; exija versão estática |
-| Cena feita em editor visual | Spline | `@splinetool/viewer` | Sem licença no npm: leia os termos | Conveniente, com dependência do serviço |
-| Gráfico completo | ECharts | `echarts` | Apache-2.0 | Grande; importe só os módulos usados |
-| Gráfico sob medida em React | visx | `@visx/visx` | MIT | Peças de baixo nível |
-| Gráfico simples | SVG à mão | Nenhum | Nenhuma | Costuma bastar e pesa quase nada |
-| Conversão e cálculo de cor | culori | `culori` | MIT | OKLCH para sRGB, usado para gerar paletas |
-| Escalas de cor prontas | Radix Colors | `@radix-ui/colors` | MIT | Use a lógica; os valores prontos viram padrão |
-| Varredura extra de acessibilidade | axe | `@axe-core/playwright` | MPL-2.0 | Complementa `scripts/verificar.mjs` em projeto com Playwright |
-
-## Mídia pronta
-
-Baseado em conhecimento geral, não conferido nesta rodada. Confirme a licença de cada arquivo.
-
-| Precisa de | Onde |
-| --- | --- |
-| Modelos 3D, texturas e iluminação | Poly Haven, ambientCG |
-| Modelos 3D estilizados, para jogo | Kenney |
-| Fontes | Google Fonts, Fontshare |
-| Foto | Unsplash, Pexels. Banco de imagem denuncia: é o último recurso |
-
-## Gerar imagem, vídeo, som e 3D com IA
-
-Sem imagem, a tela fica sem a principal coisa que os sites admirados têm (`references/marca/criatividade.md`). Ordem de preferência:
-
-1. Foto e material reais do negócio.
-2. Mídia gerada com um estilo único, escrito no `DESIGN.md`.
-3. Ilustração própria em SVG, feita pelo agente.
-4. Nenhuma imagem. Banco de imagem só se o resto não for possível.
-
-| Ferramenta | O que faz | Como o agente usa |
-| --- | --- | --- |
-| [CozyGPU](https://cozygpu.com/models) | Monta 12 modelos abertos (6 de imagem, 4 de vídeo, 2 de áudio) em GPU na nuvem, na conta RunPod do dono, com cobrança por segundo de uso | A página não cita API. O agente escreve os prompts em `design/midia.md` e o dono gera |
-| [Hyper3D Rodin](https://hyper3d.ai/pt) | Gera modelo 3D a partir de texto ou imagem | O site cita API e integrações, não testadas. Exporte `.glb` e mostre com `model-viewer` |
-
-Se o ambiente tiver um gerador disponível, use-o. Se não tiver, não finja: entregue `design/midia.md` (modelo em `assets/modelos/midia.md`) e um substituto do tamanho exato na tela.
-
-**Regras para o que é gerado:**
-
-- **Um estilo só.** Escreva um parágrafo de estilo no `DESIGN.md` e repita em todo prompt. Imagens sem unidade denunciam mais que nenhuma.
-- **Nada de pessoa falsa como real.** Rosto gerado não pode se passar por cliente, funcionário ou depoimento. Sem imagem de pessoa real sem autorização.
-- **Licença por modelo.** Modelos abertos têm licenças diferentes, e alguns proíbem uso comercial. Registre a licença em `design/midia.md`.
-- **Sem marca nem personagem de terceiros.**
-- **Entrega técnica:** WebP ou AVIF, `width` e `height` declarados, `alt` real, `loading="lazy"` fora da primeira dobra. Vídeo com pausa, sem som automático e com imagem estática para movimento reduzido.
-- **Confira antes de usar:** mãos, texto dentro da imagem e detalhes do setor costumam sair errados.
-
+Prefira material próprio, mídia gerada com direção artística definida, ilustração de domínio ou ausência de mídia quando não houver função. Use gerador disponível; registre estilo, fonte, limitações e prompts em `design/midia.md`. Imagem e ilustração devem conversar com a paleta, a tarefa e o público. Entregue WebP/AVIF com dimensões e alt, faça lazy loading fora da primeira dobra e confira o peso. Vídeo com pausa, 3D com alternativa estática. Não apresente um rosto gerado como cliente real.
 
 ---
 
@@ -1454,11 +1372,15 @@ components:
 
 **O que se repete:** <sinais de marca e regras compartilhadas entre navegação, conteúdo e estados.>
 
+**Continuidade da marca** — <qual forma, proporção, ritmo ou cor reconhecemos ao rolar para longe da abertura? Como se aplica à lista, seleção, ação e navegação do celular? Que partes ficam discretas de propósito?>
+
 **O que varia por superfície:** <diferenças entre marca, trabalho e tarefa curta; só as que o produto tem.>
 
 ## Colors
 
 <Papel de cada cor, onde pode e onde não pode aparecer, e o porquê da escolha.>
+
+<Intenção cromática, relação entre matizes, luminosidade e croma. Papéis de marca, superfícies, ações, foco, situações e gráficos. Par de texto ou ícone de cada superfície e como a intensidade orienta a sequência de atenção.>
 
 ## Typography
 
@@ -1502,6 +1424,7 @@ Tudo aqui afeta decisões de tela. O que não souber, marque como "não sei" e s
 - **publicos:** [] <!-- Liste os que valem, mesmo como hipótese: surdos-libras, pouca-leitura, idosos, baixa-visao, pessoas-cegas, daltonismo, dislexia, cognitivo, mobilidade. Em site público, inclua surdos-libras: a base é um botão de VLibras e português simples, sem vídeo. Ver references/qualidade/publicos.md -->
 - **superficie:** <publica ou interna>
 - **Aparelho e situação:** <celular na mão, computador o dia todo, sol, pressa, uma mão só>
+- **Frequência, conhecimento do domínio e risco:** <o que o público conhece; se usa diariamente ou ocasionalmente; onde precisa de apoio ou confirmação>
 
 ## O que precisam fazer
 - **Tarefa mais frequente:** <verbo e objeto; quantas vezes por dia>
@@ -1510,6 +1433,7 @@ Tudo aqui afeta decisões de tela. O que não souber, marque como "não sei" e s
 - **Meta de cliques para ela:** <número>
 - **Outras tarefas, em ordem:** <…>
 - **A decisão que a tela principal precisa ajudar a tomar:** <…>
+- **Ordem de atenção e ajuda:** <o que precisa perceber primeiro, depois e antes da ação; dúvidas específicas para hint ou ajuda sob demanda>
 
 ## Mundo do produto
 <Palavras, objetos, lugares e rituais do setor. É a matéria-prima da identidade.>

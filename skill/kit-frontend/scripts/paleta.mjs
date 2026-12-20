@@ -1,18 +1,21 @@
 #!/usr/bin/env node
 // Gera uma paleta completa a partir de uma cor, com todos os pares calculados pela fórmula da WCAG.
-// Uso: node paleta.mjs "#0e5f4b" [--tema claro|escuro|alto-contraste] [--evitar "#d71920,#8d0de3"] [--css]
+// Uso: node paleta.mjs "#0e5f4b" [--tema claro|escuro|alto-contraste] [--harmonia analoga|monocromatica|complementar|complementar-dividida|triadica] [--evitar "#d71920,#8d0de3"] [--css]
 // Saída: 0 todos os pares passam; 1 algum par reprova; 2 entrada inválida.
 import { lerCor, razao } from './contraste.mjs';
 
 const args = process.argv.slice(2);
 const opcao = n => { const i = args.indexOf(n); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };
+const HARMONIAS = { monocromatica: [0], analoga: [30, -30], complementar: [180], 'complementar-dividida': [150, 210], triadica: [120, 240] };
+const USO = `Uso: paleta.mjs "#0e5f4b" [--tema claro|escuro|alto-contraste] [--harmonia ${Object.keys(HARMONIAS).join('|')}] [--evitar "#d71920,#8d0de3"] [--css]`;
 const tema = opcao('--tema') || 'claro';
+const harmonia = opcao('--harmonia');
 const evitar = (opcao('--evitar') || '').split(',').map(s => s.trim()).filter(Boolean);
 const comoCss = args.includes('--css'); if (comoCss) args.splice(args.indexOf('--css'), 1);
 const estranha = args.find(a => a.startsWith('-'));
-if (estranha) { console.error(`Opção desconhecida: ${estranha}\nUso: paleta.mjs "#0e5f4b" [--tema claro|escuro|alto-contraste] [--evitar "#d71920,#8d0de3"] [--css]`); process.exit(2); }
+if (estranha) { console.error(`Opção desconhecida: ${estranha}\n${USO}`); process.exit(2); }
 const semente = args[0];
-if (!semente || !lerCor(semente) || !['claro', 'escuro', 'alto-contraste'].includes(tema)) { console.error('Uso: paleta.mjs "#0e5f4b" [--tema claro|escuro|alto-contraste] [--evitar "#d71920,#8d0de3"] [--css]'); process.exit(2); }
+if (!semente || !lerCor(semente) || !['claro', 'escuro', 'alto-contraste'].includes(tema) || (harmonia !== null && !Object.hasOwn(HARMONIAS, harmonia))) { console.error(USO); process.exit(2); }
 
 const paraLinear = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; };
 function paraOklch(rgb) {
@@ -121,6 +124,31 @@ const PARES = [
   ['on-danger', 'danger', 4.5], ...Object.keys(RETORNO).flatMap(n => [[n, `${n}-soft`, 4.5], [n, 'surface', 4.5]]),
   ['border-control', 'background', 3], ['border-control', 'surface', 3], ['focus', 'background', 3], ['focus', 'surface', 3],
 ];
+
+// Acentos exploratórios de matiz relacionado. As funções e a proporção na tela são decisões de projeto.
+if (harmonia) {
+  const minimo = alto ? 7.1 : 4.6;
+  const sentido = claro ? -1 : 1;
+  const luminosidade = claro ? .56 : alto ? .82 : .74;
+  HARMONIAS[harmonia].forEach((desvio, i) => {
+    const nome = ['secondary', 'tertiary'][i];
+    const matiz = (h + desvio + 360) % 360;
+    const croma = Math.min(s.C * (i === 0 ? .8 : .65), .17);
+    const fundoSuave = alto ? PRETO : hex(claro ? .94 : .31, Math.min(croma, .04), matiz);
+    const texto = ajustar(luminosidade, croma, matiz, c.surface, minimo, sentido);
+    c[nome] = texto;
+    c[`on-${nome}`] = claro ? BRANCO : PRETO;
+    c[`${nome}-soft`] = fundoSuave;
+    c[`on-${nome}-soft`] = ajustar(luminosidade, croma, matiz, fundoSuave, minimo, sentido);
+    // Para texto ou ícone em qualquer das superfícies base, use a de menor contraste.
+    const fundoMaisDificil = contra(texto, c.background) < contra(texto, c.surface) ? c.background : c.surface;
+    c[`${nome}-text`] = ajustar(luminosidade, croma, matiz, fundoMaisDificil, minimo, sentido);
+    PARES.push([`on-${nome}`, nome, 4.5], [`on-${nome}-soft`, `${nome}-soft`, 4.5], [`${nome}-text`, 'surface', 4.5], [`${nome}-text`, 'background', 4.5]);
+    if (croma > .05 && distancia(matiz, RETORNO.danger) < 20) notas.push(`${nome}: matiz próximo de erro. Diferencie pelo papel e por texto e forma.`);
+  });
+  if (s.C < .02 && harmonia !== 'monocromatica') notas.push('A semente é quase neutra e não tem matiz suficientemente definido para uma relação cromática perceptível. Teste uma semente colorida.');
+  notas.push(`Harmonia ${harmonia}: secondary apoia a primária; tertiary é acento localizado quando tiver função. Defina proporção, rótulos e situações na aplicação. Os pares calculados não garantem preferência estética.`);
+}
 
 if (comoCss) console.log(`:root {\n${Object.entries(c).map(([k, v]) => `  --${k}: ${v};`).join('\n')}\n}`);
 else console.log(`colors:\n${Object.entries(c).map(([k, v]) => `  ${k}: "${v}"`).join('\n')}`);
