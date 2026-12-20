@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sonda: botão de terceiro, ícone por máscara e cor só no topo</title>
+<style>
+  body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; color: #1b1b1b; background: #fff; }
+  :focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+  .pular { display: inline-block; padding: 14px; }
+  .topo { background: #e0218a; color: #fff; padding: 40px 24px 400px; }
+  .topo h1 { margin: 0; font-size: 2rem; }
+  .resto { padding: 24px; min-height: 2400px; }
+  .resto p { max-width: 60ch; }
+  .excluir { min-width: 44px; min-height: 44px; }
+  .mascara { display: inline-block; width: 20px; height: 20px; background: #1b1b1b; -webkit-mask: url(icone-local.svg) center / contain no-repeat; mask: url(icone-local.svg) center / contain no-repeat; }
+  /* imita o botão do VLibras 7.12.3: só ícone, 40 × 40, fixo na borda */
+  #vlibras-access { position: fixed; right: 10px; top: calc(50vh - 20px); width: 40px; height: 40px; }
+  #vlibras-button { width: 40px; height: 40px; border: 0; padding: 0; background: #003f86; }
+</style>
+</head>
+<body>
+<a class="pular" href="#c">Pular para o conteúdo</a>
+<header class="topo"><h1>Cor forte só aqui em cima</h1></header>
+<main id="c" class="resto">
+  <p>Daqui para baixo a página fica branca e cinza, como a grade genérica que G26 reprova.</p>
+  <p><span class="mascara" aria-hidden="true"></span> Ícone desenhado por máscara CSS com url().</p>
+  <button class="excluir" aria-label="Excluir"><svg width="20" height="20" aria-hidden="true"><rect width="20" height="20"/></svg></button>
+</main>
+<div id="vlibras-access"><button type="button" id="vlibras-button" aria-label="Conteúdo acessível em Libras usando o VLibras Widget"><svg width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/></svg></button></div>
+</body>
+</html>

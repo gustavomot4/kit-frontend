@@ -28,7 +28,7 @@ Catálogo para não escrever à mão o que já existe, e para conseguir o que um
 | Diálogo, combobox, abas e menus acessíveis em React | React Aria Components | `react-aria-components` | Apache-2.0 | O mais completo em acessibilidade. Sem visual |
 | O mesmo, em peças separadas | Radix Primitives | `@radix-ui/react-dialog` e outros | MIT | Base do shadcn/ui |
 | O mesmo, fora do React | Ark UI | `@ark-ui/react`; há versões para outros frameworks (não conferidas) | MIT | Sem visual |
-| Ícones com personalidade | Phosphor | `@phosphor-icons/web` | MIT | Seis pesos, inclusive duotone |
+| Ícones com personalidade | Phosphor | `@phosphor-icons/web`; em HTML estático, os SVG de `@phosphor-icons/core` | MIT | Seis pesos, inclusive duotone. Embuta o SVG no HTML com `fill="currentColor"`: ícone por `mask-image: url()` não aparece quando a página abre como arquivo (teste de 19/12/2026) |
 | Ícones de traço | Iconoir, Tabler | `iconoir`, `@tabler/icons-webfont` | MIT; a Tabler não declara no npm: confira | Boas opções ao Lucide |
 | Ícones padrão de gerador | Lucide | `lucide` | ISC | Serve, mas é a escolha de inércia. Decida |
 | Fonte servida pelo projeto | Fontsource | `@fontsource-variable/<familia>` | A da fonte: confira | Sem CDN em produção, por causa da LGPD. Qual escolher: `references/recursos/fontes.md` |

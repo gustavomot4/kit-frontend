@@ -177,8 +177,26 @@ async function capturarInteira(pasta, t) {
   const altura = await avaliar('document.documentElement.scrollHeight');
   const c = await fotografar({ format: 'jpeg', quality: 80, captureBeyondViewport: true, clip: { x: 0, y: 0, width: t.w, height: Math.min(altura, 12000), scale: 1 } });
   await avaliar(MOSTRAR_FIXAS);
-  if (c.result?.data) writeFileSync(join(pasta, `${t.papel}-inteira.jpg`), Buffer.from(c.result.data, 'base64'));
+  if (!c.result?.data) return null;
+  writeFileSync(join(pasta, `${t.papel}-inteira.jpg`), Buffer.from(c.result.data, 'base64'));
+  return avaliar(MEDIR_COR(c.result.data));
 }
+
+// Presença de cor: fração dos pixels com croma OKLab >= 0,08, na página toda, no alto e na metade de baixo.
+// Medida do teste de 19/12/2026 (docs/testes/2026-12-19-financeiro): a cor que só aparece no topo é o defeito de G26.
+const MEDIR_COR = dados => `new Promise(ok => { const i = new Image(); i.onload = () => {
+  const w = Math.max(1, Math.round(i.width / 4)), h = Math.max(1, Math.round(i.height / 4)), cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const g = cv.getContext('2d'); g.drawImage(i, 0, 0, w, h); const d = g.getImageData(0, 0, w, h).data;
+  const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; };
+  const meio = Math.floor(h / 2);
+  let cima = 0, baixo = 0, n1 = 0, n2 = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const k = (y * w + x) * 4, r = lin(d[k]), gg = lin(d[k + 1]), b = lin(d[k + 2]);
+    const l = Math.cbrt(.4122214708 * r + .5363325363 * gg + .0514459929 * b), m = Math.cbrt(.2119034982 * r + .6806995451 * gg + .1073969566 * b), s = Math.cbrt(.0883024619 * r + .2817188376 * gg + .6299787005 * b);
+    const A = 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, B = .0259040371 * l + .7827717662 * m - .808675766 * s, viva = Math.hypot(A, B) >= .08;
+    if (y < meio) { n1++; cima += viva; } else { n2++; baixo += viva; } }
+  const pct = (a, b) => Math.round(1000 * a / Math.max(b, 1)) / 10;
+  ok({ paginaPct: pct(cima + baixo, n1 + n2), metadeDeCimaPct: pct(cima, n1), metadeDeBaixoPct: pct(baixo, n2) }); };
+  i.onerror = () => ok(null); i.src = 'data:image/jpeg;base64,${dados}'; })`;
 
 // Quem compra pelo celular paga pelos dados. Limites do kit: 2 MB avisa, 5 MB reprova.
 const MB = 1048576;
@@ -479,7 +497,14 @@ for (const entrada of args) {
       links.push(...r.links);
       medidas[t.papel] = r.medidas;
       if (t.captura) { const c = await fotografar({ format: 'png' }); writeFileSync(join(pasta, `${t.papel}.png`), Buffer.from(c.result.data, 'base64')); }
-      if (t.papel === 'desktop' || t.papel === 'celular') await capturarInteira(pasta, t);
+      if (t.papel === 'desktop' || t.papel === 'celular') {
+        const cor = await capturarInteira(pasta, t);
+        if (cor) {
+          r.medidas.cor = cor;
+          // G26: a marca continua abaixo da dobra. Cor forte em cima e quase nada embaixo é o que o dono reprovou duas vezes
+          if (t.papel === 'celular' && cor.metadeDeCimaPct >= 10 && cor.metadeDeBaixoPct < Math.max(4, cor.metadeDeCimaPct / 4)) somar({ id: 'g-cor-so-no-topo', nivel: 'aviso', msg: `A cor some na metade de baixo: ${cor.metadeDeCimaPct}% em cima, ${cor.metadeDeBaixoPct}% embaixo (croma OKLab >= 0,08). Leve a cor da marca até o fim da página (G26).`, exemplos: [] }, r.tamanho);
+        }
+      }
       if (t.papel === 'celular') r.medidas.bytes = medirPeso(somar, r.tamanho);
       if (t.papel === 'desktop') {
         if (arquivoAxe) cobertura.axe = await verificarAxe(pasta, somar, r.tamanho);
@@ -539,6 +564,7 @@ else for (const r of relatorios) {
       if (rolagemExtraPx > 2) partes.push(`+${rolagemExtraPx}px de rolagem horizontal`);
       for (const { antesPx, depoisPx } of perdasMenu) partes.push(`destinos com textos longos: ${antesPx} → ${depoisPx}px`);
     }
+    if (m.cor) partes.push(`cor em ${m.cor.paginaPct}% da página (${m.cor.metadeDeCimaPct}% em cima, ${m.cor.metadeDeBaixoPct}% embaixo)`);
     if (partes.length) console.log(`  ${papel}: ${partes.join(' · ')}`);
   }
   if (axe?.estado === 'executado') console.log(`  axe-core ${axe.versao}: ${axe.inconclusivos} regra(s) inconclusiva(s). Consulte axe.json.`);

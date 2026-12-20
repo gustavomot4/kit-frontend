@@ -151,6 +151,9 @@
   const palavrasDobra = textos.filter(e => primeiraDobra(e) && !foraDaConta(e)).reduce((n, e) => n + (comTexto.get(e) || '').trim().split(/\s+/).length, 0);
 
   // --- acessibilidade -------------------------------------------------------------------------------
+  // O botão do VLibras é do governo, com tamanho e nome que o projeto não controla; o kit manda usá-lo (references/padroes/midia-e-libras.md)
+  // Até a 6.x o botão vinha em [vw]; a 7.12.3 (vista em 19/12/2026) cria #vlibras-access com #vlibras-button de 40×40
+  const deTerceiro = e => !!proximo(e, '[vw],[vw-access-button],[vw-plugin-wrapper],#vlibras-access,#vlibras-button');
   const interativos = todos.filter(e => e.matches('a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=link],[role=tab],[role=radio],[role=checkbox],[role=switch],[role=menuitem],[tabindex]:not([tabindex="-1"])'));
   const nomeDe = e => {
     const ref = e.getAttribute('aria-labelledby');
@@ -231,17 +234,17 @@
         trechos.get(estilo).texto += ' ' + n.data;
       }
     }
-    let semMedida = 0; const reprova = [];
+    let semMedida = 0; const reprova = [], semMedidaEx = [];
     for (const [e, { caixa, texto }] of trechos) {
       if (proximo(e, '[aria-hidden="true"]')) continue;
-      const b = fundo(caixa); if (!b) { if (!proximo(e, '[data-conferido~="a11y-contraste-imagem"]')) semMedida++; continue; }
+      const b = fundo(caixa); if (!b) { if (!proximo(e, '[data-conferido~="a11y-contraste-imagem"]')) { semMedida++; semMedidaEx.push(curto(texto, 24)); } continue; }
       const c = cor(cs(e).color); if (c.a === 0) continue;
       const rz = razao(sobre(c, b), b), s = num(cs(e).fontSize), g = s >= 24 || (s >= 18.66 && +cs(e).fontWeight >= 700);
       if (rz < 1.05) continue;   // invisível de propósito
       if (rz < (g ? 3 : 4.5) && !proximo(e, 'button:disabled,[aria-disabled="true"]')) reprova.push(`${rz.toFixed(2)}:1 ${hex(c)} sobre ${hex(b)} "${curto(texto, 22)}"`);
     }
     if (reprova.length) achar('a11y-contraste', 'falha', `${reprova.length} texto(s) abaixo do contraste mínimo.`, reprova);
-    if (semMedida) achar('a11y-contraste-imagem', 'aviso', `${semMedida} texto(s) sobre imagem ou gradiente não medidos: confira à mão.`);
+    if (semMedida) achar('a11y-contraste-imagem', 'aviso', `${semMedida} texto(s) sobre imagem ou gradiente não medidos: confira à mão e marque o bloco conferido com data-conferido="a11y-contraste-imagem".`, semMedidaEx);
 
     // fonte fixa em px ignora o tamanho de letra escolhido no navegador
     let px = 0, rem = 0;
@@ -265,17 +268,21 @@
     if (divergentes.length) achar('a11y-nome-visivel', 'falha', `${divergentes.length} controle(s) com aria-label sem o texto visível: quem usa controle por voz fala o que vê (WCAG 2.5.3).`, divergentes.map(e => `"${curto(textoVisivel(e), 20)}" x "${curto(e.getAttribute('aria-label'), 24)}"`));
     const tabPositivo = selecionar('[tabindex]').filter(e => +e.getAttribute('tabindex') > 0);
     if (tabPositivo.length) achar('a11y-tabindex-positivo', 'aviso', `${tabPositivo.length} elemento(s) com tabindex positivo: a ordem do Tab deixa de seguir a tela (WCAG 2.4.3).`, tabPositivo.map(e => curto(nomeDe(e), 24)));
-    const pontos = todos.filter(e => { const r = e.getBoundingClientRect(), c = cor(cs(e).backgroundColor); return !filhos(e).length && !textoDe(e).trim() && !e.matches('input,img,svg,video,canvas') && !e.getAttribute('aria-label') && !e.title && r.width >= 6 && r.width <= 24 && Math.abs(r.width - r.height) < 2 && c.a > .5 && satura(c) > .25; });
+    // ícone desenhado por máscara CSS tem forma própria, como o SVG
+    const mascara = e => [cs(e).maskImage, cs(e).webkitMaskImage].some(m => m && m !== 'none');
+    const pontos = todos.filter(e => { const r = e.getBoundingClientRect(), c = cor(cs(e).backgroundColor); return !mascara(e) && !filhos(e).length && !textoDe(e).trim() && !e.matches('input,img,svg,video,canvas') && !e.getAttribute('aria-label') && !e.title && r.width >= 6 && r.width <= 24 && Math.abs(r.width - r.height) < 2 && c.a > .5 && satura(c) > .25; });
     const coresDePonto = new Set(pontos.map(e => hex(cor(cs(e).backgroundColor))));
     // cada cor com forma própria não depende só da cor: quadrado e losango se distinguem em cinza
     const formasPorCor = new Map();
     pontos.forEach(e => { const c = hex(cor(cs(e).backgroundColor)), f = [cs(e).borderTopLeftRadius, cs(e).transform, cs(e).clipPath].join('|'); if (!formasPorCor.has(c)) formasPorCor.set(c, new Set()); formasPorCor.get(c).add(f); });
     const formasSeparam = [...formasPorCor.values()].every((a, i, l) => l.every((b, j) => i === j || ![...a].some(f => b.has(f))));
+    // Aberto como arquivo, o Chrome não carrega a máscara de url(): o ícone vira um quadrado ou some. Aconteceu no teste de 19/12/2026
+    if (location.protocol === 'file:') { const mascaradas = todos.filter(e => mascara(e) && /url\(/.test(cs(e).maskImage || cs(e).webkitMaskImage)); if (mascaradas.length) achar('q-icone-mascara', 'aviso', `${mascaradas.length} ícone(s) por máscara CSS com url(): abertos como arquivo, não aparecem. Use SVG embutido no HTML (references/recursos/bibliotecas.md).`, mascaradas.map(e => e.className && String(e.className) || e.tagName)); }
     if (coresDePonto.size >= 2 && !formasSeparam) achar('a11y-so-cor', 'aviso', `${pontos.length} marcador(es) de ${coresDePonto.size} cores, sem texto nem forma: confira se a situação não depende só da cor (WCAG 1.4.1).`, [...coresDePonto]);
     if (['pouca-leitura', 'idosos', 'cognitivo'].some(p => publicos.includes(p))) {
       // logo com o nome desenhado em curvas é texto para quem olha: passa se for largo e tiver nome para o leitor de tela
       const logoComNome = e => { const m = busca(e, 'svg,img'), r = m.getBoundingClientRect(); return r.width / Math.max(r.height, 1) >= 2.5 && (m.getAttribute('alt') || m.getAttribute('aria-label') || e.getAttribute('aria-label') || '').trim(); };
-      const soIcone = interativos.filter(e => !simples(textoVisivel(e)) && busca(e, 'svg,img') && !logoComNome(e));
+      const soIcone = interativos.filter(e => !simples(textoVisivel(e)) && busca(e, 'svg,img') && !logoComNome(e) && !deTerceiro(e));
       if (soIcone.length) achar('a11y-icone-sem-texto', 'falha', `${soIcone.length} controle(s) só com ícone: para este público, ícone anda com texto.`, soIcone.map(e => curto(nomeDe(e), 24)));
     }
 
@@ -307,7 +314,7 @@
     if (semPausa.length) achar('a11y-video-sem-controle', 'falha', `${semPausa.length} vídeo(s) que tocam sozinhos sem como pausar (WCAG 2.2.2).`);
     if (selecionar('audio').filter(vis).length && !/transcri/i.test(textoPagina)) achar('a11y-audio-transcricao', 'aviso', 'Áudio sem transcrição à vista (WCAG 1.2.1).');
     if (publicos.includes('surdos-libras') || opcoes.superficie === 'publica') {
-      if (!raizes.some(r => r.querySelector('[vw],script[src*="vlibras" i],script[src*="handtalk" i]'))) achar('a11y-libras', publicos.includes('surdos-libras') && opcoes.superficie === 'publica' ? 'falha' : 'aviso', 'Superfície pública sem recurso de Libras ao chegar. Veja references/padroes/midia-e-libras.md.');
+      if (!raizes.some(r => r.querySelector('[vw],#vlibras-access,script[src*="vlibras" i],script[src*="handtalk" i]'))) achar('a11y-libras', publicos.includes('surdos-libras') && opcoes.superficie === 'publica' ? 'falha' : 'aviso', 'Superfície pública sem recurso de Libras ao chegar. Veja references/padroes/midia-e-libras.md.');
     }
 
     // blocos de texto: dislexia, baixa visão, cognição (WCAG 1.4.8)
@@ -355,12 +362,12 @@
         const a = cs(parte, '::after');
         if (a.position === 'absolute' && a.content !== 'none' && a.pointerEvents !== 'none') considerar(num(a.width), num(a.height));
       }
-      if (melhor) alvos.push({ ...melhor, t: curto(nomeDe(e), 22) || e.tagName });
+      if (melhor) alvos.push({ ...melhor, t: curto(nomeDe(e), 22) || e.tagName, terceiro: deTerceiro(e) });
     }
     const menores = alvos.filter(a => a.w < 24 || a.h < 24);
     if (menores.length) achar('a11y-alvo', 'falha', `${menores.length} alvo(s) abaixo de 24×24px (WCAG 2.5.8).`, menores.map(a => `${a.t} ${Math.round(a.w)}×${Math.round(a.h)}`));
     if (papel === 'celular') {
-      const toque = alvos.filter(a => (a.w < 44 || a.h < 44) && a.w >= 24 && a.h >= 24);
+      const toque = alvos.filter(a => (a.w < 44 || a.h < 44) && a.w >= 24 && a.h >= 24 && !a.terceiro);
       if (toque.length) achar('a11y-toque', 'aviso', `${toque.length} de ${alvos.length} alvo(s) abaixo de 44×44px no toque.`, toque.map(a => `${a.t} ${Math.round(a.w)}×${Math.round(a.h)}`));
     }
   }

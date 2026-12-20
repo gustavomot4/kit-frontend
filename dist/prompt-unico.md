@@ -69,8 +69,15 @@ Sem código de produção antes da escolha. Cada direção expressa o `MARCA.md`
 - Teste a continuidade da marca (G26) como em `references/marca/identidade-no-uso.md`. Examine a tela sem o destaque. Se restar a mesma grade genérica, mude a composição e leve a linguagem visual aos dados, controles e navegação. Compare com a rodada anterior quando houver.
 - Em `design/direcoes/`: a tela mais usada do produto (num site, a home), com os mesmos dados, em três arquivos HTML estáticos que diferem em ideia, tipografia, composição e cor. Título, imagem e ordem das seções são de cada direção. Cada um com o próprio CSS, sem gerador nem folha comum, e sem sacola, diálogo ou filtro funcionando. Gere cada paleta com `scripts/paleta.mjs`. Sem fonte definida, escolha com `references/recursos/fontes.md`.
 - Com marca existente, use o logo real e faça ao menos uma direção partir de como ela aparece hoje. Sem o arquivo, escreva o nome em texto: não desenhe um substituto.
+- **Piso de expressão (G27), antes do comparador.** Em cada direção:
+  - desenho, foto ou ilustração própria, com volume, ocupando área de verdade (não ícone ampliado);
+  - ícones de biblioteca embutidos em SVG, com texto ao lado;
+  - fontes servidas do projeto;
+  - nenhum `g-cor-so-no-topo` no verificador, com a linha "cor em X%" anotada.
+
+  Citar a regra no `ideias.md` não conta. A tela é a prova.
 - Rode `scripts/comparar-direcoes.mjs design/direcoes` e refaça as quase iguais. Rode a verificação nas três e corrija as falhas. Olhe a página inteira de cada uma, até o fim.
-- Rode `scripts/escolha-cega.mjs design/direcoes` e entregue o pedido a dois agentes novos, um de cada vez, que só veem as imagens. Se discordarem, é empate: leve as duas ao dono. Se ambos disserem "nenhuma", refaça as direções uma vez. Sem agente novo, escreva "escolha sem juízo externo" no `DESIGN.md`.
+- Rode `scripts/escolha-cega.mjs design/direcoes` e entregue o pedido a dois agentes novos, um de cada vez, que só veem as imagens. Se discordarem, é empate: leve as duas ao dono. Se ambos disserem "nenhuma", refaça as direções uma vez. Se ambos acusarem o mesmo defeito na escolhida ("vira catálogo genérico", "serve para qualquer marca"), corrija antes de mostrar. Sem agente novo, escreva "escolha sem juízo externo" no `DESIGN.md`.
 - Monte o material com `scripts/prancha.mjs design/direcoes`: as imagens em 1440 × 900 e 375 × 812 e a página inteira, com nome, conceito em uma frase, elemento-assinatura e o que a escolha cega apontou. Leve as frases de crítica dos avaliadores, não só o voto. Texto mínimo: quem decide olha a imagem.
 
 **Pare e espere a escolha.** Misturas são bem-vindas. Se as três forem rejeitadas, registre o motivo em `design/correcoes.md` e refaça. Registre a direção escolhida no mesmo arquivo e aplique as críticas pertinentes.
@@ -202,6 +209,7 @@ As regras marcadas com `[script]` são checadas por `scripts/verificar.mjs`. As 
 | G24 | **Trabalho também precisa encantar.** No teste financeiro, ele pediu cores vivas, desenhos, imagens e ícones para dar sentimento e personalidade às telas. Aplique esse repertório conforme a tarefa e avalie a beleza das propostas junto da facilidade de uso. | "essas paginas bem sem graça, não da um sentimento não encanta os olhos é uma tela sem sal uma tela nota 5"; "telas diferenciadas e bonitas com cores vivas essas cores que voce utilizou são bem mortas"; "adiconar icones desenhos imagens utilizar de bibliotecas" (19/12/2026, teste financeiro Lastro) |
 | G25 | **A expressão precisa ter intenção.** Construa cores por relação e papel, guie o olhar para a tarefa, use sinais reconhecíveis e ajuda contextual. A escolha deve considerar as necessidades do público e padrões estudados. | "teoria das cores, não apenas jogar as cores de qualquer jeito"; "parece que as coisas estão apenas jogadas"; "veja esses estudos da mente humana"; "o sistemas deve ter hint, icones reconheciveis, deixar em destaque aquilo que realmente importa" (19/12/2026, segunda rodada Lastro) |
 | G26 | **A marca acompanha o uso.** No teste Lastro, ele pediu mais presença de cor e um estilo jovem e atual. Explore outra organização se a tela voltar à grade de caixas genéricas depois do destaque. Verifique navegação, dados e ação sem o logo nem o primeiro bloco. | "o kit utiliza pouco das cores do sistema utiliza pouco da identidadade visual" e "parece muito quadrado parece algo mais datado, não parece algo mais moderno e jovem" (19/12/2026, terceira rodada Lastro) |
+| G27 | **Ler a regra não basta: a tela precisa mostrar que ela foi aplicada.** No teste da loja de brinquedos, a rodada 1 citou G24 a G26 no texto e repetiu o que o Lastro tinha reprovado: cor só no topo, cartões brancos, desenho pequeno e chapado. Antes de mostrar direções, cumpra o piso de expressão da etapa 3 e traga a prova medida, não a intenção. | "não gostei de nenhuma estão muito ruins voce usou o kit mesmo?" e "esse teste era pra melhorar o kit parece que os agentes não estão usando ele da maneira corrreta" (19/12/2026, teste da loja de brinquedos) |
 
 ## Como ele decide
 
@@ -819,6 +827,7 @@ Com essa linha, o botão apareceu na borda direita em teste de 31/10/2026, no Ch
 - **Carregue sem esperar interação.** Quem precisa de Libras precisa ver o botão ao chegar. Use `defer` ou tempo ocioso, nunca "depois do primeiro clique".
 - **Janela baixa.** Com altura até 480px, confira se o botão não cobre conteúdo nem foco.
 - **Celular.** O botão mede 40 × 40px, a 10px da borda direita e no meio da altura (medido em 375 × 812, em 01/11/2026), e o texto passa por baixo ao rolar (`q-camada-sobre-texto`). No texto corrido, reserve a margem: `padding-right: 52px` abaixo de 768px. Balão, cartão e botão podem passar por baixo, porque rolar resolve: diga isso no relatório.
+- **Estrutura do botão.** A versão 7.12.3 (lida em 19/12/2026, `vlibras.gov.br` redireciona para `cdn.jsdelivr.net`) cria `#vlibras-access` com o `#vlibras-button`, que é só ícone e mede 40 × 40px. Esse botão é do governo: o `verificar.mjs` não o conta em `a11y-icone-sem-texto` nem em `a11y-toque`. As versões antigas usavam `<div vw>`, e o verificador aceita as duas.
 - **Depende de terceiros.** O script baixa arquivos de `vlibras.gov.br` e de `cdn.jsdelivr.net`, e o serviço pode sair do ar. Cite na política de privacidade. O restante da tela não pode depender dele.
 - **Não basta.** Não é atestado de acessibilidade. Há também opção comercial (Hand Talk), que não foi avaliada.
 

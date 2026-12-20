@@ -11,6 +11,8 @@ import { pathToFileURL } from 'node:url';
 
 const args = process.argv.slice(2);
 const i = args.indexOf('--saida'); const saida = resolve(i >= 0 ? args.splice(i, 2)[1] : 'design/referencias');
+// Sem --saida, a captura vai para a pasta atual. Rodado de dentro do kit, ela suja o kit (teste de 19/12/2026)
+if (i < 0 && (existsSync('SKILL.md') || existsSync(join('skill', 'kit-frontend', 'SKILL.md')) || existsSync(join('..', 'SKILL.md')))) { console.error(`A pasta atual é o kit, não o projeto: as capturas iriam para ${saida}. Rode da pasta do projeto ou passe --saida <projeto>/design/referencias.`); process.exit(2); }
 if (!args.length) { console.error('Uso: medir-referencia.mjs <url ou arquivo.html> [outros] [--saida pasta]'); process.exit(2); }
 const estranha = args.find(a => a.startsWith('-'));
 if (estranha) { console.error(`Opção desconhecida: ${estranha}\nUso: medir-referencia.mjs <url ou arquivo.html> [outros] [--saida pasta]`); process.exit(2); }

@@ -72,8 +72,15 @@ Sem código de produção antes da escolha. Cada direção expressa o `MARCA.md`
 - Teste a continuidade da marca (G26) como em `references/marca/identidade-no-uso.md`. Examine a tela sem o destaque. Se restar a mesma grade genérica, mude a composição e leve a linguagem visual aos dados, controles e navegação. Compare com a rodada anterior quando houver.
 - Em `design/direcoes/`: a tela mais usada do produto (num site, a home), com os mesmos dados, em três arquivos HTML estáticos que diferem em ideia, tipografia, composição e cor. Título, imagem e ordem das seções são de cada direção. Cada um com o próprio CSS, sem gerador nem folha comum, e sem sacola, diálogo ou filtro funcionando. Gere cada paleta com `scripts/paleta.mjs`. Sem fonte definida, escolha com `references/recursos/fontes.md`.
 - Com marca existente, use o logo real e faça ao menos uma direção partir de como ela aparece hoje. Sem o arquivo, escreva o nome em texto: não desenhe um substituto.
+- **Piso de expressão (G27), antes do comparador.** Em cada direção:
+  - desenho, foto ou ilustração própria, com volume, ocupando área de verdade (não ícone ampliado);
+  - ícones de biblioteca embutidos em SVG, com texto ao lado;
+  - fontes servidas do projeto;
+  - nenhum `g-cor-so-no-topo` no verificador, com a linha "cor em X%" anotada.
+
+  Citar a regra no `ideias.md` não conta. A tela é a prova.
 - Rode `scripts/comparar-direcoes.mjs design/direcoes` e refaça as quase iguais. Rode a verificação nas três e corrija as falhas. Olhe a página inteira de cada uma, até o fim.
-- Rode `scripts/escolha-cega.mjs design/direcoes` e entregue o pedido a dois agentes novos, um de cada vez, que só veem as imagens. Se discordarem, é empate: leve as duas ao dono. Se ambos disserem "nenhuma", refaça as direções uma vez. Sem agente novo, escreva "escolha sem juízo externo" no `DESIGN.md`.
+- Rode `scripts/escolha-cega.mjs design/direcoes` e entregue o pedido a dois agentes novos, um de cada vez, que só veem as imagens. Se discordarem, é empate: leve as duas ao dono. Se ambos disserem "nenhuma", refaça as direções uma vez. Se ambos acusarem o mesmo defeito na escolhida ("vira catálogo genérico", "serve para qualquer marca"), corrija antes de mostrar. Sem agente novo, escreva "escolha sem juízo externo" no `DESIGN.md`.
 - Monte o material com `scripts/prancha.mjs design/direcoes`: as imagens em 1440 × 900 e 375 × 812 e a página inteira, com nome, conceito em uma frase, elemento-assinatura e o que a escolha cega apontou. Leve as frases de crítica dos avaliadores, não só o voto. Texto mínimo: quem decide olha a imagem.
 
 **Pare e espere a escolha.** Misturas são bem-vindas. Se as três forem rejeitadas, registre o motivo em `design/correcoes.md` e refaça. Registre a direção escolhida no mesmo arquivo e aplique as críticas pertinentes.

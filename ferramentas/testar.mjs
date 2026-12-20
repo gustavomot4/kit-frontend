@@ -22,6 +22,7 @@ const SONDA_FOTOS = join(raiz, 'ferramentas', 'fixtures', 'sonda-fotos.html');
 const SONDA_CAMADA = join(raiz, 'ferramentas', 'fixtures', 'sonda-camada-fixa.html');
 const SONDA_SITE = join(raiz, 'ferramentas', 'fixtures', 'sonda-marca-e-site.html');
 const SONDA_ROTAS = join(raiz, 'ferramentas', 'fixtures', 'sonda-rotas-e-conteudo.html');
+const SONDA_TERCEIROS = join(raiz, 'ferramentas', 'fixtures', 'sonda-terceiros-e-cor.html');
 
 test('instala num projeto vazio com skill, pontes e correções', () => {
   const p = temp();
@@ -572,6 +573,10 @@ test('conferir-marca aprova o exemplo e reprova o que falta', () => {
   assert.match(marca().stdout, /O que isso muda na tela/);
   writeFileSync(join(p, 'MARCA.md'), asset('exemplos/marca.md'));
   const pasta = join(p, 'design', 'marca'); mkdirSync(pasta, { recursive: true });
+  writeFileSync(join(pasta, 'opcoes.md'), '# Opções de nome');
+  const soNotas = marca();
+  assert.equal(soNotas.status, 0, 'notas da etapa 2 não começam o kit'); assert.match(soNotas.stdout, /Ainda não há design\/marca/);
+  writeFileSync(join(pasta, 'rascunho.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"/>');
   assert.match(marca().stdout, /Falta design\/marca\/logo-positivo\.svg/);
   const logo = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0h10v10z"/></svg>';
   writeFileSync(join(pasta, 'logo-positivo.svg'), logo);
@@ -805,6 +810,41 @@ test('a pasta das capturas tem o mesmo nome pelo arquivo e pelo endereço', asyn
     const [raizDoSite] = lerRelatorio(kit('verificar', `http://127.0.0.1:${porta}/`, '--saida', join(p, 's'), '--json'));
     assert.equal(porEndereco.capturas, porArquivo.capturas); assert.equal(raizDoSite.capturas, porArquivo.capturas);
   } finally { servidor.kill(); rmSync(p, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); }
+});
+
+test('botão do VLibras não é ícone sozinho; máscara com url() e cor só no topo são apontadas', () => {
+  const s = temp();
+  const [t] = lerRelatorio(kit('verificar', SONDA_TERCEIROS, '--publicos', 'pouca-leitura', '--saida', s, '--json'));
+  const achado = id => t.achados.find(a => a.id === id);
+  const icone = achado('a11y-icone-sem-texto');
+  assert.ok(icone, 'o botão próprio só com ícone continua falha');
+  assert.match(icone.exemplos.join(), /Excluir/); assert.doesNotMatch(icone.exemplos.join(), /Libras/);
+  assert.doesNotMatch((achado('a11y-toque')?.exemplos || []).join(), /Libras/, 'os 40px do VLibras não são do projeto');
+  assert.ok(achado('q-icone-mascara'), 'máscara com url() aberta como arquivo');
+  assert.ok(!achado('a11y-so-cor'), 'ícone por máscara tem forma própria');
+  assert.ok(achado('g-cor-so-no-topo'), 'cor forte em cima e branco embaixo');
+  const cor = t.medidas.celular.cor;
+  assert.ok(cor.metadeDeCimaPct > cor.metadeDeBaixoPct && cor.metadeDeBaixoPct < 4, JSON.stringify(cor));
+  const [boa] = lerRelatorio(kit('verificar', BOA, '--saida', s, '--json'));
+  assert.ok(boa.medidas.desktop.cor && !boa.achados.some(a => a.id === 'g-cor-so-no-topo'));
+  rmSync(s, { recursive: true, force: true });
+});
+
+test('paleta harmônica traz acentos vivos com texto legível; o alto contraste, não', () => {
+  const r = kit('paleta', '#0f8a7e', '--harmonia', 'triadica');
+  assert.equal(r.status, 0, r.stdout);
+  for (const n of ['secondary', 'tertiary']) {
+    const vivo = r.stdout.match(new RegExp(`^  ${n}-vivo: "(#[\\da-f]+)"`, 'm'))[1];
+    const [R, G, B] = [1, 3, 5].map(i => parseInt(vivo.slice(i, i + 2), 16));
+    assert.ok(Math.max(R, G, B) - Math.min(R, G, B) > 60, `${n}-vivo ${vivo} saiu apagado`);
+    assert.match(r.stdout, new RegExp(`passa [\\d,]+:1  on-${n}-vivo sobre ${n}-vivo`));
+  }
+  assert.doesNotMatch(kit('paleta', '#0f8a7e', '--harmonia', 'triadica', '--tema', 'alto-contraste').stdout, /-vivo/);
+});
+
+test('medir-referencia sem --saida recusa gravar dentro do kit', () => {
+  const r = kit('referencia', BOA);
+  assert.equal(r.status, 2); assert.match(r.stderr, /pasta atual é o kit/);
 });
 
 test('paleta e medir-referencia recusam opção desconhecida', () => {

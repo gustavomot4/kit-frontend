@@ -145,7 +145,15 @@ if (harmonia) {
     c[`${nome}-text`] = ajustar(luminosidade, croma, matiz, fundoMaisDificil, minimo, sentido);
     PARES.push([`on-${nome}`, nome, 4.5], [`on-${nome}-soft`, `${nome}-soft`, 4.5], [`${nome}-text`, 'surface', 4.5], [`${nome}-text`, 'background', 4.5]);
     if (croma > .05 && distancia(matiz, RETORNO.danger) < 20) notas.push(`${nome}: matiz próximo de erro. Diferencie pelo papel e por texto e forma.`);
+    // O tom de texto sai escuro e apagado. Para área grande, desenho e faixa, o tom vivo guarda o croma da semente (teste de 19/12/2026: "cores mortas")
+    if (!alto && s.C >= .05) {
+      const vivo = hex(claro ? .76 : .7, Math.max(s.C, .12), matiz);
+      c[`${nome}-vivo`] = vivo;
+      c[`on-${nome}-vivo`] = contra(vivo, PRETO) >= contra(vivo, BRANCO) ? hex(.22, tinta, matiz) : BRANCO;
+      PARES.push([`on-${nome}-vivo`, `${nome}-vivo`, 4.5]);
+    }
   });
+  if (!alto && s.C >= .05) notas.push('secondary-vivo e tertiary-vivo são para faixa, fundo de seção, ilustração e selo, com o texto on-*-vivo por cima. Para texto sobre o fundo, use *-text.');
   if (s.C < .02 && harmonia !== 'monocromatica') notas.push('A semente é quase neutra e não tem matiz suficientemente definido para uma relação cromática perceptível. Teste uma semente colorida.');
   notas.push(`Harmonia ${harmonia}: secondary apoia a primária; tertiary é acento localizado quando tiver função. Defina proporção, rótulos e situações na aplicação. Os pares calculados não garantem preferência estética.`);
 }

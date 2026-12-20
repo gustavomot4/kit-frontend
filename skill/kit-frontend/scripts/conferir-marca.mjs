@@ -67,8 +67,10 @@ if (/Espaço livre/.test(texto) && !situacoes.some(s => /observado|verificado/i.
 if (secao('Identidade existente') !== null && !/\*\*Arquivo do logo:\*\*\s*\S/.test(secao('Identidade existente'))) aviso('Marca existente sem dizer se o arquivo do logo foi recebido. Peça antes de mostrar as direções.');
 
 // O kit só existe depois da escolha da direção: sem a pasta, é aviso
+// Notas e opções em .md na pasta não começam o kit: no teste de 19/12/2026, opcoes.md virou falha na etapa 2
 const pasta = join(raiz, 'design', 'marca');
-if (!existsSync(pasta)) aviso('Ainda não há design/marca/. O kit vem depois da escolha da direção.');
+const comecado = existsSync(pasta) && readdirSync(pasta).some(a => !/\.(md|txt)$/i.test(a));
+if (!comecado) aviso('Ainda não há design/marca/ com arquivos da marca. O kit vem depois da escolha da direção.');
 else {
   const exigidos = completo ? ['logo-positivo.svg', 'logo-negativo.svg', 'icone.svg', 'manual.html'] : ['logo-positivo.svg'];
   for (const a of exigidos) if (!existsSync(join(pasta, a))) falha(`Falta design/marca/${a}.`);
