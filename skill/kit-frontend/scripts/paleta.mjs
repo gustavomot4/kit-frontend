@@ -47,7 +47,11 @@ function ajustar(L, C, h, fundo, minimo, sentido) {
 
 const s = paraOklch(lerCor(semente));
 const c = {}; const notas = []; const claro = tema === 'claro', alto = tema === 'alto-contraste';
-const h = s.h, tinta = Math.min(s.C, .02);
+const h = s.h;
+// Neutro tingido de amarelo ou verde vira oliva, cor das menos preferidas (Palmer e Schloss, 2010; teste da loja de motos, 20/12/2026)
+const semOliva = s.C > .02 && h >= 60 && h <= 140;
+const tinta = semOliva ? 0 : Math.min(s.C, .02);
+const neutro = c => semOliva ? 0 : Math.min(s.C, c);
 const BRANCO = '#ffffff', PRETO = '#000000';
 const RETORNO = { danger: 27, success: 150, warning: 70, info: 250 };
 
@@ -85,11 +89,11 @@ if (claro) {
   c['on-danger'] = PRETO;
   notas.push('Alto contraste: texto em 7:1, borda branca em todo campo e situação sempre com ícone e texto. Respeite forced-colors e entregue o logo em versão de uma cor.');
 } else {
-  c.background = hex(.19, Math.min(s.C, .012), h); c.surface = hex(.235, Math.min(s.C, .014), h);
-  const clara = hex(.93, Math.min(s.C, .01), h);
+  c.background = hex(.19, neutro(.012), h); c.surface = hex(.235, neutro(.014), h);
+  const clara = hex(.93, neutro(.01), h);
   c['on-background'] = clara; c['on-surface'] = clara;
   c.muted = ajustar(.72, tinta, h, c.surface, 4.6, 1);
-  c.line = hex(.32, Math.min(s.C, .012), h);
+  c.line = hex(.32, neutro(.012), h);
   c['border-control'] = ajustar(.52, tinta, h, c.surface, 3.1, 1);
   const croma = Math.min(s.C, .14);
   c.primary = ajustar(Math.max(s.L, .68), croma, h, c.surface, 4.6, 1);
@@ -111,6 +115,9 @@ if (claro) {
 // Conflitos de significado e de mercado
 const distancia = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
 if (s.C > .05 && distancia(h, RETORNO.danger) < 20) notas.push('Marca na faixa do vermelho: ação e erro ficam parecidos. Erro sempre com ícone e texto.');
+if (s.C > .08 && h > 111.5 && h < 140) notas.push('Faixa do verde-amarelado (chartreuse), a menos preferida nos estudos de preferência de cor. Use só com motivo escrito e prova com o dono; amarelo de verdade fica abaixo do matiz 110 em OKLCH.');
+if (s.C > .04 && h >= 50 && h <= 112 && s.L < .62) notas.push('Amarelo escuro, oliva ou laranja puxando para marrom: faixa das menos preferidas nos estudos. Clareie, mude o matiz ou escreva o motivo.');
+if (semOliva && !alto) notas.push('Os neutros ficaram sem matiz: tingidos de amarelo ou verde, viram oliva.');
 if (s.C > .12 && h >= 262 && h <= 292) notas.push('Faixa do índigo e do violeta, comum em tela de gerador: confira se esta cor é mesmo da marca.');
 for (const e of evitar) {
   const rgb = lerCor(e); if (!rgb) continue;

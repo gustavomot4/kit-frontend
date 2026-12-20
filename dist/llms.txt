@@ -38,3 +38,4 @@
 - [recursos/bibliotecas.md](../skill/kit-frontend/references/recursos/bibliotecas.md)
 - [recursos/estilos.md](../skill/kit-frontend/references/recursos/estilos.md)
 - [recursos/fontes.md](../skill/kit-frontend/references/recursos/fontes.md)
+- [recursos/graficos.md](../skill/kit-frontend/references/recursos/graficos.md)

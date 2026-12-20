@@ -18,7 +18,7 @@ Artefatos que qualquer agente de código usa para criar frontend com a sua cara,
 | Cores que competem com a tarefa | [Harmonia e papéis da cor](skill/kit-frontend/references/marca/cores.md), com cinco relações cromáticas em OKLCH e verificação de contraste |
 | O usuário precisa adivinhar por onde começar | [Atenção, reconhecimento e ajuda contextual](skill/kit-frontend/references/padroes/atencao-e-ajuda.md) aplicados no [teste do financeiro Lastro](docs/testes/2026-12-19-financeiro/relatorio.md) |
 | Marca que só aparece na home | [Estudo de identidade e sistemas](docs/pesquisa/identidade-e-sistemas.md): sete referências novas, regras compartilhadas e aplicação nos componentes |
-| Sem imagem, animação nem 3D | [Catálogo de bibliotecas e geração de mídia](skill/kit-frontend/references/recursos/bibliotecas.md) |
+| Sem imagem, animação nem 3D | [Gráficos 2D, 2.5D e estúdio de produto](skill/kit-frontend/references/recursos/graficos.md) e [catálogo de bibliotecas e repositórios](skill/kit-frontend/references/recursos/bibliotecas.md) |
 
 Princípio: **convenção na interação, identidade na expressão.** Como navegar e preencher segue o que as pessoas conhecem; tipografia, cor, forma e voz são do produto.
 
@@ -127,6 +127,16 @@ node ../kit-frontend/bin/kit.mjs prancha-marca design/marca --nome "Nome"
 node ../kit-frontend/bin/kit.mjs referencia https://site-de-que-voce-gosta.com.br
 ```
 
+Para uma foto de produto, copie [as cenas](skill/kit-frontend/assets/estudio-3d) para `design/estudio-3d/` e escolha um dos caminhos do [guia do estúdio](skill/kit-frontend/references/recursos/graficos.md). O Blender usa a CPU e pode salvar a cena editável. O navegador usa WebGPU e precisa do pacote local descrito no guia. Ambos geram PNG e versões WebP para a página.
+
+```bash
+node ../kit-frontend/bin/kit.mjs estudio-3d design/estudio-3d/cena-modelo.html --nome frascos --saida design/imagens --amostras 200
+```
+
+```bash
+blender --background --factory-startup --python-exit-code 1 --python design/estudio-3d/blender-cena.py -- --saida design/imagens/frascos.png --blend design/estudio-3d/frascos.blend --tamanhos 1200,800
+```
+
 ```bash
 node ../kit-frontend/bin/kit.mjs coletar
 ```
@@ -212,11 +222,12 @@ Marcas, nomes e dados das telas de exemplo são fictícios. O que ainda falha es
 │   │   ├── marca/            criar a marca, identidade, criatividade, anti-genérico
 │   │   ├── padroes/          uma ficha por tipo de tela
 │   │   ├── qualidade/        acessibilidade
-│   │   └── recursos/         bibliotecas, fontes e estilos de partida
+│   │   └── recursos/         bibliotecas, fontes, gráficos e estilos de partida
 │   ├── assets/
 │   │   ├── modelos/          MARCA.md, DESIGN.md, PRODUTO.md, correções, mídia
+│   │   ├── estudio-3d/       cenas para Blender e navegador com WebGPU
 │   │   └── exemplos/         marca e design preenchidos
-│   ├── scripts/              verificador, comparador de direções, contraste, paleta, referências, marca, logotipo, prancha, prancha de marca, tokens
+│   ├── scripts/              verificador, comparador de direções, contraste, paleta, referências, marca, logotipo, prancha, prancha de marca, tokens, estúdio 3D
 │   └── estilos/              PRDs por seção (gerado)
 ├── prds/                     fonte dos estilos, com exemplos e o modelo de PRD novo
 ├── dist/                     prompt único e llms.txt (gerado)

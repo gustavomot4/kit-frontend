@@ -1,4 +1,12 @@
+<!-- prompt-unico:inicio -->
 # Escolher fonte
+
+Parta das três palavras da marca e compare três famílias nas direções. Para leitura, experimente Atkinson Hyperlegible Next ou Lexend. Para cartaz, Archivo ou Barlow Condensed. Para editorial, Newsreader ou Literata. Figtree e Karla podem dar proximidade. Bricolage Grotesque e Syne têm formas marcantes. Teste acentos, preços, horários e números alinhados em 14, 16 e 48px. Em colunas de valores, confira `font-variant-numeric: tabular-nums`.
+
+Reserve fontes de impacto para títulos. Use uma segunda família só quando o contraste tiver função. Justifique escolhas genéricas no `DESIGN.md`. Sirva localmente só os pesos usados em WOFF2 latino com licença, `font-display: swap` e fonte de sistema de reserva.
+<!-- prompt-unico:fim -->
+
+## Catálogo
 
 Para quem não tem fonte definida. Todas abaixo são gratuitas, com licença OFL-1.1 conferida no npm em 30/10/2026, e podem ser servidas pelo próprio projeto. A descrição do caráter é uma leitura, não uma regra.
 

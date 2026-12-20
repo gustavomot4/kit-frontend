@@ -23,6 +23,7 @@ const SONDA_CAMADA = join(raiz, 'ferramentas', 'fixtures', 'sonda-camada-fixa.ht
 const SONDA_SITE = join(raiz, 'ferramentas', 'fixtures', 'sonda-marca-e-site.html');
 const SONDA_ROTAS = join(raiz, 'ferramentas', 'fixtures', 'sonda-rotas-e-conteudo.html');
 const SONDA_TERCEIROS = join(raiz, 'ferramentas', 'fixtures', 'sonda-terceiros-e-cor.html');
+const SONDA_CANVAS = join(raiz, 'ferramentas', 'fixtures', 'sonda-canvas.html');
 
 test('instala num projeto vazio com skill, pontes e correções', () => {
   const p = temp();
@@ -30,8 +31,89 @@ test('instala num projeto vazio com skill, pontes e correções', () => {
   assert.equal(r.status, 0, r.stderr);
   for (const f of ['.agents/skills/kit-frontend/SKILL.md', '.agents/skills/kit-frontend/references/gosto/perfil.md', '.agents/skills/kit-frontend/scripts/verificar.mjs', '.agents/skills/kit-frontend/scripts/extremos.mjs', '.agents/skills/kit-frontend/scripts/comparar-direcoes.mjs', '.agents/skills/kit-frontend/scripts/escolha-cega.mjs', '.agents/skills/kit-frontend/scripts/prancha.mjs', '.agents/skills/kit-frontend/scripts/conferir-tokens.mjs', '.agents/skills/kit-frontend/assets/modelos/ideias.md', '.agents/skills/kit-frontend/estilos/sistema-gestao/indice.md', '.claude/skills/kit-frontend/SKILL.md', 'AGENTS.md', 'CLAUDE.md', 'design/correcoes.md']) assert.ok(existsSync(join(p, f)), f);
   assert.match(readFileSync(join(p, '.claude/skills/kit-frontend/SKILL.md'), 'utf8'), /\.agents\/skills\/kit-frontend\/SKILL\.md/);
+  for (const f of ['references/recursos/graficos.md', 'scripts/estudio-3d.mjs', 'assets/estudio-3d/entrada.mjs', 'assets/estudio-3d/cena-modelo.html', 'assets/estudio-3d/blender-cena.py']) {
+    assert.ok(existsSync(join(p, '.agents/skills/kit-frontend', f)), f);
+  }
   assert.ok(!existsSync(join(p, '.cursor')), 'não cria pasta de agente não detectado');
   rmSync(p, { recursive: true, force: true });
+});
+
+test('estúdio 3D orienta a montagem e recusa opções inválidas antes de abrir o navegador', () => {
+  const cena = 'skill/kit-frontend/assets/estudio-3d/cena-modelo.html';
+  const ajuda = kit('estudio-3d', '--ajuda');
+  assert.equal(ajuda.status, 0);
+  assert.match(ajuda.stdout, /--so-servidor/);
+  for (const args of [[], ['nada.html'], [cena, '--largura', '0'], [cena, '--amostras', 'a'], [cena, '--tamanhos', '800,-1'],
+    [cena, '--nome', '../x'], [cena, '--param', 'nome=x'], [cena, '--limite', '0'], [cena, '--altur']]) {
+    const r = kit('estudio-3d', ...args);
+    assert.equal(r.status, 2, args.join(' '));
+    assert.doesNotMatch(r.stderr, /vendor\/estudio/);
+  }
+  assert.match(kit('estudio-3d', cena).stderr, /vendor\/estudio.min.js/);
+});
+
+test('estúdio 3D preserva o quadro nos WebPs depois que o canvas original é descartado', t => {
+  const p = temp();
+  t.after(() => rmSync(p, { recursive: true, force: true }));
+  // No Chrome real, substitui só a montagem 3D por uma cena de duas cores. A suíte dispensa GPU e npm.
+  const modelo = readFileSync(join(raiz, 'skill/kit-frontend/assets/estudio-3d/cena-modelo.html'), 'utf8');
+  const simulado = `
+    const FUNDO = '#fff', inicio = performance.now();
+    tela.width = W; tela.height = H;
+    const ctx = tela.getContext('2d');
+    const pt = { complete: true, renderSample() {
+      ctx.fillRect(0, 0, W / 2, H);
+      queueMicrotask(() => ctx.clearRect(0, 0, W, H));
+    }};
+    const original = window.fetch;
+    window.fetch = async (url, op) => {
+      if (url.startsWith('/salvar')) {
+        const imagem = await createImageBitmap(op.body);
+        const largura = op.body.type === 'image/png' ? W : Number(url.match(/-(\\d+)\\.webp/)[1]);
+        const c = document.createElement('canvas').getContext('2d');
+        c.drawImage(imagem, 0, 0);
+        if (imagem.width !== largura || imagem.height !== largura / 2 ||
+            c.getImageData(2, 2, 1, 1).data[0] > 10 || c.getImageData(largura - 2, 2, 1, 1).data[0] < 245)
+          throw new Error('Quadro ou tamanho incorreto em ' + url);
+      }
+      return original(url, op);
+    };
+  `;
+  mkdirSync(join(p, 'vendor'));
+  writeFileSync(join(p, 'vendor/estudio.min.js'), 'window.ESTUDIO = {};');
+  const cena = join(p, 'cena de teste.html');
+  writeFileSync(cena, modelo.replace(/\/\/ CORES:[\s\S]*?(?=async function enviar)/, simulado));
+  const r = kit('estudio-3d', cena, '--nome', 'cores', '--largura', '128', '--altura', '64', '--tamanhos', '64,32', '--limite', '0.5');
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  for (const arq of ['cores.png', 'cores-64.webp', 'cores-32.webp']) assert.ok(existsSync(join(p, 'renders', arq)), arq);
+});
+
+test('estúdio 3D serve só a pasta da cena e limita as gravações à origem e aos arquivos previstos', async t => {
+  const p = temp(), pasta = join(p, 'cena');
+  mkdirSync(join(pasta, 'vendor'), { recursive: true });
+  writeFileSync(join(pasta, 'vendor/estudio.min.js'), '');
+  writeFileSync(join(pasta, 'produto.html'), '<title>Produto</title>');
+  writeFileSync(join(p, 'fora.html'), 'fora');
+  const proc = spawn(process.execPath, [join(raiz, 'skill/kit-frontend/scripts/estudio-3d.mjs'), '--so-servidor',
+    join(pasta, 'produto.html'), '--param', 'angulo=12', '--param', 'fundo=#7d1a3a', '--tamanhos', '400']);
+  t.after(async () => {
+    if (proc.exitCode === null && proc.kill()) await once(proc, 'exit');
+    rmSync(p, { recursive: true, force: true });
+  });
+  const [linha] = await once(proc.stdout, 'data', { signal: AbortSignal.timeout(10000) });
+  const url = new URL(linha.toString().match(/http:\/\/\S+/)[0]);
+  assert.equal(url.hostname, '127.0.0.1');
+  assert.equal(url.searchParams.get('fundo'), '#7d1a3a');
+  assert.equal(url.searchParams.get('angulo'), '12');
+  assert.equal(await (await fetch(url)).text(), '<title>Produto</title>');
+  assert.equal((await fetch(url.origin + '/..%2Ffora.html')).status, 403);
+  const enviar = (nome, origin, body = 'teste') => fetch(url.origin + '/salvar?nome=' + encodeURIComponent(nome),
+    { method: 'POST', headers: { origin }, body });
+  assert.equal((await enviar('produto.png', 'https://outro.example')).status, 403);
+  assert.equal((await enviar('../produto.png', url.origin)).status, 400);
+  assert.equal((await enviar('produto-800.webp', url.origin)).status, 400);
+  assert.equal((await enviar('produto.png', url.origin)).status, 415);
+  assert.ok(!existsSync(join(pasta, 'renders')));
 });
 
 test('preserva o que é do projeto e é idempotente', () => {
@@ -536,6 +618,24 @@ test('botão fixo em shadow DOM: o foco de dentro conta, e o texto sob ele é ap
   rmSync(s, { recursive: true, force: true });
 });
 
+test('canvas que se mexe: sem nome, sem pausa e ignorando o movimento reduzido', () => {
+  const p = temp();
+  const [ruim] = lerRelatorio(kit('verificar', SONDA_CANVAS, '--saida', join(p, 's'), '--json'));
+  const achado = id => ruim.achados.find(a => a.id === id);
+  assert.equal(achado('a11y-canvas-nome')?.nivel, 'aviso'); assert.match(achado('a11y-canvas-nome').exemplos.join(), /#gira/);
+  assert.equal(achado('a11y-canvas-movimento')?.nivel, 'falha');
+  assert.equal(achado('a11y-canvas-pausa')?.nivel, 'aviso');
+  // o mesmo desenho, com nome, pausa e um quadro parado para quem pede menos movimento
+  const bom = readFileSync(SONDA_CANVAS, 'utf8')
+    .replace('<canvas id="gira" width="320" height="200"></canvas>', '<canvas id="gira" width="320" height="200" role="img" aria-label="Frasco girando"></canvas><button type="button" id="pausa" style="min-height:44px">Pausar</button>')
+    .replace('let a = 0;', "let a = 0, parado = matchMedia('(prefers-reduced-motion: reduce)').matches; document.getElementById('pausa').onclick = () => { parado = !parado; };")
+    .replace('a += 0.08;', 'if (!parado) a += 0.08;');
+  writeFileSync(join(p, 'bom.html'), bom);
+  const [certo] = lerRelatorio(kit('verificar', join(p, 'bom.html'), '--saida', join(p, 's2'), '--json'));
+  for (const id of ['a11y-canvas-nome', 'a11y-canvas-movimento', 'a11y-canvas-pausa']) assert.ok(!certo.achados.some(a => a.id === id), id);
+  rmSync(p, { recursive: true, force: true });
+});
+
 test('botão no canto só é apontado onde rolar não tira o texto de baixo', () => {
   const p = temp();
   const pagina = fim => `<!doctype html><html lang="pt-BR"><head><title>t</title><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;font:1.125rem/1.6 sans-serif"><a href="#c" style="display:inline-block;padding:14px">Pular para o conteúdo</a><main id="c" style="padding:16px${fim}"><h1>Título</h1>${'<p>Texto da página com largura inteira para encostar no botão que fica no canto da tela do celular.</p>'.repeat(14)}<p style="text-align:right">Total do pedido</p></main><a href="#n" style="position:fixed;right:16px;bottom:16px;width:96px;height:48px;background:#14304f;color:#fff;display:flex;align-items:center;justify-content:center">Novo</a></body></html>`;
@@ -650,6 +750,25 @@ test('paleta harmonica deriva acentos acessiveis sem mudar a primaria', () => {
   assert.equal(kit('paleta', cor, '--harmonia').status, 2);
   assert.match(kit('paleta', '#999999', '--harmonia', 'analoga').stdout, /semente é quase neutra/);
   assert.match(kit('paleta', cor, '--harmonia', 'analoga', '--css').stdout, /--on-secondary-soft: #[\da-f]+;/);
+});
+
+test('paleta avisa faixas pouco preferidas e não tinge neutro de oliva', () => {
+  // teste da loja de motos, 20/12/2026: #e8f000 com texto #1b1c11
+  const limao = kit('paleta', '#e8f000').stdout;
+  assert.match(limao, /verde-amarelado/);
+  const cinza = hex => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); return Math.max(r, g, b) - Math.min(r, g, b) <= 2; };
+  for (const tema of ['claro', 'escuro']) {
+    const s = kit('paleta', '#e8f000', '--tema', tema).stdout;
+    for (const n of ['on-background', 'background']) {
+      const v = s.match(new RegExp(`^  ${n}: "(#[\\da-f]+)"`, 'm'))[1];
+      if (tema === 'escuro' || n === 'on-background') assert.ok(cinza(v), `${tema} ${n} ${v} sem matiz`);
+    }
+  }
+  assert.match(kit('paleta', '#6b6a1a').stdout, /Amarelo escuro, oliva/);
+  const amarelo = kit('paleta', '#ffd400').stdout;
+  assert.doesNotMatch(amarelo, /verde-amarelado|Amarelo escuro/, 'amarelo de verdade não é faixa de risco');
+  const verde = kit('paleta', '#0e5f4b').stdout;
+  assert.doesNotMatch(verde, /verde-amarelado|Amarelo escuro|neutros ficaram sem matiz/);
 });
 
 test('medir-referencia mede o que abre e avisa o que não abre', () => {
@@ -974,7 +1093,7 @@ test('prompt único cabe e traz o essencial', () => {
   const t = readFileSync(join(raiz, 'dist/prompt-unico.md'), 'utf8');
   assert.ok(t.length / 3.4 < 32000, `${Math.round(t.length / 3.4)} tokens`);
   for (const x of ['G01', 'Convenção na interação', 'WCAG 2.2', 'padroes/lista-tabela', 'q-primeira-tarefa', '--celular-curto', 'Tela-modelo', 'Primeiro, a superfície', 'Gerar imagem, vídeo, som e 3D']) assert.ok(t.includes(x), x);
-  for (const nome of ['marca/composicao.md', 'marca/aprendizado-hydra.md', 'marca/criatividade.md', 'marca/cores.md', 'marca/identidade-no-uso.md', 'padroes/atencao-e-ajuda.md', 'padroes/conversa-e-area-de-trabalho.md']) {
+  for (const nome of ['marca/composicao.md', 'marca/aprendizado-hydra.md', 'marca/criatividade.md', 'marca/cores.md', 'marca/identidade-no-uso.md', 'padroes/atencao-e-ajuda.md', 'padroes/conversa-e-area-de-trabalho.md', 'recursos/fontes.md', 'recursos/graficos.md']) {
     const completo = readFileSync(join(raiz, 'skill/kit-frontend/references', nome), 'utf8').replace(/\r\n/g, '\n');
     const compacto = completo.match(/<!-- prompt-unico:inicio -->([\s\S]*?)<!-- prompt-unico:fim -->/)[1].trim();
     assert.ok(t.includes(compacto), `síntese ausente: ${nome}`);

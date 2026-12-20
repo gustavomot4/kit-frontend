@@ -55,6 +55,7 @@ A pasta de um PRD contém só o que serve a quem vai usá-lo. Material de audito
 | Norma de qualidade | `references/qualidade/` |
 | Catálogo de terceiros | `references/recursos/` |
 | Modelo em branco e exemplo preenchido | `assets/modelos/`, `assets/exemplos/` |
+| Cenas do estúdio e entrada do pacote WebGPU | `assets/estudio-3d/`. Monte as dependências e salve os renders no projeto de destino |
 | Código executado pelo agente | `scripts/` |
 | Fonte de um estilo | `prds/<slug>/` |
 | Código usado só para manter o kit | `ferramentas/` |

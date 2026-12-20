@@ -59,13 +59,14 @@ Mostre um resumo de até 10 linhas. **Pare e espere a confirmação.**
 
 ### 3. Três direções: portão
 
-Sem código de produção antes da escolha. Cada direção expressa o `MARCA.md`. Siga `references/marca/identidade.md` e `references/marca/criatividade.md`, e confira `references/marca/anti-generico.md`. Para imagem, vídeo, 3D e animação, veja `references/recursos/bibliotecas.md`; o que você não puder gerar vai para `design/midia.md` (modelo em `assets/modelos/midia.md`).
+Sem código de produção antes da escolha. Cada direção expressa o `MARCA.md`. Siga `references/marca/identidade.md` e `references/marca/criatividade.md`, e confira `references/marca/anti-generico.md`. Para mídia, veja `references/recursos/bibliotecas.md` e `references/recursos/graficos.md`. Registre o que falta em `design/midia.md` (modelo em `assets/modelos/midia.md`).
 
 - **Antes de qualquer referência,** escreva a primeira ideia em `design/direcoes/primeira-ideia.md`. Depois, `design/direcoes/ideias.md` (modelo em `assets/modelos/ideias.md`): duas referências de fora do setor medidas com `scripts/medir-referencia.mjs` e os três conceitos, no máximo um vindo da primeira ideia. Não recomende nada ainda.
 - Nas referências, ligue sinal visual, mensagem percebida, regra de sistema e aplicação no produto (`references/marca/criatividade.md`). Separe observação de interpretação.
 - Explore a composição a partir da tarefa e dos objetos do domínio com `references/marca/composicao.md`. Compare entrada, prioridade, agrupamento e detalhe usando os mesmos dados. A identidade deve continuar nos estados e no celular. As lições contextualizadas do Hydra estão em `references/marca/aprendizado-hydra.md`.
 - Defina o sentimento e o recurso visual que cada direção transmite, inclusive a proporção de cor viva e imagem, desenho ou iconografia conforme `references/marca/criatividade.md`. Revise as imagens pela beleza, pela identidade e pela tarefa, também em telas de trabalho (G24).
 - Antes de desenhar, defina a ordem de atenção e os papéis cromáticos, os sinais reconhecíveis e a ajuda de cada direção. Use `references/marca/cores.md` e `references/padroes/atencao-e-ajuda.md` (G25).
+- Cor (G28): pergunte ao dono que marcas acha bonitas e leia as notas do `paleta.mjs`.
 - Teste a continuidade da marca (G26) como em `references/marca/identidade-no-uso.md`. Examine a tela sem o destaque. Se restar a mesma grade genérica, mude a composição e leve a linguagem visual aos dados, controles e navegação. Compare com a rodada anterior quando houver.
 - Em `design/direcoes/`: a tela mais usada do produto (num site, a home), com os mesmos dados, em três arquivos HTML estáticos que diferem em ideia, tipografia, composição e cor. Título, imagem e ordem das seções são de cada direção. Cada um com o próprio CSS, sem gerador nem folha comum, e sem sacola, diálogo ou filtro funcionando. Gere cada paleta com `scripts/paleta.mjs`. Sem fonte definida, escolha com `references/recursos/fontes.md`.
 - Com marca existente, use o logo real e faça ao menos uma direção partir de como ela aparece hoje. Sem o arquivo, escreva o nome em texto: não desenhe um substituto.
@@ -114,7 +115,7 @@ No máximo 3 telas por entrega. Antes de cada tela, leia o padrão correspondent
 | Aviso, confirmação, desfazer | `references/padroes/retorno.md` |
 | Vídeo, áudio, Libras | `references/padroes/midia-e-libras.md` |
 | Landing, site, tela de marca | `references/padroes/landing.md` e `references/marca/criatividade.md` |
-| Escolher biblioteca, ícone, animação, 3D, gerar mídia | `references/recursos/bibliotecas.md` |
+| Escolher biblioteca, ícone, animação, 3D, gerar mídia | `references/recursos/bibliotecas.md`, `references/recursos/graficos.md` |
 | Tema escuro | `references/padroes/tema-escuro.md` |
 | Receita completa de um tipo de produto | `references/recursos/estilos.md` |
 
@@ -210,6 +211,7 @@ As regras marcadas com `[script]` são checadas por `scripts/verificar.mjs`. As 
 | G25 | **A expressão precisa ter intenção.** Construa cores por relação e papel, guie o olhar para a tarefa, use sinais reconhecíveis e ajuda contextual. A escolha deve considerar as necessidades do público e padrões estudados. | "teoria das cores, não apenas jogar as cores de qualquer jeito"; "parece que as coisas estão apenas jogadas"; "veja esses estudos da mente humana"; "o sistemas deve ter hint, icones reconheciveis, deixar em destaque aquilo que realmente importa" (19/12/2026, segunda rodada Lastro) |
 | G26 | **A marca acompanha o uso.** No teste Lastro, ele pediu mais presença de cor e um estilo jovem e atual. Explore outra organização se a tela voltar à grade de caixas genéricas depois do destaque. Verifique navegação, dados e ação sem o logo nem o primeiro bloco. | "o kit utiliza pouco das cores do sistema utiliza pouco da identidadade visual" e "parece muito quadrado parece algo mais datado, não parece algo mais moderno e jovem" (19/12/2026, terceira rodada Lastro) |
 | G27 | **Ler a regra não basta: a tela precisa mostrar que ela foi aplicada.** No teste da loja de brinquedos, a rodada 1 citou G24 a G26 no texto e repetiu o que o Lastro tinha reprovado: cor só no topo, cartões brancos, desenho pequeno e chapado. Antes de mostrar direções, cumpra o piso de expressão da etapa 3 e traga a prova medida, não a intenção. | "não gostei de nenhuma estão muito ruins voce usou o kit mesmo?" e "esse teste era pra melhorar o kit parece que os agentes não estão usando ele da maneira corrreta" (19/12/2026, teste da loja de brinquedos) |
+| G28 | **Cor com método, não por metáfora.** O problema era a cor escolhida, não a quantidade (G05, G24, G26 seguem). Siga `references/marca/cores.md`. | "sinto que voce não faz a escolha certas das cores" e "não gostei dessas paletas tambem procure estudos de paletas de cores e entenda vamos melhorar isso no kit" (20/12/2026, teste da loja de motos) |
 
 ## Como ele decide
 
@@ -342,7 +344,7 @@ Compare entrada, prioridade, agrupamento e detalhe com os mesmos dados. Num port
 
 # Teoria da cor na interface
 
-Parta do sentimento, da tarefa e dos papéis da cor. Use OKLCH para relacionar luminosidade, croma e matiz. Uma família tonal cria continuidade; matizes vizinhos, complementares ou divididos são hipóteses para a composição. Gere opções com `scripts/paleta.mjs "#cor" --harmonia analoga` e decida olhando a aplicação real. Mantenha cor de ação, superfícies, acentos, foco, situações e séries com funções explícitas e pares de contraste. Registre onde a cor aparece, a relação com as outras e o que ela ajuda a perceber. Teste conjuntos, escala de cinza, texto ampliado e primeira dobra. Nenhuma combinação matemática garante atração nem a mesma reação em todos os públicos.
+Parta do sentimento, da tarefa e dos papéis da cor. Tire o matiz do que o público gosta, não de objeto de obrigação. Use OKLCH: 1 matiz dominante e mais 1 ou 2, luminosidade em gradação; ângulo no círculo só explora. Verde-amarelado, oliva e marrom são faixas de risco. Gere com `scripts/paleta.mjs "#cor"` e decida pela paleta aplicada sobre as fotos. Mantenha cor de ação, superfícies, acentos, foco, situações e séries com funções explícitas e pares de contraste. Registre onde a cor aparece, a relação com as outras e o que ela ajuda a perceber. Teste conjuntos, escala de cinza, texto ampliado e primeira dobra. Nenhuma combinação matemática garante atração nem a mesma reação em todos os públicos.
 
 ---
 
@@ -1239,7 +1241,7 @@ Em aplicativo de uso diário, ofereça temas e tamanho de letra como em `estilos
 
 # Bibliotecas e geração de mídia
 
-Use o que já existe no projeto e resolva o que for possível com HTML/CSS. Confira licença e peso antes de instalar. Use a biblioteca pelo comportamento, com aparência própria. React Aria/Radix/Ark para interação; Phosphor, Iconoir e Tabler para ícones; Fontsource para fontes locais; Motion para movimento; ECharts ou SVG para gráficos; model-viewer/Three.js para 3D. Sirva ativos locais em produção, preserve teclado, alvos e movimento reduzido. Escolha ícones pelo significado reconhecido no contexto e use rótulos quando necessário.
+Use o que já existe no projeto e resolva o que for possível com HTML/CSS. Confira licença e peso antes de instalar. Use a biblioteca pelo comportamento, com aparência própria. React Aria/Radix/Ark para interação; Phosphor, Iconoir e Tabler para ícones; Fontsource para fontes locais; Motion para movimento; ECharts ou SVG para gráficos; `graficos.md` para textura, 2.5D e 3D. Sirva ativos locais em produção, preserve teclado, alvos e movimento reduzido. Escolha ícones pelo significado reconhecido no contexto e use rótulos quando necessário.
 
 ## Gerar imagem, vídeo, som e 3D
 
@@ -1251,66 +1253,19 @@ Prefira material próprio, mídia gerada com direção artística definida, ilus
 
 # Escolher fonte
 
-Para quem não tem fonte definida. Todas abaixo são gratuitas, com licença OFL-1.1 conferida no npm em 30/10/2026, e podem ser servidas pelo próprio projeto. A descrição do caráter é uma leitura, não uma regra.
+Parta das três palavras da marca e compare três famílias nas direções. Para leitura, experimente Atkinson Hyperlegible Next ou Lexend. Para cartaz, Archivo ou Barlow Condensed. Para editorial, Newsreader ou Literata. Figtree e Karla podem dar proximidade. Bricolage Grotesque e Syne têm formas marcantes. Teste acentos, preços, horários e números alinhados em 14, 16 e 48px. Em colunas de valores, confira `font-variant-numeric: tabular-nums`.
 
-**Esta lista é ponto de partida.** Se todo projeto usar a primeira da fila, ela vira o novo padrão de gerador. Consulte também o catálogo do Google Fonts.
+Reserve fontes de impacto para títulos. Use uma segunda família só quando o contraste tiver função. Justifique escolhas genéricas no `DESIGN.md`. Sirva localmente só os pesos usados em WOFF2 latino com licença, `font-display: swap` e fonte de sistema de reserva.
 
-## Por personalidade
+---
 
-Parta das três palavras de `MARCA.md`.
+<!-- references/recursos/graficos.md -->
 
-| Personalidade | Famílias | Pacote `@fontsource…` |
-| --- | --- | --- |
-| Direta e prática | Hanken Grotesk, Schibsted Grotesk, Instrument Sans, Public Sans, Albert Sans | `-variable/hanken-grotesk`, `-variable/schibsted-grotesk`, `-variable/instrument-sans`, `-variable/public-sans`, `-variable/albert-sans` |
-| Calorosa e próxima | Figtree, Nunito, Karla, Mulish | `-variable/figtree`, `-variable/nunito`, `-variable/karla`, `-variable/mulish` |
-| Forte, de cartaz ou letreiro | Barlow Condensed, Archivo, Big Shoulders Display, Anton, League Gothic, Saira Condensed, Oswald | `/barlow-condensed`, `-variable/archivo`, `-variable/big-shoulders-display`, `/anton`, `-variable/league-gothic`, `/saira-condensed`, `-variable/oswald` |
-| Diferente, com atitude | Bricolage Grotesque, Familjen Grotesk, Syne, Unbounded | `-variable/bricolage-grotesque`, `-variable/familjen-grotesk`, `-variable/syne`, `-variable/unbounded` |
-| Elegante, editorial | Newsreader, Literata, Source Serif 4, DM Serif Display, Instrument Serif | `-variable/newsreader`, `-variable/literata`, `-variable/source-serif-4`, `/dm-serif-display`, `/instrument-serif` |
-| Técnica e precisa | IBM Plex Sans, Sora, Red Hat Display; JetBrains Mono para código e dados | `-variable/ibm-plex-sans`, `-variable/sora`, `-variable/red-hat-display`, `-variable/jetbrains-mono` |
-| Manual, de caderno | Caveat, Kalam, Gloria Hallelujah. Só em detalhe, nunca em texto corrido | `-variable/caveat`, `/kalam`, `/gloria-hallelujah` |
-| Leitura em primeiro lugar | Atkinson Hyperlegible Next, Lexend. Boas para baixa visão e público amplo | `-variable/atkinson-hyperlegible-next`, `-variable/lexend` |
+# Elementos gráficos: 2D, 2.5D e 3D
 
-Por inércia, evite: Inter, Roboto, Poppins, Montserrat, Open Sans e Lato, que o verificador aponta. Fraunces e Space Grotesk também viraram padrão. Se uma delas for a escolha certa, escreva o motivo em "Do's and Don'ts" no `DESIGN.md`.
+Desenhe objetos reconhecíveis do produto. Comece com ruído em SVG, profundidade em CSS e movimento que explica a mudança de estado. Preserve botões, rótulos e foco quando um leque vira lista no celular. Rough.js com semente fixa pode destacar um dado. Use Three.js em tempo real na marca quando girar o objeto ajuda a decidir. Dê nome ao canvas, pausa ao movimento e uma versão estática com movimento reduzido ou sem WebGL.
 
-## Como escolher
-
-1. **Pegue 3 candidatas**, de grupos que a marca aceite, e não a primeira que vier à cabeça.
-2. **Teste com este texto real**, nos pesos que vai usar, em 14, 16 e 48px:
-
-   > Não há pão, ação e coração: R$ 1.234,56 às 14:30
-
-   Acentos desenhados à parte, números que não alinham e peso que some em tamanho pequeno eliminam a candidata. Para coluna de números, confira `font-variant-numeric: tabular-nums`.
-3. **Mostre na tela.** A escolha acontece nas três direções, em imagem, não numa lista de nomes.
-4. **Uma família resolve a maioria.** Use duas só se o contraste tiver função: condensada nos títulos e neutra no texto.
-5. **Sistema de trabalho pede leitura em 14 a 16px.** Fonte de impacto fica no título e nos números.
-
-## Como servir
-
-Fonte instalada no seu computador não vai para o aparelho da pessoa. Num projeto com bundler:
-
-```bash
-npm install @fontsource-variable/hanken-grotesk
-```
-
-```js
-import '@fontsource-variable/hanken-grotesk';
-```
-
-O nome no CSS leva o sufixo: `font-family: 'Hanken Grotesk Variable', system-ui, sans-serif`. O nome exato está no arquivo CSS do pacote.
-
-Em HTML puro, copie de `node_modules/<pacote>/files/` o WOFF2 do subconjunto `latin`, que cobre `ã õ ç`, para `design/marca/fontes/`, com o arquivo de licença ao lado:
-
-```css
-@font-face {
-  font-family: 'Hanken Grotesk';
-  src: url('fontes/hanken-grotesk-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-```
-
-Carregue só os pesos usados. Sem acesso a npm, baixe do Google Fonts e reduza com `pyftsubset`.
-
+Para a foto de capa, adapte uma cópia de `assets/estudio-3d/`. Renderize com `scripts/estudio-3d.mjs` em WebGPU ou execute `blender-cena.py` no Blender em segundo plano. Confira PNG e WebPs em 1200 e 800 px. Publique apenas as imagens com dimensões e texto alternativo. Registre a cena, a origem e os parâmetros em `design/midia.md`.
 
 ---
 

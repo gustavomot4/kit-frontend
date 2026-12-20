@@ -163,7 +163,8 @@ const SOLTOS = [
   ['skill', [], ['kit-frontend']],
   ['skill/kit-frontend', ['SKILL.md'], ['references', 'assets', 'scripts', 'estilos']],
   ['skill/kit-frontend/references', [], ['gosto', 'marca', 'padroes', 'qualidade', 'recursos']],
-  ['skill/kit-frontend/assets', [], ['modelos', 'exemplos']],
+  ['skill/kit-frontend/assets', [], ['modelos', 'exemplos', 'estudio-3d']],
+  ['skill/kit-frontend/assets/estudio-3d', ['entrada.mjs', 'cena-modelo.html', 'blender-cena.py'], []],
 ];
 for (const [lugar, arquivos, pastas] of SOLTOS) {
   const dentro = join(raiz, lugar);

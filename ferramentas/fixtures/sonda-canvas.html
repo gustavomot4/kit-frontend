@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonda: desenho em canvas</title>
+<style>body { margin: 0; font: 1.125rem/1.6 sans-serif; color: #1c1917; background: #fff; } main { padding: 16px; } canvas { display: block; width: 320px; max-width: 100%; height: 200px; background: #14304f; }</style>
+</head>
+<body>
+<a href="#c" style="display:inline-block;padding:14px">Pular para o conteúdo</a>
+<main id="c">
+  <h1>Frasco que gira</h1>
+  <p>Desenho em canvas sem nome, sem pausa e que ignora o movimento reduzido.</p>
+  <canvas id="gira" width="320" height="200"></canvas>
+</main>
+<script>
+  const c = document.getElementById('gira').getContext('2d');
+  let a = 0;
+  const desenhar = () => { a += 0.08; c.fillStyle = '#14304f'; c.fillRect(0, 0, 320, 200); c.fillStyle = '#f2b6c4'; c.fillRect(140 + Math.cos(a) * 80, 80, 40, 40); requestAnimationFrame(desenhar); };
+  desenhar();
+</script>
+</body>
+</html>

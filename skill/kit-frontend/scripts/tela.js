@@ -221,6 +221,9 @@
     if (semNome.length) achar('a11y-nome', 'falha', `${semNome.length} controle(s) sem nome acessível.`, semNome.map(e => e.outerHTML.slice(0, 60)));
     const semAlt = imagens.filter(i => !i.hasAttribute('alt'));
     if (semAlt.length) achar('a11y-alt', 'falha', `${semAlt.length} imagem(ns) sem alt.`, semAlt.map(i => i.src.slice(-40)));
+    // canvas e WebGL são pixels: sem nome, o leitor de tela não sabe que há um desenho ali (references/recursos/graficos.md)
+    const canvasSemNome = selecionar('canvas').filter(c => { const r = c.getBoundingClientRect(); return r.width >= 120 && r.height >= 80 && vis(c) && !proximo(c, '[aria-hidden="true"]') && !(c.getAttribute('aria-label') || c.getAttribute('aria-labelledby') || textoDe(c).trim()); });
+    if (canvasSemNome.length) achar('a11y-canvas-nome', 'aviso', `${canvasSemNome.length} desenho(s) em canvas sem nome: dê role="img" e aria-label, ou aria-hidden se for só enfeite.`, canvasSemNome.map(c => `${Math.round(c.getBoundingClientRect().width)}×${Math.round(c.getBoundingClientRect().height)} ${c.id ? '#' + c.id : ''}`.trim()));
     const vp = document.querySelector('meta[name=viewport]')?.content || '';
     if (/user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*1(\.0)?(\s|,|$)/i.test(vp)) achar('a11y-zoom', 'falha', 'A meta viewport bloqueia o zoom.', [vp]);
 

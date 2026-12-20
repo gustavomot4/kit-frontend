@@ -252,6 +252,35 @@ async function comEstilo(css, executar) {
   finally { await avaliar(`window[${JSON.stringify(chave)}]?.()`); }
 }
 
+// Canvas e WebGL animam por script: getAnimations() não os vê. Compara duas fotos do desenho, com e sem movimento reduzido desde o carregamento.
+const CANVAS_GRANDES = `(() => [...document.querySelectorAll('canvas')].map(c => { const r = c.getBoundingClientRect(); return { w: r.width, h: r.height, id: c.id }; }).filter(c => c.w >= 120 && c.h >= 80).length)()`;
+async function canvasSeMexe(url, t, reduzir) {
+  await cdp('Emulation.setEmulatedMedia', { features: reduzir ? [{ name: 'prefers-reduced-motion', value: 'reduce' }] : [] });
+  await abrir(url, t);
+  const nomes = [];
+  const total = await avaliar(CANVAS_GRANDES);
+  for (let i = 0; i < Math.min(total, 3); i++) {
+    const r = await avaliar(`(() => { const c = [...document.querySelectorAll('canvas')].filter(c => { const r = c.getBoundingClientRect(); return r.width >= 120 && r.height >= 80; })[${i}]; c.scrollIntoView({ block: 'center' }); const r = c.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, width: Math.min(r.width, innerWidth), height: Math.min(r.height, innerHeight), nome: c.getAttribute('aria-label') || c.id || 'canvas' }; })()`);
+    await dorme(500);
+    const clip = { x: r.x, y: r.y, width: r.width, height: r.height, scale: 0.5 };
+    const a = await cdp('Page.captureScreenshot', { format: 'png', clip });
+    await dorme(700);
+    const b = await cdp('Page.captureScreenshot', { format: 'png', clip });
+    if (a.result?.data !== b.result?.data) nomes.push(String(r.nome).slice(0, 40));
+  }
+  return nomes;
+}
+async function verificarCanvas(url, t, somar) {
+  if (!(await avaliar(CANVAS_GRANDES))) return;
+  try {
+    const comReducao = await canvasSeMexe(url, t, true);
+    if (comReducao.length) somar({ id: 'a11y-canvas-movimento', nivel: 'falha', msg: `${comReducao.length} área(s) de canvas mudaram entre capturas com movimento reduzido ativo. Confira o desenho e mostre um quadro parado para respeitar a preferência.`, exemplos: comReducao }, `${t.w}x${t.h}`);
+    const semReducao = await canvasSeMexe(url, t, false);
+    const pausa = await avaliar(`[...document.querySelectorAll('button,[role=button]')].some(b => /paus|parar|girar|stop|play|tocar/i.test(b.textContent + ' ' + (b.getAttribute('aria-label') || '')))`);
+    if (semReducao.length && !pausa) somar({ id: 'a11y-canvas-pausa', nivel: 'aviso', msg: `${semReducao.length} área(s) de canvas mudaram e nenhum botão de pausa foi identificado. Confira se o movimento automático dura mais de 5 s junto a outro conteúdo e se é possível pausá-lo, pará-lo ou ocultá-lo (WCAG 2.2.2).`, exemplos: semReducao }, `${t.w}x${t.h}`);
+  } finally { await cdp('Emulation.setEmulatedMedia', { features: [] }); await avaliar('scrollTo(0, 0), 1'); }
+}
+
 async function passarTab(paradas = 14) {
   await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
   try {
@@ -521,6 +550,7 @@ for (const entrada of args) {
         await passarPreferencias(pasta, somar, r.tamanho);
         await montarPrancha(pasta, nomeBase);
         await lerArvore(pasta, somar, r.tamanho);
+        await verificarCanvas(url, t, somar);
       }
       if (extremos) {
         const { medidas: ensaio, problemas } = await naArvore(ensaiarExtremos, r.medidas.espacoUtil);

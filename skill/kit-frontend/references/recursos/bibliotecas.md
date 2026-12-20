@@ -1,7 +1,7 @@
 <!-- prompt-unico:inicio -->
 # Bibliotecas e geração de mídia
 
-Use o que já existe no projeto e resolva o que for possível com HTML/CSS. Confira licença e peso antes de instalar. Use a biblioteca pelo comportamento, com aparência própria. React Aria/Radix/Ark para interação; Phosphor, Iconoir e Tabler para ícones; Fontsource para fontes locais; Motion para movimento; ECharts ou SVG para gráficos; model-viewer/Three.js para 3D. Sirva ativos locais em produção, preserve teclado, alvos e movimento reduzido. Escolha ícones pelo significado reconhecido no contexto e use rótulos quando necessário.
+Use o que já existe no projeto e resolva o que for possível com HTML/CSS. Confira licença e peso antes de instalar. Use a biblioteca pelo comportamento, com aparência própria. React Aria/Radix/Ark para interação; Phosphor, Iconoir e Tabler para ícones; Fontsource para fontes locais; Motion para movimento; ECharts ou SVG para gráficos; `graficos.md` para textura, 2.5D e 3D. Sirva ativos locais em produção, preserve teclado, alvos e movimento reduzido. Escolha ícones pelo significado reconhecido no contexto e use rótulos quando necessário.
 
 ## Gerar imagem, vídeo, som e 3D
 
@@ -36,19 +36,33 @@ Catálogo para não escrever à mão o que já existe, e para conseguir o que um
 | Logotipo em curvas | `scripts/logotipo.py`, com fonttools; em JavaScript, opentype.js | `fonttools` (pip), `opentype.js` | fonttools: MIT, por conhecimento geral; opentype.js: MIT | `logotipo.py` aplica o kerning da fonte: confira no olho |
 | Reduzir fonte a um subconjunto | pyftsubset, subset-font | `fonttools` (pip), `subset-font` | subset-font: BSD-3-Clause | Fonte com subconjunto latino pesa bem menos |
 | Animação de interface | Motion | `motion` | MIT | Para o que CSS não resolve |
-| Animação com linha do tempo e rolagem | GSAP | `gsap` | Licença própria, gratuita, não é de código aberto: leia | Para peças de marca |
-| Animação feita em ferramenta | dotLottie, Rive | `@lottiefiles/dotlottie-web`, `@rive-app/canvas` | MIT | Pedem um arquivo de animação. A Hyper3D carrega Rive |
+| Animação com linha do tempo e rolagem | GSAP | `gsap` | Licença própria do Webflow, gratuita com plugins (lida em 20/12/2026); não é de código aberto e proíbe ferramenta concorrente do Webflow | Para peças de marca |
+| Animação feita em ferramenta | dotLottie, Rive | `@lottiefiles/dotlottie-web`, `@rive-app/canvas` | Runtimes MIT | Pedem arquivo feito por pessoa no editor. Exportação grátis do Rive leva tela da Rive (sem ela, a partir de US$ 9 por mês, em 20/12/2026). Leia a licença de cada animação da comunidade LottieFiles. A Hyper3D carrega Rive |
 | Carrossel | Embla, Swiper | `embla-carousel`, `swiper` | MIT | Embla é o menor. Swiper aparece em Nubank, 99 e Fortnite. Siga as regras de pausa |
 | Rolagem suavizada | Lenis | `lenis` | MIT | Evite salvo pedido: mexe na rolagem nativa e no zoom |
-| Modelo 3D numa página, com pouco código | model-viewer | `@google/model-viewer` | Apache-2.0 | Tem `alt` e carrega `.glb`. Comece por ele |
-| Cena 3D sob medida | Three.js | `three` | MIT | Peso alto; exija versão estática |
-| Cena feita em editor visual | Spline | `@splinetool/viewer` | Sem licença no npm: leia os termos | Conveniente, com dependência do serviço |
+| Traço à mão sobre um destaque | Rough.js | `roughjs` | MIT | 8 KB comprimido. Semente fixa; receita em `graficos.md` |
+| Modelo 3D pronto numa página | model-viewer | `@google/model-viewer` | Apache-2.0 | Tem `alt` e carrega `.glb`. Pede o modelo: banco CC0 ou gerador |
+| Objeto 3D gerado em código | Three.js | `three` | MIT | Desde a 0.187 só vem em módulos: empacote o que usa (134 KB comprimido no teste). Regras e receita em `graficos.md` |
+| Cena feita em editor visual | Spline | `@splinetool/viewer` | Sem licença no npm. Plano grátis com marca d'água; sem ela, a partir de US$ 12 por mês; os termos permitem treinar modelos com dados do conteúdo (lidos em 20/12/2026) | Pede uma pessoa no editor e plano pago |
 | Gráfico completo | ECharts | `echarts` | Apache-2.0 | Grande; importe só os módulos usados |
 | Gráfico sob medida em React | visx | `@visx/visx` | MIT | Peças de baixo nível |
 | Gráfico simples | SVG à mão | Nenhum | Nenhuma | Costuma bastar e pesa quase nada |
 | Conversão e cálculo de cor | culori | `culori` | MIT | OKLCH para sRGB, usado para gerar paletas |
 | Escalas de cor prontas | Radix Colors | `@radix-ui/colors` | MIT | Use a lógica; os valores prontos viram padrão |
 | Varredura extra de acessibilidade | axe | `@axe-core/playwright` | MPL-2.0 | Complementa `scripts/verificar.mjs` em projeto com Playwright |
+
+## Estúdio 3D e repositórios
+
+Para uma imagem de capa, renderize antes de publicar. A [receita do estúdio](graficos.md) mostra como trocar o produto, luzes e cores, gerar PNG e WebP e guardar a cena editável. Fontes consultadas em 20/12/2026.
+
+| Uso | Recurso | Licença e cuidados | Evidência no kit |
+| --- | --- | --- | --- |
+| Foto de produto sem janela | [Blender](https://www.blender.org/) com Cycles e `assets/estudio-3d/blender-cena.py` | [GPL](https://www.blender.org/about/license/). Confira também os direitos dos modelos e fontes incorporados | Testado no Blender 5.3.1 com CPU, fonte TTF, PNG, WebP e arquivo editável |
+| Foto no navegador da máquina de trabalho | [Three.js](https://github.com/mrdoob/three.js), [three-gpu-pathtracer](https://github.com/gkjohnson/three-gpu-pathtracer), [three-mesh-bvh](https://github.com/gkjohnson/three-mesh-bvh) e [esbuild](https://github.com/evanw/esbuild) | MIT. Fixe as quatro versões de `entrada.mjs`, inclusive a dependência de geometria | Testado em Chrome com WebGPU. Mantenha o pacote fora do site |
+| Ajustar uma cena numa sessão acompanhada | [MCP for Blender](https://github.com/ahujasid/mcp-for-blender) | GPL-3.0 ou posterior desde a versão 2.4.0. Executa Python e tem integrações externas. Veja os cuidados no guia | Consulta ao repositório. Opcional |
+| Refração e sombras ao girar o objeto | [drei-vanilla](https://github.com/pmndrs/drei-vanilla), pacote `@pmndrs/vanilla` | MIT. Meça o custo no celular e ofereça imagem estática | Consulta ao repositório |
+| Exemplos de luz, câmera e materiais para agentes | [threejs-skills](https://github.com/CloudAI-X/threejs-skills) | MIT. Confira a versão de Three.js de cada exemplo | Consulta ao repositório |
+| Criar malha a partir de imagem | [TRELLIS](https://github.com/microsoft/TRELLIS) ou [Hunyuan3D-2](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) | TRELLIS tem modelos e a maior parte do código sob MIT, com exceções nos submódulos. Hunyuan3D-2 tem [licença própria com limites territoriais](https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/LICENSE) | Consulta aos repositórios. Confira os requisitos de GPU |
 
 ## Mídia pronta
 
